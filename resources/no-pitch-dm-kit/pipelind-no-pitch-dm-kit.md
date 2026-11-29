@@ -70,6 +70,6 @@ Rules for every line:
 
 ## Want this built for you?
 
-Pipelind builds the whole path for B2B consultants and fractional executives: the LinkedIn posts, a free resource worth sending, and the booking path. Done for you in 30 days.
+Pipelind builds the whole path for B2B consultants and fractional executives: the LinkedIn posts with custom visuals, a free resource worth sending, a resource hub and the booking path. Done for you in 30 days.
 
 Book a free 30-minute strategy meeting: https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&utm_medium=resource-file&utm_campaign=no-pitch-dm-kit

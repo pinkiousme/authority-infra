@@ -39,6 +39,11 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 6. **Add it to the sitemap.** Add a `<url>` line for the new page in `sitemap.xml`.
 7. **Push to `main`.** Vercel deploys in about a minute. Open the hub and the new page on your phone and check the download and booking buttons.
 
+## Shared parts you never need to edit per page
+- **The funnel diagram** is one component in `assets/funnel.js`. Every page shows it with `<pl-funnel></pl-funnel>` (resource pages use `<pl-funnel here="resource">` to show "You are here"). Change the text or motion in that one file and every page updates.
+- **The contents list, reading progress bar, "keep reading" cards and mobile booking button** are automatic. Give every `h2` in the article an `id` and a short `data-short` label and they appear in the contents list.
+- **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
+
 ## Rules for every resource
 - Only publish material you own or have written permission to share.
 - No invented results, numbers or testimonials.
