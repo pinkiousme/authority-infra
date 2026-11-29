@@ -41,6 +41,63 @@
   }
   document.querySelectorAll('.journey').forEach(setupJourney);
 
+
+  /* ---------- DM thread: messages appear one by one, with typing dots ---------- */
+  function setupThread(t) {
+    var items = Array.prototype.slice.call(t.querySelectorAll('.msg'));
+    var dotsThem = t.querySelector('.typing.them-t');
+    var dotsMe = t.querySelector('.typing.me');
+    var timers = [];
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function showAll() { items.forEach(function (m) { m.classList.add('in'); }); [dotsThem, dotsMe].forEach(function (d) { if (d) d.classList.remove('on'); }); }
+    function play() {
+      if (reduce) { showAll(); return; }
+      clear();
+      items.forEach(function (m) { m.classList.remove('in'); });
+      var tm = 300;
+      items.forEach(function (m) {
+        var who = m.classList.contains('me') ? dotsMe : m.classList.contains('them') ? dotsThem : null;
+        var wait = parseInt(m.getAttribute('data-wait') || '0', 10);
+        tm += wait;
+        if (who) {
+          (function (d, at) { timers.push(setTimeout(function () { if (d.parentNode) m.parentNode.insertBefore(d, m); d.classList.add('on'); }, at)); })(who, tm);
+          tm += 900;
+        }
+        (function (msg, d, at) { timers.push(setTimeout(function () { if (d) d.classList.remove('on'); msg.classList.add('in'); }, at)); })(m, who, tm);
+        tm += 650;
+      });
+    }
+    var btn = t.querySelector('.replay');
+    if (btn) btn.addEventListener('click', play);
+    if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(t);
+  }
+  document.querySelectorAll('.dm').forEach(setupThread);
+
+  /* ---------- Prompt blocks: copy and expand ---------- */
+  document.querySelectorAll('.prompt').forEach(function (box) {
+    var pre = box.querySelector('pre');
+    var copy = box.querySelector('.copy');
+    var more = box.querySelector('.more');
+    if (more) more.addEventListener('click', function () {
+      var open = box.classList.toggle('open');
+      more.textContent = open ? 'Collapse' : 'Show the full prompt';
+      more.setAttribute('aria-expanded', String(open));
+    });
+    if (copy) copy.addEventListener('click', function () {
+      var text = pre.textContent;
+      function done() { copy.textContent = 'Copied'; copy.classList.add('done'); setTimeout(function () { copy.textContent = 'Copy the prompt'; copy.classList.remove('done'); }, 2200); }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+  });
+
   /* ---------- Resource hub: reads /resources/resources.json ---------- */
   var grid = document.getElementById('grid');
   if (!grid) return;

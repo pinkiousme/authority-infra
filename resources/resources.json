@@ -1,12 +1,12 @@
 [
   {
-    "slug": "example-slug",
-    "title": "Example: replace with the resource title",
-    "summary": "One sentence on what the reader gets from this free resource.",
+    "slug": "no-pitch-dm-kit",
+    "title": "The no-pitch DM kit",
+    "summary": "One prompt that writes short, honest LinkedIn messages to put your free resource in front of the people who could hire you. No pitching.",
     "category": "LinkedIn",
-    "format": "Claude skill",
-    "minutes": 6,
-    "published": "2026-12-01",
-    "status": "draft"
+    "format": "Prompt",
+    "minutes": 12,
+    "published": "2026-11-29",
+    "status": "live"
   }
 ]

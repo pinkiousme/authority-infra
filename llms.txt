@@ -15,6 +15,7 @@
 - [Home](https://www.pipelind.com/)
 - [How it works](https://www.pipelind.com/methodology)
 - [Free resources](https://www.pipelind.com/resources)
+- [The no-pitch DM kit](https://www.pipelind.com/resources/no-pitch-dm-kit): a free prompt that writes short, honest LinkedIn messages to share a free resource with potential clients
 
 ## Book a call
 - Free 30-minute strategy meeting: https://calendly.com/saurabh_zentro/30-min

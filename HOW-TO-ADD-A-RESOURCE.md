@@ -19,7 +19,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 1. **Pick a slug.** Short, lowercase, hyphens only, e.g. `linkedin-post-kit`. The page will live at `pipelind.com/resources/linkedin-post-kit`.
 2. **Copy the template.** Duplicate `resources/_template` and rename the copy to the slug.
 3. **Fill the page.** In the new `index.html`, replace every `[BRACKETED]` part, including `[SLUG]` in the booking links (this tags bookings by resource in Calendly). Delete the `<meta name="robots" content="noindex, nofollow">` line and the template comment.
-4. **Add the download.** Put the file (e.g. `linkedin-post-kit.zip`) in the same folder and set both download buttons to that file name.
+4. **Add the download.** Put the file (e.g. `linkedin-post-kit.zip`) in the same folder. Point both download buttons at the full path, e.g. `/resources/linkedin-post-kit/linkedin-post-kit.zip`. Always use full paths starting with `/resources/` for files and images: the site drops trailing slashes, so a short relative link would look in the wrong folder.
 5. **List it in the hub.** Add one block to `resources/resources.json`:
 
 ```json
