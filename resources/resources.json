@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "example-slug",
+    "title": "Example: replace with the resource title",
+    "summary": "One sentence on what the reader gets from this free resource.",
+    "category": "LinkedIn",
+    "format": "Claude skill",
+    "minutes": 6,
+    "published": "2026-12-01",
+    "status": "draft"
+  }
+]

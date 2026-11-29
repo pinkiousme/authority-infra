@@ -1,0 +1,45 @@
+# How to add a new free resource (lead magnet)
+
+Every free resource lives in its own folder under `resources/`, and the hub at pipelind.com/resources lists it automatically from one file: `resources/resources.json`. You never edit the hub page itself.
+
+## The short version (paste this to Claude)
+
+Open a Claude session with this repo connected, attach your resource file (zip, PDF, skill, template) and paste:
+
+> Add a new free resource to my Pipelind site, repo pinkiousme/authority-infra.
+> 1. Read HOW-TO-ADD-A-RESOURCE.md and follow it exactly.
+> 2. Resource: [one line on what it is and who it's for]. Download file: attached.
+> 3. Copy resources/_template to resources/[short-slug], fill every [BRACKETED] part with real copy from the resource, put the download file in that folder, and remove the noindex robots line.
+> 4. Add the entry to resources/resources.json with "status": "live".
+> 5. Remove any other brand's name from the download file and the page, invent no numbers, results or testimonials, and keep the Calendly links opening in a new tab.
+> 6. Test the page and the hub on desktop and mobile, then show me screenshots before you push to main.
+
+## What Claude (or you) does, step by step
+
+1. **Pick a slug.** Short, lowercase, hyphens only, e.g. `linkedin-post-kit`. The page will live at `pipelind.com/resources/linkedin-post-kit`.
+2. **Copy the template.** Duplicate `resources/_template` and rename the copy to the slug.
+3. **Fill the page.** In the new `index.html`, replace every `[BRACKETED]` part, including `[SLUG]` in the booking links (this tags bookings by resource in Calendly). Delete the `<meta name="robots" content="noindex, nofollow">` line and the template comment.
+4. **Add the download.** Put the file (e.g. `linkedin-post-kit.zip`) in the same folder and set both download buttons to that file name.
+5. **List it in the hub.** Add one block to `resources/resources.json`:
+
+```json
+{
+  "slug": "linkedin-post-kit",
+  "title": "The LinkedIn post kit",
+  "summary": "One sentence on what the reader gets.",
+  "category": "LinkedIn",
+  "format": "Claude skill",
+  "minutes": 6,
+  "published": "2026-12-05",
+  "status": "live"
+}
+```
+
+   Separate blocks with a comma. `status` must be `live` to appear; use `draft` to hide it. Newest `published` date shows first. Topic filters appear automatically once there are two or more categories.
+6. **Add it to the sitemap.** Add a `<url>` line for the new page in `sitemap.xml`.
+7. **Push to `main`.** Vercel deploys in about a minute. Open the hub and the new page on your phone and check the download and booking buttons.
+
+## Rules for every resource
+- Only publish material you own or have written permission to share.
+- No invented results, numbers or testimonials.
+- Every page ends with the booking call to action. Calendly links open in a new tab.
