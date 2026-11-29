@@ -1,15 +1,16 @@
 # Pipelind
 
-> Pipelind builds done-for-you LinkedIn content, free resources and booking paths for B2B consultants and fractional executives, so the right buyers get to know them before they book a call. The offer is The 30-Day Buyer-Ready LinkedIn System. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 29 November 2026.
+> Pipelind builds B2B consultants and fractional executives their own LinkedIn engine: a personalised system, built in 30 days on the client's own accounts (Claude, website, LinkedIn and tools they already use), trained on their voice, buyers and offer. It creates posts, custom visuals and free resources every week or month, connected to a resource hub and a booking path. The offer is The 30-Day Buyer-Ready LinkedIn System. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 29 November 2026.
 
 ## Key facts
 - Audience: independent B2B consultants, fractional executives, B2B coaches and advisors, founder-led consulting firms and specialist B2B service businesses
 - Method, three stages: attention capture (get noticed), trust accumulation (get trusted), signal capture (get the call)
-- Deliverables: buyer and authority blueprint; 12 original LinkedIn posts in the client's voice and 3 resource-promotion posts, each with a custom visual; one lead magnet; one supporting practical resource; one resource landing page; one resource hub on an existing site or agreed platform; calls to action, booking path and basic tracking guidance; launch and handover
-- Timeline: 30-day implementation, then 30 days of post-launch support
+- The engine: custom AI instructions, templates and workflows in the client's own Claude account, trained on their voice, buyers, offer and client stories; it drafts posts with custom visuals and free resources on request, weekly or monthly, with no fixed quota
+- The 30-day build: buyer and authority blueprint; the engine; launch assets (posts with custom visuals, a lead magnet, a practical companion); a resource page and hub on the client's website; calls to action, booking path and basic tracking guidance; training; launch and handover; 30 days of support
+- After launch the client chooses: run the engine themselves, or have Pipelind run it as an optional monthly service. The client owns everything; it keeps working if they stop working with Pipelind
 - Pricing: set after a free strategy meeting and shared in a written proposal. There is no public price list.
-- Not guaranteed: leads, meetings, revenue, clients or reach. Delivery commitment: the agreed assets are delivered within the agreed scope and timeline, subject to timely client inputs and approvals; delays caused by Pipelind are worked through at no extra implementation fee.
-- Not included: website redesigns, paid ads, LinkedIn automation or mass outreach, CRM or email automation, retargeting, ongoing monthly posting
+- Not guaranteed: leads, meetings, revenue, clients or reach. Delivery commitment: the agreed build is delivered within the agreed scope and timeline, subject to timely client inputs and approvals; delays caused by Pipelind are worked through at no extra implementation fee.
+- Not included: website redesigns, paid ads, LinkedIn automation or mass outreach, CRM or email automation, retargeting
 
 ## Pages
 - [Home](https://www.pipelind.com/)

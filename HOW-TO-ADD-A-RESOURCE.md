@@ -42,6 +42,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 ## Shared parts you never need to edit per page
 - **The funnel diagram** is one component in `assets/funnel.js`. Every page shows it with `<pl-funnel></pl-funnel>` (resource pages use `<pl-funnel here="resource">` to show "You are here"). Change the text or motion in that one file and every page updates.
 - **The contents list, reading progress bar, "keep reading" cards and mobile booking button** are automatic. Give every `h2` in the article an `id` and a short `data-short` label and they appear in the contents list.
+- **Motion graphics** live in `assets/motion.js`. Add `data-viz="steps"`, `"count"`, `"run"` or `"engine"` to an element and it animates on scroll (see the homepage for examples). Realistic LinkedIn conversations are built with the same chat markup used in the homepage hero.
 - **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
 
 ## Rules for every resource

@@ -68,8 +68,8 @@ Rules for every line:
 - LinkedIn sets its own limits on invitations and messages and changes them. Send by hand, in small batches, and don't use automation tools that break LinkedIn's terms.
 - Reply rates depend on your list, your resource and your profile. Nobody can promise a number.
 
-## Want this built for you?
+## Want this done for you, every week?
 
-Pipelind builds the whole path for B2B consultants and fractional executives: the LinkedIn posts with custom visuals, a free resource worth sending, a resource hub and the booking path. Done for you in 30 days.
+Pipelind builds B2B consultants and fractional executives their own LinkedIn engine: a personalised system in your own Claude account, trained on your voice, buyers and offer, that creates posts, custom visuals and free resources like this one every week. It launches with your first lead magnet, resource page and hub ready, and connects to your booking link. Run it yourself or have us run it. Live in 30 days.
 
 Book a free 30-minute strategy meeting: https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&utm_medium=resource-file&utm_campaign=no-pitch-dm-kit

@@ -55,7 +55,8 @@
       var who = el.getAttribute('data-seq');
       steps.push({ el: el, dots: who === 'them' ? dotsThem : null, wait: parseInt(el.getAttribute('data-wait') || '0', 10), type: 1100, gap: parseInt(el.getAttribute('data-gap') || '650', 10) });
     });
-    sequence(m, steps);
+    var lp = m.getAttribute('data-loop');
+    sequence(m, steps, lp ? { loop: +lp } : undefined);
   });
 
   /* ---------- Reading progress + contents list ---------- */

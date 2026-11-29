@@ -25,6 +25,8 @@ pl-funnel{display:block}
   background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
 .plf-found b{color:#fff;font-size:15px}
 .plf-found span.t{display:block;font-size:13.5px;color:#A9B3C7;line-height:1.45}
+.plf-own{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:#8C97AD}
+.plf-own i{font-style:normal;padding:2px 8px;border-radius:20px;border:1px solid rgba(52,211,153,.4);color:#A7F3D0}
 .plf-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:56px}
 .plf-col{display:flex;flex-direction:column;gap:16px}
 .plf-h{display:flex;gap:10px;align-items:center;margin-bottom:2px}
@@ -105,16 +107,16 @@ pl-funnel{display:block}
     return '' +
       '<div class="plf" role="group" aria-label="The Pipelind system: from LinkedIn post to booked strategy call">' +
       '<svg class="plf-svg" aria-hidden="true"></svg>' +
-      '<div class="plf-found c0" data-n="found"><span class="plf-ic">' + ICON.blue + '</span><div><b>Foundation: your buyer and authority blueprint</b><span class="t">Who you help, the problems they feel, what you want to be known for and how you sound. Everything below is built on it.</span></div></div>' +
+      '<div class="plf-found c0" data-n="found"><span class="plf-ic">' + ICON.blue + '</span><div><b>Foundation: your blueprint, trained into your engine</b><span class="t">Who you help, the problems they feel, what you want to be known for and how you sound. Your engine learns all of it, so everything it creates sounds like you.</span><span class="plf-own">Runs on your accounts: <i>Claude</i><i>Website</i><i>LinkedIn</i><i>Your tools</i></span></div></div>' +
       '<div class="plf-grid">' +
         '<div class="plf-col" data-stage="1"><div class="plf-h"><i>1</i><div><b>Get noticed</b><span>Attention capture</span></div></div>' +
-          card('posts', 'c1', 'post', '12 researched posts, with visuals', 'Written in your voice. Each one comes with a custom visual made to stop the scroll.', '<div class="plf-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></div>') +
-          card('promo', 'c1', 'gift', '3 resource posts', 'Each gives your free resource away. Readers comment a keyword to get it.') +
+          card('posts', 'c1', 'post', 'Posts in your voice, every week', 'Your engine drafts researched posts, each with a custom visual. As many as you need, weekly or monthly.', '<div class="plf-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></div>') +
+          card('promo', 'c1', 'gift', 'Resource posts', 'Posts that give your free resources away. Readers comment a keyword to get them.') +
         '</div>' +
         '<div class="plf-col" data-stage="2"><div class="plf-h"><i>2</i><div><b>Get trusted</b><span>Trust accumulation</span></div></div>' +
-          card('free', 'c2', 'doc', 'Your free resource', 'A lead magnet that solves one real problem, on its own landing page.') +
+          card('free', 'c2', 'doc', 'Free resources', 'Lead magnets that solve one real problem, each on its own page on your website.') +
           card('practical', 'c2', 'tool', 'A practical companion', 'A worksheet or template that helps them put it to work.') +
-          card('hub', 'c2', 'hub', 'Your resource hub', 'One library of your thinking. Every guide points to the next.') +
+          card('hub', 'c2', 'hub', 'Your resource hub', 'One library of your thinking, on your website. Every guide points to the next.') +
         '</div>' +
         '<div class="plf-col" data-stage="3"><div class="plf-h"><i>3</i><div><b>Get the call</b><span>Signal capture</span></div></div>' +
           '<div class="plf-meter" data-n="meter"><div class="plf-tube"><div class="plf-fill"></div><div class="plf-line"></div></div>' +
