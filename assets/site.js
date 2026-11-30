@@ -53,7 +53,10 @@
     var steps = [];
     $$('[data-seq]', m).forEach(function (el) {
       var who = el.getAttribute('data-seq');
-      steps.push({ el: el, dots: who === 'them' ? dotsThem : null, wait: parseInt(el.getAttribute('data-wait') || '0', 10), type: 1100, gap: parseInt(el.getAttribute('data-gap') || '650', 10) });
+      var read = m.getAttribute('data-pace') === 'read';
+      var len = (el.textContent || '').replace(/\s+/g, ' ').trim().length;
+      var gap = read ? (who === 'note' ? 900 : Math.max(1800, len * 50)) : parseInt(el.getAttribute('data-gap') || '650', 10);
+      steps.push({ el: el, dots: who === 'them' ? dotsThem : null, wait: read && who === 'me' ? 700 : parseInt(el.getAttribute('data-wait') || '0', 10), type: read ? 1700 : 1100, gap: gap });
     });
     var lp = m.getAttribute('data-loop');
     sequence(m, steps, lp ? { loop: +lp } : undefined);
