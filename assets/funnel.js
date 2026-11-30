@@ -1,7 +1,8 @@
 /*
   Pipelind funnel diagram: ONE shared component for every page.
   Use it anywhere with:   <pl-funnel></pl-funnel>
-  Mark where the reader is: <pl-funnel here="resource"></pl-funnel>   (here = "post" | "resource" | "hub")
+  Mark where the reader is: <pl-funnel here="step6"></pl-funnel>   (here = "step1" ... "step7"; "resource" = step 6)
+  The funnel carries its own booking button. Its tracking tag is the page path; override with cta="my-tag".
   Edit the text or motion in this file only; every page updates.
 */
 (function () {
@@ -87,63 +88,81 @@ pl-funnel{display:block}
   .plf-tube{height:120px}
 }
 @media(prefers-reduced-motion:reduce){.plf-svg path.flow{animation:none}.plf-fill{transition:none}}
+
+.plf-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.plf-tags span{font-size:11.5px;padding:3px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.14);color:#C9D1E0;transition:background .3s,border-color .3s,color .3s}
+.plf-tags span.on{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.6);color:#FDE68A}
+.plf-tags.g span.on{background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.65);color:#DDD6FE}
+.c4 .plf-ic{background:rgba(251,191,36,.16);color:#FCD34D}
+.c4.hit{border-color:rgba(251,191,36,.6);box-shadow:0 0 0 4px rgba(251,191,36,.10)}
+.plf-drop{position:absolute;z-index:2;font-size:11px;color:#FCA5A5;pointer-events:none;opacity:0;transition:opacity .25s,transform .6s;transform:translate(-50%,-50%)}
+.plf-drop.on{opacity:1;transform:translate(-50%,-140%)}
+.plf-cta{display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:#1A1200;font-weight:800;font-size:15px;padding:13px 20px;border-radius:12px;text-decoration:none;box-shadow:0 14px 28px -14px rgba(255,140,0,.8)}
+.plf-cta:hover{background:#FFA41F}
+.plf-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.plf-ctarow{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.plf-ctarow span{font-size:13px;color:#A9B3C7}
+@media(min-width:901px){.plf-grid{padding-bottom:34px}}
 `;
 
   var ICON = {
-    blue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>',
-    post: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h6"/><rect x="7" y="14.5" width="10" height="3.5" rx="1"/></svg>',
-    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
-    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
-    tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg>',
-    hub: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    blue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12L19 5"/><path d="M20.5 12A8.5 8.5 0 1 1 12 3.5"/><path d="M16 12a4 4 0 1 1-4-4"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+    filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
+    rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>'
   };
+
+  var CAL = 'https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&utm_medium=cta&utm_campaign=';
 
   function card(key, cls, icon, title, text, extra) {
     return '<div class="plf-card ' + cls + '" data-n="' + key + '"><span class="plf-ic">' + ICON[icon] + '</span><div><b>' + title + '</b><span class="t">' + text + '</span>' + (extra || '') + '</div></div>';
   }
 
-  function markup() {
+  function markup(tag) {
     return '' +
-      '<div class="plf" role="group" aria-label="The Pipelind system: from LinkedIn post to booked strategy call">' +
+      '<div class="plf" role="group" aria-label="The Pipeline Opportunity System: from your ideal customer profile to a booked strategy call">' +
       '<svg class="plf-svg" aria-hidden="true"></svg>' +
-      '<div class="plf-found c0" data-n="found"><span class="plf-ic">' + ICON.blue + '</span><div><b>Foundation: your blueprint, trained into your engine</b><span class="t">Who you help, the problems they feel, what you want to be known for and how you sound. Your engine learns all of it, so everything it creates sounds like you.</span><span class="plf-own">Runs on your accounts: <i>Claude</i><i>Website</i><i>LinkedIn</i><i>Your tools</i></span></div></div>' +
+      '<div class="plf-found c0" data-n="found"><span class="plf-ic">' + ICON.blue + '</span><div><b>Step 1 &middot; ICP Blueprint: who to target, and who to skip</b><span class="t">Your services, best clients, industries, company size, locations, decision-makers and disqualifiers. Every step below works from it.</span><span class="plf-own">Agreed with you: <i>Industries</i><i>Company size</i><i>Locations</i><i>Decision-makers</i><i>Exclusions</i></span></div></div>' +
       '<div class="plf-grid">' +
-        '<div class="plf-col" data-stage="1"><div class="plf-h"><i>1</i><div><b>Get noticed</b><span>Attention capture</span></div></div>' +
-          card('posts', 'c1', 'post', 'Posts in your voice, every week', 'Your engine drafts researched posts, each with a custom visual. As many as you need, weekly or monthly.', '<div class="plf-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></div>') +
-          card('promo', 'c1', 'gift', 'Resource posts', 'Posts that give your free resources away. Readers comment a keyword to get them.') +
+        '<div class="plf-col" data-stage="1"><div class="plf-h"><i>1</i><div><b>Find</b><span>Steps 2 and 3</span></div></div>' +
+          card('radar', 'c1', 'radar', 'Competitor Radar', 'Who your competitors target, how they position, and who engages with them. It becomes outreach angles.') +
+          card('signal', 'c1', 'signal', 'Signal Hunter', 'Public signs a company may need you now: hiring, funding, launches, new leaders, relevant posts.', '<div class="plf-tags" data-tags="signal"><span>Hiring</span><span>Funding</span><span>Launch</span><span>New leader</span><span>Post</span></div>') +
         '</div>' +
-        '<div class="plf-col" data-stage="2"><div class="plf-h"><i>2</i><div><b>Get trusted</b><span>Trust accumulation</span></div></div>' +
-          card('free', 'c2', 'doc', 'Free resources', 'Lead magnets that solve one real problem, each on its own page on your website.') +
-          card('practical', 'c2', 'tool', 'A practical companion', 'A worksheet or template that helps them put it to work.') +
-          card('hub', 'c2', 'hub', 'Your resource hub', 'One library of your thinking, on your website. Every guide points to the next.') +
+        '<div class="plf-col" data-stage="2"><div class="plf-h"><i>2</i><div><b>Filter</b><span>Steps 4 and 5</span></div></div>' +
+          card('filter', 'c2', 'filter', 'Lead Filter', 'Wrong size, wrong market or no real fit? Removed or flagged before anyone writes a word.') +
+          card('match', 'c2', 'rank', 'ICP Match &amp; Prioritization', 'Ranked by fit, each with research notes, competitor context and a personalization angle.', '<div class="plf-tags g" data-tags="match"><span>Match A</span><span>Match B</span><span>Match C</span></div>') +
         '</div>' +
-        '<div class="plf-col" data-stage="3"><div class="plf-h"><i>3</i><div><b>Get the call</b><span>Signal capture</span></div></div>' +
-          '<div class="plf-meter" data-n="meter"><div class="plf-tube"><div class="plf-fill"></div><div class="plf-line"></div></div>' +
-            '<div class="plf-ml"><div><b>Trust builds</b><span class="t" style="display:block;font-size:12.5px;color:#A9B3C7;margin-top:2px">Every read, comment and reply adds up.</span></div>' +
-            '<span class="rt">Ready to talk</span>' +
-            '<div class="plf-chips"><span>Comments</span><span>Resource requests</span><span>DMs</span><span>Replies</span><span>Booking clicks</span></div></div></div>' +
-          card('call', 'c3 plf-call', 'cal', 'Booked strategy call', 'They book when they&rsquo;re ready. You run the call; they already know how you think.', '<span class="cal">Booked: Thu, 11:00</span>') +
+        '<div class="plf-col" data-stage="3"><div class="plf-h"><i>3</i><div><b>Start the conversation</b><span>Steps 6 and 7</span></div></div>' +
+          card('studio', 'c4', 'msg', 'Personalization Studio', 'A connection request, a first message and follow-ups, written from the research. Never a template.') +
+          card('act', 'c4', 'send', 'Pipeline Activation', 'You choose who presses send.', '<div class="plf-tags" data-tags="act"><span>You send</span><span>We run it</span><span>Fractional SDR</span></div>') +
+          card('call', 'c3 plf-call', 'cal', 'Pipeline Strategy Call', 'A prospect with a reason to talk books time with you.', '<span class="cal">Booked: Thu, 11:00</span>') +
         '</div>' +
       '</div>' +
-      '<span class="plf-ret" hidden>They come back for more</span>' +
-      '<div class="plf-foot"><div class="plf-legend"><span><i style="background:#60A5FA"></i>New readers</span><span><i style="background:#A78BFA"></i>Learning from you</span><span><i style="background:#FBBF24"></i>Buying signals</span><span><i style="background:#34D399"></i>Booked call</span></div>' +
+      '<span class="plf-ret" hidden>Replies sharpen the targeting</span>' +
+      '<div class="plf-foot"><div class="plf-legend"><span><i style="background:#64748B"></i>Companies in your market</span><span><i style="background:#60A5FA"></i>Signal found</span><span><i style="background:#A78BFA"></i>Qualified match</span><span><i style="background:#FBBF24"></i>Message ready</span><span><i style="background:#34D399"></i>Conversation</span></div>' +
       '<button class="plf-pause" type="button" aria-pressed="false">Pause animation</button></div>' +
-      '<p style="position:relative;z-index:2;margin:12px 0 0;font-size:12.5px;color:#8C97AD">Illustrative. Each dot is a reader. How quickly trust builds depends on your offer, your audience and how consistently you show up.</p>' +
+      '<p style="position:relative;z-index:2;margin:12px 0 0;font-size:12.5px;color:#8C97AD">Illustrative. Each dot is a company. Most are filtered out before anyone gets a message. How many pass each step depends on your market and your ICP.</p>' +
+      '<div class="plf-ctarow"><a class="plf-cta" href="' + CAL + tag + '" target="_blank" rel="noopener">Map this onto my agency</a><span>Free 30-minute Pipeline Strategy Call</span></div>' +
       '</div>';
   }
 
-  var STAGE_COLOR = { posts: '#60A5FA', promo: '#60A5FA', free: '#A78BFA', practical: '#A78BFA', hub: '#A78BFA' };
+  var STAGE_COLOR = { signal: '#60A5FA', match: '#A78BFA', studio: '#FBBF24', act: '#FBBF24' };
   var LINKS = [
-    ['found', 'posts', 'st'], ['found', 'free', 'st'], ['found', 'meter', 'st'],
-    ['posts', 'promo'], ['promo', 'free'], ['free', 'practical'], ['practical', 'hub'], ['hub', 'meter'], ['meter', 'call'], ['hub', 'posts', 'ret']
+    ['found', 'radar', 'st'], ['found', 'filter', 'st'], ['found', 'studio', 'st'],
+    ['radar', 'signal'], ['signal', 'filter'], ['filter', 'match'], ['match', 'studio'], ['studio', 'act'], ['act', 'call'], ['call', 'signal', 'ret']
   ];
+  var HERE = { step1: 'found', step2: 'radar', step3: 'signal', step4: 'filter', step5: 'match', step6: 'studio', step7: 'act', resource: 'studio', post: 'studio' };
   var NS = 'http://www.w3.org/2000/svg';
   var styled = false;
 
   function Funnel(el) {
     if (!styled) { var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); styled = true; }
-    el.innerHTML = markup();
+    var page = (location.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
+    el.innerHTML = markup(el.getAttribute('cta') || (page + '-funnel'));
     this.el = el;
     this.root = el.querySelector('.plf');
     this.svg = el.querySelector('.plf-svg');
@@ -151,18 +170,17 @@ pl-funnel{display:block}
     var self = this;
     el.querySelectorAll('[data-n]').forEach(function (n) { self.nodes[n.getAttribute('data-n')] = n; });
     var here = el.getAttribute('here');
-    var hereMap = { post: 'posts', resource: 'free', hub: 'hub' };
-    if (here && hereMap[here]) {
-      var b = document.createElement('span'); b.className = 'plf-here'; b.textContent = 'You are here'; self.nodes[hereMap[here]].appendChild(b);
+    if (here && HERE[here]) {
+      var b = document.createElement('span'); b.className = 'plf-here'; b.textContent = 'You are here'; self.nodes[HERE[here]].appendChild(b);
     }
-    this.fill = el.querySelector('.plf-fill');
-    this.chips = el.querySelectorAll('.plf-chips span');
+    this.tags = {};
+    el.querySelectorAll('[data-tags]').forEach(function (t) { self.tags[t.getAttribute('data-tags')] = { el: t, i: 0 }; });
     this.retLabel = el.querySelector('.plf-ret');
     this.pauseBtn = el.querySelector('.plf-pause');
     this.paths = {};
     this.parts = [];
     this.queue = [];
-    this.level = 12; this.booking = false; this.chipI = 0;
+    this.sent = 0; this.booking = false;
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.visible = false; this.paused = false; this.last = 0; this.spawnT = 0;
     this.layout();
@@ -174,7 +192,11 @@ pl-funnel{display:block}
       self.pauseBtn.setAttribute('aria-pressed', String(self.paused));
       if (!self.paused) self.kick();
     });
-    if (this.reduce) { this.setLevel(82); this.nodes.call.classList.add('booked'); this.pauseBtn.hidden = true; return; }
+    if (this.reduce) {
+      this.nodes.call.classList.add('booked');
+      ['signal', 'match', 'act'].forEach(function (k) { var t = self.tags[k]; if (t) t.el.firstChild.classList.add('on'); });
+      this.pauseBtn.hidden = true; return;
+    }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { self.visible = e.isIntersecting; if (self.visible) self.kick(); }); }, { threshold: 0.15 }).observe(this.root);
     } else { this.visible = true; this.kick(); }
@@ -187,31 +209,29 @@ pl-funnel{display:block}
   };
 
   Funnel.prototype.layout = function () {
-    var self = this, svg = this.svg;
+    var self = this, svg = this.svg, o = this.root.getBoundingClientRect();
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     this.paths = {};
-    var stacked = this.box('free').t > this.box('promo').b - 2;
+    var stacked = this.box('filter').t > this.box('signal').b - 2;
     LINKS.forEach(function (L) {
       var a = self.box(L[0]), b = self.box(L[1]), kind = L[2] || 'flow', d;
       if (kind === 'st') {
-        if (stacked && L[1] !== 'posts') return;
-        d = 'M' + b.cx + ',' + a.b + ' L' + b.cx + ',' + (b.t - 2);
-        if (L[1] === 'meter') { var hb = self.el.querySelector('[data-stage="3"] .plf-h').getBoundingClientRect(), oo = self.root.getBoundingClientRect(); d = 'M' + b.cx + ',' + a.b + ' L' + b.cx + ',' + (hb.top - oo.top - 4); }
-        if (L[1] === 'free') { var hb2 = self.el.querySelector('[data-stage="2"] .plf-h').getBoundingClientRect(), o2 = self.root.getBoundingClientRect(); d = 'M' + b.cx + ',' + a.b + ' L' + b.cx + ',' + (hb2.top - o2.top - 4); }
-        if (L[1] === 'posts') { var hb3 = self.el.querySelector('[data-stage="1"] .plf-h').getBoundingClientRect(), o3 = self.root.getBoundingClientRect(); d = 'M' + (stacked ? a.l + 30 : b.cx) + ',' + a.b + ' L' + (stacked ? a.l + 30 : b.cx) + ',' + (hb3.top - o3.top - 4); }
+        if (stacked && L[1] !== 'radar') return;
+        var hb = self.nodes[L[1]].closest('.plf-col').querySelector('.plf-h').getBoundingClientRect();
+        var x = stacked ? a.l + 30 : b.cx;
+        d = 'M' + x + ',' + a.b + ' L' + x + ',' + (hb.top - o.top - 4);
       } else if (kind === 'ret') {
-        var gx = Math.min(self.box('posts').l, self.box('hub').l) - (stacked ? 16 : 22), r = 12;
-        var y1 = a.cy, y2 = b.cy;
-        d = 'M' + a.l + ',' + y1 + ' L' + (gx + r) + ',' + y1 + ' Q' + gx + ',' + y1 + ' ' + gx + ',' + (y1 - r) +
-            ' L' + gx + ',' + (y2 + r) + ' Q' + gx + ',' + y2 + ' ' + (gx + r) + ',' + y2 + ' L' + b.l + ',' + y2;
+        var gx = Math.min(self.box('radar').l, self.box('signal').l) - (stacked ? 16 : 22), r = 12, y2 = b.cy;
         if (!stacked) {
-          // desktop: leave the hub to the left, run along the gap under stage 1, rise up the left gutter
-          var bot = Math.max(self.box('promo').b + 26, y1);
-          d = 'M' + a.l + ',' + y1 + ' L' + (a.l - 28 + r) + ',' + y1 + ' Q' + (a.l - 28) + ',' + y1 + ' ' + (a.l - 28) + ',' + (y1 + (bot > y1 ? r : 0)) +
-              ' L' + (a.l - 28) + ',' + bot + ' L' + (gx + r) + ',' + bot + ' Q' + gx + ',' + bot + ' ' + gx + ',' + (bot - r) +
+          var bot = Math.max(a.b, self.box('match').b, b.b) + 20;
+          d = 'M' + a.cx + ',' + a.b + ' L' + a.cx + ',' + (bot - r) + ' Q' + a.cx + ',' + bot + ' ' + (a.cx - r) + ',' + bot +
+              ' L' + (gx + r) + ',' + bot + ' Q' + gx + ',' + bot + ' ' + gx + ',' + (bot - r) +
               ' L' + gx + ',' + (y2 + r) + ' Q' + gx + ',' + y2 + ' ' + (gx + r) + ',' + y2 + ' L' + b.l + ',' + y2;
-          self.retPos = { x: (gx + a.l) / 2, y: bot };
+          self.retPos = { x: (gx + a.cx) / 2, y: bot };
         } else {
+          var y1 = a.cy;
+          d = 'M' + a.l + ',' + y1 + ' L' + (gx + r) + ',' + y1 + ' Q' + gx + ',' + y1 + ' ' + gx + ',' + (y1 - r) +
+              ' L' + gx + ',' + (y2 + r) + ' Q' + gx + ',' + y2 + ' ' + (gx + r) + ',' + y2 + ' L' + b.l + ',' + y2;
           self.retPos = { x: gx, y: (y1 + y2) / 2 };
         }
       } else if (b.l >= a.r - 4) {
@@ -226,52 +246,52 @@ pl-funnel{display:block}
       svg.appendChild(p);
       self.paths[L[0] + '>' + L[1]] = { el: p, len: p.getTotalLength() };
     });
-    if (this.retPos && !this.reduce) { this.retLabel.hidden = false; this.retLabel.style.left = this.retPos.x + 'px'; this.retLabel.style.top = this.retPos.y + 'px'; if (stacked) { this.retLabel.style.transform = 'translate(-50%,-50%) rotate(-90deg)'; } else { this.retLabel.style.transform = 'translate(-50%,-50%)'; } }
+    if (this.retPos && !this.reduce) { this.retLabel.hidden = false; this.retLabel.style.left = this.retPos.x + 'px'; this.retLabel.style.top = this.retPos.y + 'px'; this.retLabel.style.transform = stacked ? 'translate(-50%,-50%) rotate(-90deg)' : 'translate(-50%,-50%)'; }
     this.parts.concat(this.queue).forEach(function (pt) { svg.appendChild(pt.c); });
   };
 
-  Funnel.prototype.setLevel = function (v) { this.level = Math.max(0, Math.min(100, v)); this.fill.style.height = this.level + '%'; };
-
   Funnel.prototype.flash = function (k) { var n = this.nodes[k]; if (!n) return; n.classList.add('hit'); setTimeout(function () { n.classList.remove('hit'); }, 380); };
 
-  Funnel.prototype.spawn = function (seq, color, onDone) {
+  Funnel.prototype.tag = function (k) {
+    var t = this.tags[k]; if (!t) return;
+    var s = t.el.children; for (var j = 0; j < s.length; j++) s[j].classList.remove('on');
+    s[t.i++ % s.length].classList.add('on');
+  };
+
+  Funnel.prototype.spawn = function (seq, color) {
     var c = document.createElementNS(NS, 'circle');
     c.setAttribute('r', '4'); c.setAttribute('fill', color); c.style.color = color;
     this.svg.appendChild(c);
-    this.queue.push({ c: c, seq: seq, i: 0, t: 0, color: color, done: onDone, laps: 0 });
+    this.queue.push({ c: c, seq: seq, i: 0, t: 0 });
   };
 
-  Funnel.prototype.newReader = function () {
-    this.spawn(['posts>promo', 'promo>free', 'free>practical', 'practical>hub'], '#60A5FA');
+  Funnel.prototype.newCompany = function () {
+    this.spawn(['radar>signal', 'signal>filter', 'filter>match', 'match>studio', 'studio>act'], '#64748B');
   };
+
+  Funnel.prototype.color = function (pt, col) { pt.c.setAttribute('fill', col); pt.c.style.color = col; };
 
   Funnel.prototype.arrive = function (pt, key) {
     var to = key.split('>')[1];
     this.flash(to);
-    if (STAGE_COLOR[to]) { pt.c.setAttribute('fill', STAGE_COLOR[to]); pt.c.style.color = STAGE_COLOR[to]; }
-    if (to === 'promo' && Math.random() < 0.25) return 'die';
-    if (to === 'free' && Math.random() < 0.12) return 'die';
-    if (to === 'hub') {
-      if (pt.laps < 1 && Math.random() < 0.45) { pt.laps++; pt.seq = pt.seq.concat(['hub>posts', 'posts>promo', 'promo>free', 'free>practical', 'practical>hub']); return 'go'; }
-      pt.c.setAttribute('fill', '#FBBF24'); pt.c.style.color = '#FBBF24'; pt.seq = pt.seq.concat(['hub>meter']); return 'go';
-    }
-    if (to === 'meter') {
-      this.chips.forEach(function (c) { c.classList.remove('on'); });
-      var chip = this.chips[this.chipI++ % this.chips.length]; chip.classList.add('on');
-      if (!this.booking) this.setLevel(this.level + 12);
-      if (this.level >= 72 && !this.booking) this.book();
+    if (to === 'signal') { if (Math.random() < 0.35) return 'die'; this.color(pt, STAGE_COLOR.signal); this.tag('signal'); return 'go'; }
+    if (to === 'filter') { return Math.random() < 0.5 ? 'die' : 'go'; }
+    if (to === 'match') { if (Math.random() < 0.2) return 'die'; this.color(pt, STAGE_COLOR.match); this.tag('match'); return 'go'; }
+    if (to === 'studio') { this.color(pt, STAGE_COLOR.studio); return 'go'; }
+    if (to === 'act') {
+      this.tag('act');
+      if (++this.sent % 3 === 0 && !this.booking) { this.booking = true; this.spawn(['act>call'], '#34D399'); }
       return 'die';
     }
     if (to === 'call') {
       var self = this, call = this.nodes.call;
       call.classList.add('booked');
-      setTimeout(function () { call.classList.remove('booked'); self.setLevel(14); self.booking = false; }, 2600);
+      this.spawn(['call>signal'], '#93C5FD');
+      setTimeout(function () { call.classList.remove('booked'); self.booking = false; }, 2600);
       return 'die';
     }
     return 'go';
   };
-
-  Funnel.prototype.book = function () { this.booking = true; this.spawn(['meter>call'], '#34D399'); };
 
   Funnel.prototype.kick = function () {
     if (this.running || this.reduce) return;
@@ -281,8 +301,8 @@ pl-funnel{display:block}
       if (!self.visible || self.paused || document.hidden) { self.running = false; return; }
       var dt = Math.min(64, now - self.last); self.last = now;
       self.spawnT -= dt;
-      if (self.spawnT <= 0) { self.newReader(); self.spawnT = 450 + Math.random() * 300; }
-      var speed = 0.16; // px per ms
+      if (self.spawnT <= 0) { self.newCompany(); self.spawnT = 260 + Math.random() * 220; }
+      var speed = 0.16;
       self.parts = self.parts.filter(function (pt) {
         var key = pt.seq[pt.i], path = self.paths[key];
         if (!path) { pt.c.remove(); return false; }

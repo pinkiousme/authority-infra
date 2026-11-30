@@ -143,13 +143,15 @@
   var grid = $('#grid'), latest = $('[data-latest]'), related = $('[data-related]');
   if (!grid && !latest && !related) return;
 
+  function mins(r) { return /audit/i.test(r.format || '') ? ' min to complete' : ' min read'; }
+  function link(r) { return r.href || '/resources/' + encodeURIComponent(r.slug); }
   function card(r) {
-    return '<a class="card" href="/resources/' + encodeURIComponent(r.slug) + '">' +
+    return '<a class="card" href="' + esc(link(r)) + '">' +
       '<div class="cv"><span>' + esc(r.format || 'Free resource') + '</span><b>' + esc(r.title) + '</b></div>' +
-      '<div class="cb"><span class="meta">' + esc(r.category) + ' &middot; ' + esc(r.minutes) + ' min read</span>' +
+      '<div class="cb"><span class="meta">' + esc(r.category) + ' &middot; ' + esc(r.minutes) + mins(r) + '</span>' +
       '<h3>' + esc(r.title) + '</h3><p>' + esc(r.summary) + '</p><span class="go">Open the free resource</span></div></a>';
   }
-  var METHOD = { slug: null, href: '/methodology', title: 'How a LinkedIn post becomes a booked call', summary: 'The three-stage path we build for B2B consultants: get noticed, get trusted, get the call.', category: 'Method', minutes: 5, format: 'Guide' };
+  var METHOD = { slug: null, href: '/methodology', title: 'The 7-step Pipeline Opportunity Method', summary: 'How we find agency clients worth talking to: from your ICP and competitor research to buying signals, personalized messages and outreach.', category: 'Method', minutes: 5, format: 'Guide' };
   function methodCard() {
     return '<a class="card" href="/methodology"><div class="cv"><span>Guide</span><b>' + esc(METHOD.title) + '</b></div><div class="cb"><span class="meta">Method &middot; 5 min read</span><h3>' + esc(METHOD.title) + '</h3><p>' + esc(METHOD.summary) + '</p><span class="go">Read how it works</span></div></a>';
   }
@@ -164,10 +166,10 @@
         if (!live.length) { latest.hidden = true; }
         else {
           var r0 = live[0];
-          latest.href = '/resources/' + encodeURIComponent(r0.slug);
+          latest.href = link(r0);
           $('[data-l="title"]', latest).textContent = r0.title;
           $('[data-l="summary"]', latest).textContent = r0.summary;
-          $('[data-l="meta"]', latest).textContent = 'Newest free resource · ' + r0.minutes + ' min read';
+          $('[data-l="meta"]', latest).textContent = 'Newest free resource · ' + r0.minutes + mins(r0);
         }
       }
 

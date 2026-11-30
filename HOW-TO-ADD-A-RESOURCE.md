@@ -18,7 +18,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 
 1. **Pick a slug.** Short, lowercase, hyphens only, e.g. `linkedin-post-kit`. The page will live at `pipelind.com/resources/linkedin-post-kit`.
 2. **Copy the template.** Duplicate `resources/_template` and rename the copy to the slug.
-3. **Fill the page.** In the new `index.html`, replace every `[BRACKETED]` part, including `[SLUG]` in the booking links (this tags bookings by resource in Calendly). Delete the `<meta name="robots" content="noindex, nofollow">` line and the template comment.
+3. **Fill the page.** In the new `index.html`, replace every `[BRACKETED]` part, including `[SLUG]` in the booking links and `[STEP: ...]` on the funnel (this tags bookings by resource in Calendly). Delete the `<meta name="robots" content="noindex, nofollow">` line and the template comment.
 4. **Add the download.** Put the file (e.g. `linkedin-post-kit.zip`) in the same folder. Point both download buttons at the full path, e.g. `/resources/linkedin-post-kit/linkedin-post-kit.zip`. Always use full paths starting with `/resources/` for files and images: the site drops trailing slashes, so a short relative link would look in the wrong folder.
 5. **List it in the hub.** Add one block to `resources/resources.json`:
 
@@ -40,10 +40,13 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 7. **Push to `main`.** Vercel deploys in about a minute. Open the hub and the new page on your phone and check the download and booking buttons.
 
 ## Shared parts you never need to edit per page
-- **The funnel diagram** is one component in `assets/funnel.js`. Every page shows it with `<pl-funnel></pl-funnel>` (resource pages use `<pl-funnel here="resource">` to show "You are here"). Change the text or motion in that one file and every page updates.
+- **The funnel diagram** is one component in `assets/funnel.js`. Every page shows it with `<pl-funnel></pl-funnel>`. On a resource page, set `here="step1"` to `here="step7"` to show "You are here" on the method step the resource belongs to (the no-pitch DM kit uses `step6`, Personalization Studio). The diagram carries its own booking button; set `cta="resource-[slug]-funnel"` so Calendly shows which page it came from. Change the text or motion in that one file and every page updates.
 - **The contents list, reading progress bar, "keep reading" cards and mobile booking button** are automatic. Give every `h2` in the article an `id` and a short `data-short` label and they appear in the contents list.
-- **Motion graphics** live in `assets/motion.js`. Add `data-viz="steps"`, `"count"`, `"run"` or `"engine"` to an element and it animates on scroll (see the homepage for examples). Realistic LinkedIn conversations are built with the same chat markup used in the homepage hero.
+- **Motion graphics** live in `assets/motion.js`. Add `data-viz="steps"`, `"count"`, `"run"` or `"record"` to an element and it animates on scroll (see the homepage and /methodology for examples). Realistic LinkedIn conversations are built with the same chat markup used in the homepage hero.
 - **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
+
+## Who the resources are for
+B2B agency owners in the US, UK, Canada and Australia who want to find the right prospects and start better sales conversations on LinkedIn. Every resource should connect to one step of the 7-step Pipeline Opportunity Method.
 
 ## Rules for every resource
 - Only publish material you own or have written permission to share.

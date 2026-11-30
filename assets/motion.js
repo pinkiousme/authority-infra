@@ -2,7 +2,7 @@
    data-viz="count"  : numbers in [data-to] count up once
    data-viz="steps"  : children with [data-step] switch on one by one (data-interval ms, data-loop ms to repeat)
    data-viz="run"    : adds .run while visible (CSS loops), counts [data-to] numbers on each pass
-   data-viz="engine" : weekly engine output demo with run-mode toggle
+   data-viz="record" : prospect record demo with a "who sends" toggle
    Reduced motion: everything is shown in its finished state. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,39 +51,61 @@
       function () { el.classList.remove('run'); clearInterval(tm); });
   };
 
-  var WEEKS = [
-    [['post', 'Post: Why most B2B pricing pages lose buyers', 'With a custom visual'], ['vis', 'Carousel: 5 pricing-page checks', 'Designed in your brand'], ['res', 'Free resource: Pricing page checklist', 'Lead magnet and its landing page']],
-    [['post', 'Post: The question I ask before any redesign', 'With a custom visual'], ['post', 'Post: What three clients changed first', 'With a custom visual'], ['vis', 'Visual: Before and after pricing table', 'Designed in your brand']],
-    [['post', 'Post: Stop discounting your annual plan', 'With a custom visual'], ['res', 'Free resource: Annual plan calculator', 'Practical companion template'], ['vis', 'Visual: How buyers choose a plan', 'Designed in your brand']],
-    [['post', 'Post: A live pricing page teardown', 'With a custom visual'], ['post', 'Post: What buyers ask before they book', 'With a custom visual'], ['vis', 'Carousel: 4 objections, answered', 'Designed in your brand']]
+  /* Prospect record demo: three made-up prospects, fields fill in one by one */
+  var RECORDS = [
+    { co: 'Northvale', fields: [
+      ['', 'Company', 'Northvale &middot; B2B SaaS &middot; 80 staff &middot; Austin'],
+      ['', 'Decision-maker', 'Daniel Ortiz, VP Marketing'],
+      ['sig', 'Signal', 'Hiring a Head of Growth (job post, 2 days ago)'],
+      ['', 'Competitor context', 'Engages with two rival SEO agencies&rsquo; posts on content ROI'],
+      ['grade', 'ICP match', '<i>A</i> Size, market and need all fit'],
+      ['', 'Angle', 'Keep organic growing while the new hire ramps up'],
+      ['msg', 'First message', '&ldquo;Hi Daniel, saw Northvale is hiring a Head of Growth. While that seat is open, is organic search staying in-house?&rdquo;']] },
+    { co: 'Harlow Health', fields: [
+      ['', 'Company', 'Harlow Health &middot; Healthtech &middot; 140 staff &middot; London'],
+      ['', 'Decision-maker', 'Priya Shah, Marketing Director'],
+      ['sig', 'Signal', 'Announced a Series A last month'],
+      ['', 'Competitor context', 'Follows a rival PPC agency; commented on rising ad costs'],
+      ['grade', 'ICP match', '<i>A</i> Budget just grew, team still small'],
+      ['', 'Angle', 'Scaling paid search without burning the new budget'],
+      ['msg', 'First message', '&ldquo;Hi Priya, congrats on the Series A. Are you scaling paid search with the in-house team, or bringing in help?&rdquo;']] },
+    { co: 'Corvin Logistics', fields: [
+      ['', 'Company', 'Corvin Logistics &middot; Logistics software &middot; 60 staff &middot; Toronto'],
+      ['', 'Decision-maker', 'Marc Dubois, CEO'],
+      ['sig', 'Signal', 'Launched a new product line this week'],
+      ['', 'Competitor context', 'Commented on a rival agencyRecently stopped working with a competing agency (public post)rsquo;s launch-page teardown'],
+      ['grade', 'ICP match', '<i>B</i> Good fit, smaller budget'],
+      ['', 'Angle', 'Launch pages that turn demo traffic into calls'],
+      ['msg', 'First message', '&ldquo;Hi Marc, saw the new product line go live. Is the launch traffic landing on a dedicated page yet?&rdquo;']] }
   ];
 
-  V.engine = function (el) {
-    var list = el.querySelector('.eng-list'), wk = el.querySelector('.eng-week');
-    var modeT = el.querySelector('.eng-mode-t');
+  V.record = function (el) {
+    var list = el.querySelector('.rec-list'), wk = el.querySelector('.eng-week'), modeT = el.querySelector('.eng-mode-t');
+    function mode() { var b = el.querySelector('.eng-mode button[aria-pressed="true"]'); return b ? b.getAttribute('data-st') : 'Ready'; }
     el.querySelectorAll('.eng-mode button').forEach(function (b) {
       b.addEventListener('click', function () {
         el.querySelectorAll('.eng-mode button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         modeT.textContent = b.getAttribute('data-text');
+        var st = list.querySelector('.rec-st span.ok'); if (st) st.textContent = mode();
       });
     });
-    function card(a, ok) {
-      return '<div class="asset"><span class="th ' + a[0] + '" aria-hidden="true"></span><div><b>' + a[1] + '</b><small>' + a[2] + '</small></div><span class="st' + (ok ? ' ok' : '') + '">' + (ok ? 'Approved' : 'Ready for review') + '</span></div>';
-    }
-    if (reduce) { wk.textContent = 'Week 1'; list.innerHTML = WEEKS[0].map(function (a) { return card(a, true); }).join(''); return; }
-    wk.textContent = 'Week 1'; list.innerHTML = WEEKS[0].map(function (a) { return card(a, true); }).join('');
-    var w = 0, timers = [], on = false;
+    function row(f) { return '<div class="rec' + (f[0] ? ' ' + f[0] : '') + '"><small>' + f[1] + '</small><b>' + f[2] + '</b></div>'; }
+    function full(k) { return RECORDS[k].fields.map(row).join('') + '<div class="rec-st"><span class="ok">' + mode() + '</span></div>'; }
+    wk.textContent = '1 of ' + RECORDS.length; list.innerHTML = full(0);
+    if (reduce) return;
+    var k = 0, timers = [], on = false;
     function clear() { timers.forEach(clearTimeout); timers = []; }
-    function week() {
-      wk.textContent = 'Week ' + (w + 1);
+    function show() {
+      var r = RECORDS[k % RECORDS.length];
+      wk.textContent = (k % RECORDS.length + 1) + ' of ' + RECORDS.length;
       list.innerHTML = '';
-      WEEKS[w % WEEKS.length].forEach(function (a, i) {
-        timers.push(setTimeout(function () { list.insertAdjacentHTML('beforeend', card(a, false)); }, 300 + i * 450));
-        timers.push(setTimeout(function () { var s = list.children[i] && list.children[i].querySelector('.st'); if (s) { s.textContent = 'Approved'; s.classList.add('ok'); } }, 2200 + i * 350));
-      });
-      timers.push(setTimeout(function () { w++; week(); }, 5200));
+      r.fields.forEach(function (f, i) { timers.push(setTimeout(function () { list.insertAdjacentHTML('beforeend', row(f)); }, 250 + i * 420)); });
+      var t = 250 + r.fields.length * 420;
+      timers.push(setTimeout(function () { list.insertAdjacentHTML('beforeend', '<div class="rec-st"><span>Researched</span></div>'); }, t));
+      timers.push(setTimeout(function () { var s = list.querySelector('.rec-st span'); if (s) { s.textContent = mode(); s.classList.add('ok'); } }, t + 900));
+      timers.push(setTimeout(function () { k++; show(); }, t + 4200));
     }
-    watch(el, function () { if (on) return; on = true; week(); }, function () { on = false; clear(); });
+    watch(el, function () { if (on) return; on = true; show(); }, function () { on = false; clear(); });
   };
 
   document.querySelectorAll('[data-viz]').forEach(function (el) { var f = V[el.getAttribute('data-viz')]; if (f) f(el); });

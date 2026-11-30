@@ -1,12 +1,12 @@
 # The no-pitch DM kit, from Pipelind
 
-Put your free resource in front of the people who could hire you, with short LinkedIn messages that read like a note from a peer.
+Start sales conversations on LinkedIn without pitching. Short messages that open with something real about the prospect, give them something useful and ask for nothing. Built for B2B agency owners.
 
 Free to use and share. More free resources: https://www.pipelind.com/resources
 
 ## The four steps
 
-1. **Choose who gets a message.** Pick 30 to 50 people who match your best clients. Small and hand-picked beats big and broad.
+1. **Choose who gets a message, and why now.** Pick 30 to 50 people who match your best clients. Small and hand-picked beats big and broad. Look for a true reason to reach out now: a job ad, a launch, funding, a new leader or a relevant post. A signal shows relevance, not that they're ready to buy, so don't pitch.
 2. **Connect before you message.** Send the connection request without a pitch. Wait a few days after they accept, so your message doesn't feel attached to the request.
 3. **Run the prompt below** in Claude, ChatGPT or Gemini. Fill in the five inputs. Edit the output until it sounds like you.
 4. **Send, nudge once, then stop.** No reply after one nudge means not now. Stay visible with your posts instead.
@@ -16,7 +16,7 @@ When someone replies, answer what they said. Don't pitch. If they ask about work
 ## The prompt
 
 ```
-You write LinkedIn direct messages for a B2B consultant who wants to give a free resource to people who could one day hire them. Every message must read like a short note from a busy peer, never like sales outreach.
+You write LinkedIn direct messages for a B2B agency owner who wants to start sales conversations by giving a free resource to people who could one day hire the agency. Every message must read like a short note from a busy peer, never like sales outreach.
 
 Here is what I'm giving you:
 
@@ -24,12 +24,12 @@ Here is what I'm giving you:
 2. WHAT I SELL: [your service in one or two sentences]
 3. MY FREE RESOURCE: [its title, what it helps with, and the link. Paste the full text if you can.]
 4. WHY IT EXISTS: [the true story behind it, e.g. "I built it for a SaaS client last quarter" or "it's the checklist I use on every engagement". Leave blank if there is no story.]
-5. THE PERSON (optional): [their first name, role, company and anything specific from their profile or recent posts]
+5. THE PERSON AND WHY NOW (optional): [their first name, role, company, and a true public signal such as a job ad, a launch, funding, a new leader or a recent post]
 
 Write these four things.
 
 MESSAGE A: THE RESOURCE DROP (3 sentences at most)
-- Open with something true and specific about the person or their world, in plain words.
+- Open with something true and specific about the person or their world, in plain words. If THE PERSON AND WHY NOW names a signal, open with it, exactly as stated. Never add a signal that isn't there.
 - In one sentence, say why the resource exists, using only what's in WHY IT EXISTS. If that's blank, say you put it together for people in their role. Never invent a client, a result or a number.
 - Give the link. Don't ask permission to send it and don't ask for a call.
 - Sign off with my first name only.
@@ -68,8 +68,8 @@ Rules for every line:
 - LinkedIn sets its own limits on invitations and messages and changes them. Send by hand, in small batches, and don't use automation tools that break LinkedIn's terms.
 - Reply rates depend on your list, your resource and your profile. Nobody can promise a number.
 
-## Want this done for you, every week?
+## Want the research done for you?
 
-Pipelind builds B2B consultants and fractional executives their own LinkedIn engine: a personalised system in your own Claude account, trained on your voice, buyers and offer, that creates posts, custom visuals and free resources like this one every week. It launches with your first lead magnet, resource page and hub ready, and connects to your booking link. Run it yourself or have us run it. Live in 30 days.
+Pipelind runs the Pipeline Opportunity System for B2B agency owners: ICP research, competitor intelligence, buying-signal research, prospect filtering and prioritization, and personalized LinkedIn messages and follow-ups. Your team sends them, we run the campaigns for you, or you add a Fractional SDR.
 
-Book a free 30-minute strategy meeting: https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&utm_medium=resource-file&utm_campaign=no-pitch-dm-kit
+Book a free 30-minute Pipeline Strategy Call: https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&utm_medium=resource-file&utm_campaign=no-pitch-dm-kit

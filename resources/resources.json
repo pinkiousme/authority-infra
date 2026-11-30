@@ -2,11 +2,22 @@
   {
     "slug": "no-pitch-dm-kit",
     "title": "The no-pitch DM kit",
-    "summary": "One prompt that writes short, honest LinkedIn messages to put your free resource in front of the people who could hire you. No pitching.",
-    "category": "LinkedIn",
+    "summary": "One prompt that writes short LinkedIn messages that open with a real reason to talk, give the prospect something useful, and ask for nothing. Built for agency owners.",
+    "category": "LinkedIn outreach",
     "format": "Prompt",
     "minutes": 12,
     "published": "2026-11-29",
+    "status": "live"
+  },
+  {
+    "slug": "agency-pipeline-leak-audit",
+    "href": "/pipeline-readiness",
+    "title": "The Agency Pipeline Leak Audit",
+    "summary": "14 quick questions that score your outbound across 7 areas, show your biggest leak and give you a 3-step fix plan.",
+    "category": "Prospecting",
+    "format": "Interactive audit",
+    "minutes": 3,
+    "published": "2026-11-26",
     "status": "live"
   }
 ]
