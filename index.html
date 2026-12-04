@@ -1,420 +1,473 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Agency Clients Worth Talking To on LinkedIn | Pipelind</title>
-<meta name="description" content="For B2B agency owners. We research your competitors and buying signals, find the companies worth contacting, and write personalized LinkedIn messages that start sales conversations. You send them, or we run it for you.">
-<link rel="canonical" href="https://www.pipelind.com/">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="author" content="Saurabh M.">
-<meta name="theme-color" content="#FFFFFF">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipelind | Authority-to-Calls System for Fractional CFOs</title>
+<meta name="description" content="I turn a Fractional CFO's own framework into discovery calls from LinkedIn: an interactive tool founders use on their own numbers, a sign-up step, and 30 days of posts in your voice. Free working preview within 48 hours.">
+<meta property="og:title" content="Discovery calls from LinkedIn with founders who already trust your method">
+<meta property="og:description" content="The Authority-to-Calls System for Fractional CFOs, built on your own framework. Free working preview within 48 hours.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pipelind">
-<meta property="og:title" content="Know who to message, why now, and what to say">
-<meta property="og:description" content="For B2B agency owners: competitor intelligence, buying signals and personalized LinkedIn outreach that start sales conversations with the right prospects.">
 <meta property="og:url" content="https://www.pipelind.com/">
-<meta property="og:image" content="https://www.pipelind.com/assets/og-pipelind.png">
+<meta property="og:image" content="https://www.pipelind.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pipelind: competitor intelligence, buying signals and personalized LinkedIn outreach for B2B agencies">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A demo diagnostic Pipelind built for a fictional Fractional CFO firm">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Know who to message, why now, and what to say">
-<meta name="twitter:description" content="For B2B agency owners: competitor intelligence, buying signals and personalized LinkedIn outreach that start sales conversations with the right prospects.">
-<meta name="twitter:image" content="https://www.pipelind.com/assets/og-pipelind.png">
-<link rel="alternate" type="text/plain" href="https://www.pipelind.com/llms.txt" title="LLM-readable summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060E'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%236A66A3'/%3E%3Ccircle cx='23' cy='16' r='6' fill='%23FF9900'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": [
-    "Organization",
-    "ProfessionalService"
-   ],
-   "@id": "https://www.pipelind.com/#org",
-   "name": "Pipelind",
-   "url": "https://www.pipelind.com/",
-   "logo": "https://www.pipelind.com/assets/pipelind-logo-dark.png",
-   "image": "https://www.pipelind.com/assets/og-pipelind.png",
-   "email": "saurabh@pipelind.com",
-   "description": "Pipelind helps independent B2B agency owners build a focused outbound pipeline through ICP research, competitor intelligence, buying-signal research and personalized LinkedIn outreach.",
-   "founder": {
-    "@id": "https://www.pipelind.com/#founder"
-   },
-   "sameAs": [
-    "https://www.linkedin.com/in/saurabh-m15/"
-   ],
-   "areaServed": [
-    "United States",
-    "United Kingdom",
-    "Canada",
-    "Australia"
-   ],
-   "knowsAbout": [
-    "B2B prospect research",
-    "Competitor intelligence",
-    "Buying-signal research",
-    "LinkedIn outreach",
-    "Ideal customer profiles",
-    "Fractional SDR services"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://www.pipelind.com/#founder",
-   "name": "Saurabh M.",
-   "jobTitle": "Founder",
-   "worksFor": {
-    "@id": "https://www.pipelind.com/#org"
-   },
-   "image": "https://www.pipelind.com/assets/saurabh-560.jpg",
-   "sameAs": [
-    "https://www.linkedin.com/in/saurabh-m15/"
-   ]
-  },
-  {
-   "@type": "Service",
-   "name": "The Pipeline Opportunity System",
-   "provider": {
-    "@id": "https://www.pipelind.com/#org"
-   },
-   "serviceType": "Done-for-you prospecting intelligence and LinkedIn outbound",
-   "audience": {
-    "@type": "BusinessAudience",
-    "audienceType": "Independent B2B agency owners"
-   },
-   "description": "A 7-step method (ICP Blueprint, Competitor Radar, Signal Hunter, Lead Filter, ICP Match and Prioritization, Personalization Studio, Pipeline Activation) offered as the Pipeline Intelligence Kit, the Pipeline Activation System and Fractional SDR Expansion."
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What exactly do you research?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Your competitors and how they position, public business signals such as hiring, funding, launches, leadership changes and relevant LinkedIn posts, and the decision-makers at companies that match your ideal customer profile."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What’s in a prospect record?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The company, website, decision-maker and LinkedIn profile, company information, business signals, competitor context, an ICP match grade, research notes and a personalization angle. Plus the connection request, first message and follow-ups to send."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What counts as a buying signal?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A public sign that a company may be worth contacting now: a job ad, an expansion, a funding round, a new leader, a launch or a relevant post. We treat a signal as a reason to start a conversation, never as proof that someone is ready to buy."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who sends the messages?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Your choice. Your team can send them from your own or your colleagues’ LinkedIn accounts, we can run the campaigns on the account setup you approve, or you can add a Fractional SDR. Permissions and account arrangements are agreed in writing before anything is sent."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can I keep my personal LinkedIn out of it?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Team members can send from their own accounts, or you can add a Fractional SDR resource. Their identity and affiliation are always disclosed accurately."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How is this different from buying a lead list?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A list gives you names. We give you a reason to contact each person, the context behind it, and the messages and follow-ups to send. Poor matches are filtered out before they ever reach you."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do you send thousands of messages?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. We focus on relevance over volume, with respectful follow-up sequences at reasonable intervals."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How much does it cost?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It depends on your outreach scope, campaign volume, research depth, reply handling and account setup. We agree the scope and investment on the strategy call, and you get it in writing before you commit."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do you guarantee meetings?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No one can honestly promise sales, replies or meetings, so we don’t, unless a specific commitment is agreed separately in writing. We commit to delivering the agreed research, messaging and campaign work, and to improving it every month."
-     }
-    }
-   ]
-  }
- ]
-}
-</script>
+<meta name="theme-color" content="#FAFAF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%2334D399' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.pipelind.com/">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 52 32" fill="none" aria-hidden="true"><circle cx="7" cy="16" r="6" fill="#6A66A3"/><line x1="13" y1="16" x2="20" y2="16" stroke="#6A66A3" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="16" r="5" fill="#6A66A3" opacity=".6"/><line x1="31" y1="16" x2="37" y2="16" stroke="#9490C0" stroke-width="2.5" stroke-linecap="round"/><circle cx="45" cy="16" r="7" fill="#FF9900"/><circle cx="45" cy="16" r="10.5" stroke="#FF9900" stroke-width="1.2" opacity=".35"/></svg><span>Pipelind</span></a>
-    <div class="links"><a href="/methodology">How it works</a><a href="/resources">Free resources</a><a href="/#plans">Ways to work with us</a><a href="/#faq">FAQ</a></div>
-    <a class="btn sm" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-nav" target="_blank" rel="noopener">Book a strategy call</a>
+<a class="skip" href="#request">Skip to the preview request</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top" aria-label="Pipelind, back to top">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0F172A"/><path d="M8.5 14.5l3.6 3.7L19.8 10" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Pipelind</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#formats">Formats</a>
+      <a href="#work">Samples</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-go btn-sm" id="bar-cta" href="#request">Get your free preview</a>
+    <a class="btn btn-line btn-sm" id="bar-book" data-calendly="header" href="https://calendly.com/saurabh_zentro/30-min" target="_blank" rel="noopener" hidden>Book 30 minutes<span class="sr"> (opens in a new tab)</span></a>
   </div>
-</nav>
-<main id="main">
-<header class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="label">For B2B agency owners in the US, UK, Canada and Australia</span>
-    <h1>Know who to message, why now, <em>and what to say.</em></h1>
-    <p class="lead">We research your competitors and buying signals, find the companies worth contacting, and write the LinkedIn messages that start sales conversations for your agency. You send them, or we run it for you.</p>
-    <div class="cta-row"><a class="btn" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-hero" target="_blank" rel="noopener">Book your Pipeline Strategy Call</a><a class="btn ghost" href="#record">See a sample prospect record</a></div>
-    <div class="reassure"><span>Research before outreach</span><span>A documented reason for every prospect</span><span>No mass messaging</span></div>
-    <figure class="proof" style="margin-left:0;margin-right:0">
-      <span class="av" aria-hidden="true">KE</span>
-      <div><p><a class="q" href="https://www.linkedin.com/in/kamemami/" target="_blank" rel="noopener">&ldquo;That context made a huge difference. Instead of guessing who might be a fit, I could prioritize conversations with people already likely to have a need.&rdquo;</a></p>
-      <small><b>Kam Emami</b>, Sales Compensation Leader. Former client, on an earlier pipeline engagement.</small></div>
-    </figure>
-  </div>
-  <div class="msgr hero-phone" data-loop="9000" data-pace="read" role="group" aria-label="Illustrative LinkedIn conversation on a phone: an agency owner opens with a funding and hiring signal, and the prospect books a call">
-    <div class="sig-card" aria-hidden="true"><span class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>From the prospect record</span><b>Fieldline raised a Series B and is hiring 3 SDRs</b><small>ICP match A &middot; Angle: fix the demo page before the new SDRs start</small></div>
-    <div class="phone" aria-hidden="true"><div class="ph-screen">
-      <div class="ph-status"><span>9:41</span><span class="ph-island"></span><span class="ph-sys"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="7" rx="2" fill="currentColor"/><path d="M24 4v4" stroke="currentColor" stroke-linecap="round" opacity=".4"/></svg></span></div>
-      <div class="ph-head"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="li-av p2">RC</span><div class="li-id"><b>Ryan Cole</b><small>VP Marketing at Fieldline &middot; B2B SaaS</small></div><svg class="mr" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
-      <div class="li-body ph-body">
-        <div class="li-day" data-seq="note"><span>Tuesday</span></div>
-        <div class="li-msg" data-seq="me"><span class="li-av p1">MC</span><div><div class="li-who">Maya Chen <span>&middot; 9:12 AM</span></div><p>Hi Ryan, congrats on the Series B. Saw you&rsquo;re hiring three SDRs too. Will they mostly work inbound demo requests, or outbound?</p></div></div>
-        <div class="li-msg" data-seq="them"><span class="li-av p2">RC</span><div><div class="li-who">Ryan Cole <span>&middot; 10:47 AM</span></div><p>Mostly inbound, if our site cooperates. The demo page converts badly right now.</p></div></div>
-        <div class="li-msg" data-seq="me"><span class="li-av p1">MC</span><div><div class="li-who">Maya Chen <span>&middot; 10:52 AM</span></div><p>That&rsquo;s common right after a raise. I wrote up the five demo-page fixes we make most often. Here if it&rsquo;s useful:</p><span class="li-card doc"><i aria-hidden="true"></i><span><b>5 demo-page fixes for B2B SaaS</b><small>northbeam.co/demo-fixes</small></span></span></div></div>
-        <div class="li-seen" data-seq="note"><span class="li-av p2 xs">RC</span></div>
-        <div class="li-day" data-seq="note"><span>Thursday</span></div>
-        <div class="li-msg" data-seq="them"><span class="li-av p2">RC</span><div><div class="li-who">Ryan Cole <span>&middot; 4:31 PM</span></div><p>Shared it with our CMO. Fix 3 is exactly our problem. Could we talk next week?</p></div></div>
-        <div class="li-msg" data-seq="me"><span class="li-av p1">MC</span><div><div class="li-who">Maya Chen <span>&middot; 4:36 PM</span></div><p>Glad it helped. Pick any time that suits you:</p><span class="li-card cal"><i aria-hidden="true"></i><span><b>30-minute intro call</b><small>cal.northbeam.co/intro</small></span></span></div></div>
-        <div class="li-event" data-seq="note"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><div><b>Ryan Cole booked a call</b><small>Tuesday, 2:00 PM &middot; 30 minutes</small></div></div>
-        <div class="typing li-typing" aria-hidden="true"><span class="li-av p2">RC</span><span><i></i><i></i><i></i></span></div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="h-hero">Discovery calls from LinkedIn with founders who already trust your method.</h1>
+        <p class="lede">I build Fractional CFOs an <span class="nw">Authority-to-Calls</span> System. Your framework becomes an interactive tool founders use on their own numbers, and a month of LinkedIn posts in your voice brings them to it. By the time a founder books a call, they’ve seen your method work on their business. You never send a cold message.</p>
+        <div class="formats-strip">
+          <p id="fs-label">The tool at the center runs on your method, in one of six formats. Try one:</p>
+          <ul class="pills" aria-labelledby="fs-label">
+            <li><a class="pill" href="#formats" data-format="0">Diagnostic assessment</a></li>
+            <li><a class="pill" href="#formats" data-format="1">Financial health scorecard</a></li>
+            <li><a class="pill" href="#formats" data-format="2">Valuation calculator</a></li>
+            <li><a class="pill" href="#formats" data-format="3">ROI modeling tool</a></li>
+            <li><a class="pill" href="#formats" data-format="4">Readiness quiz</a></li>
+            <li><a class="pill" href="#formats" data-format="5">Benchmarking tool</a></li>
+          </ul>
+        </div>
+        <ul class="terms">
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Working preview within <b>48</b> hours</span></li>
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Built on your framework and your voice</span></li>
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>You see it working before you pay anything</span></li>
+        </ul>
       </div>
-      <div class="ph-comp"><span class="pl">+</span><div class="ph-in">Write a message&hellip;</div><svg class="sd" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></div>
-      <div class="ph-home"></div>
-    </div></div>
-    <div class="mw-foot"><span>Illustrative. Maya runs a made-up B2B web agency; people and companies are made up.</span><button class="replay" type="button" data-replay>Replay</button></div>
-  </div>
-</div></header>
 
-<section class="sec soft" id="problem"><div class="wrap">
-  <div class="head"><span class="label">The problem</span><h2>You don&rsquo;t have a lead problem. <em>You have a who, why-now and what-to-say problem.</em></h2><p class="lead">Most agency owners who prospect on LinkedIn hit the same four walls.</p></div>
-  <div class="cards3 cards2">
-    <div class="feat">
-      <div class="viz" data-viz="count" aria-hidden="true"><div class="vz-count"><div class="up-row">Contacts on the list <b class="up" data-to="2000">2000</b></div><div>Messages sent <b class="up" data-to="400">400</b></div><div class="zero">Real conversations <b>2</b></div></div><small class="cap">Illustrative</small></div>
-      <h3>Big lists, few real conversations</h3><p>Bought lists are full of companies that don&rsquo;t fit, and nothing tells you which ones have a reason to talk now.</p></div>
-    <div class="feat">
-      <div class="viz" data-viz="steps" data-interval="900" aria-hidden="true"><div class="vz-calls"><div data-step><span>Prospect 1</span><em>&ldquo;Hi {first_name}, I help companies like yours grow&hellip;&rdquo;</em></div><div data-step><span>Prospect 2</span><em>&ldquo;Hi {first_name}, I help companies like yours grow&hellip;&rdquo;</em></div><div data-step><span>Prospect 3</span><em>&ldquo;Hi {first_name}, I help companies like yours grow&hellip;&rdquo;</em></div></div></div>
-      <h3>Messages that read like everyone else&rsquo;s</h3><p>Your prospects get the same template from agency after agency. Without a real reason in the first line, yours gets ignored too.</p></div>
-    <div class="feat">
-      <div class="viz" data-viz="steps" data-interval="160" aria-hidden="true"><div class="vz-bars"><i data-step style="--h:78%" class=""></i><i data-step style="--h:12%" class="lo"></i><i data-step style="--h:8%" class="lo"></i><i data-step style="--h:90%" class=""></i><i data-step style="--h:4%" class="lo"></i><i data-step style="--h:60%" class=""></i><i data-step style="--h:10%" class="lo"></i><i data-step style="--h:34%" class=""></i></div><div class="vz-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div><small class="cap">New work from referrals: feast, then famine (illustrative)</small></div>
-      <h3>Work still depends on referrals</h3><p>Your pipeline rises and falls with whoever happens to recommend you this month.</p></div>
-    <div class="feat">
-      <div class="viz" data-viz="steps" data-interval="700" aria-hidden="true"><div class="vz-calls"><div data-step><span>Monday</span><em>Client deadlines all day</em></div><div data-step><span>Wednesday</span><em>&ldquo;I&rsquo;ll prospect tonight&rdquo;</em></div><div data-step><span>Friday</span><em style="color:var(--bad)">List untouched. Follow-ups missed.</em></div></div></div>
-      <h3>Prospecting loses to client work</h3><p>Research, writing and follow-up take hours you don&rsquo;t have. Hiring, training and managing an in-house SDR is expensive and slow.</p></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap split">
-  <div><span class="label">The shift</span><h2>Timing beats volume. <em>Relevance beats both.</em></h2>
-    <p class="lead" style="margin-top:18px">A company that just hired, raised money, launched something or changed leaders has a reason to rethink who helps it grow.</p>
-    <p>Those changes are public, if someone looks. We find them, check each company against your ideal customer profile, and give every prospect a real reason to hear from you now.</p>
-    <p>A signal points to relevance, not a guaranteed sale. So we use it to start a conversation, never to pitch.</p></div>
-  <div class="feat">
-    <div class="vz-time" data-viz="steps" data-interval="500">
-      <div class="row" data-step><span>No visible change</span><div class="track"><i style="--w:8%"></i></div><b>Low</b></div>
-      <div class="row" data-step><span>Posted a growth job ad</span><div class="track"><i style="--w:55%"></i></div><b>Medium</b></div>
-      <div class="row" data-step><span>New CMO, hiring and a launch</span><div class="track"><i style="--w:100%"></i></div><b>High</b></div>
-      <div class="vz-trust" data-step><span>Relevance</span><div class="meter"><i></i></div><span>Worth a message</span></div>
+      <aside class="request" id="request" aria-labelledby="h-form">
+        <h2 id="h-form" tabindex="-1">Get your free system preview</h2>
+        <p class="request-sub">Send your website or framework docs. Within 48 hours I’ll send back a working tool built on your method.</p>
+        <form id="preview-form" novalidate>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="pair">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
+            <div class="field"><label for="f-firm">Firm</label><input id="f-firm" name="firm" type="text" autocomplete="organization" required aria-describedby="e-firm"><p class="ferr" id="e-firm"></p></div>
+          </div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+          <div class="pair">
+          <div class="field"><label for="f-li">LinkedIn <span class="opt">optional</span></label><input id="f-li" name="linkedin" type="url" inputmode="url" placeholder="linkedin.com/in/you" aria-describedby="e-li"><p class="ferr" id="e-li"></p></div>
+          <div class="field"><label for="f-format">Format <span class="opt">optional</span> <a class="change" id="f-change" href="#formats" hidden>Compare</a></label>
+            <div class="select"><select id="f-format" name="format">
+              <option value="">Suggest one</option>
+              <option>Diagnostic assessment</option>
+              <option>Financial health scorecard</option>
+              <option>Valuation calculator</option>
+              <option>ROI modeling tool</option>
+              <option>Readiness quiz</option>
+              <option>Benchmarking tool</option>
+            </select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div>
+          </div>
+          </div>
+          <div class="field"><label for="f-fw">Your website or framework docs</label><textarea id="f-fw" name="framework" rows="2" required aria-describedby="fw-hint e-fw"></textarea><p class="hint" id="fw-hint">A link to your site or docs, or one principle you judge a business by.</p><p class="ferr" id="e-fw"></p>
+            <div class="tieout" id="tieout" hidden aria-live="polite">
+              <p class="tieout-h">Your tool could ask</p>
+              <p class="tieout-q" data-tie="q"></p>
+              <p class="tieout-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></p>
+            </div>
+          </div>
+          <button class="btn btn-go btn-block" type="submit">Send me my free preview</button>
+          <p class="err" id="form-err" role="alert"></p>
+          <p class="fine"><img src="assets/saurabh-founder.jpg" alt="" width="28" height="28"><span>Saurabh M. builds every preview by hand. Nothing to pay, no call needed.</span></p>
+        </form>
+        <div class="sent" id="form-sent" hidden tabindex="-1">
+          <svg class="sent-tick" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M12 20.5l5.5 5.5L28.5 14"/></svg>
+          <h3>Thank you, <span id="sent-name"></span>.</h3>
+          <ol class="next">
+            <li>I read your framework and build your preview by hand.</li>
+            <li>Within 48 hours I email a link to <span id="sent-email"></span>. If it isn’t there, check your spam folder.</li>
+            <li>You try it. If it fits, we talk scope and price. If not, you owe nothing.</li>
+          </ol>
+          <p>While you wait, <a href="assets/showcase/diagnostic/index.html" target="_blank" rel="noopener">try the demo diagnostic<span class="sr"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <p class="alt">Prefer to talk first? <a data-calendly="hero" href="https://calendly.com/saurabh_zentro/30-min" target="_blank" rel="noopener">Book 30 minutes<span class="sr"> (opens in a new tab)</span></a></p>
+      </aside>
     </div>
-    <small class="small" style="display:block;margin-top:14px;font-size:.78rem">Illustrative. Signals show relevance, not proof that a company will buy.</small>
-  </div>
-</div></section>
+  </section>
 
-<section class="sec soft" id="compare"><div class="wrap">
-  <div class="head"><span class="label">Your options</span><h2>Three ways to fill your pipeline. <em>Only one starts with research.</em></h2><p class="lead">Buy a list, hire someone, or put research behind every message you send.</p></div>
-  <div class="cmp cmp-wrap"><table data-viz="steps" data-interval="260">
-    <thead><tr><th></th><th>A bought lead list</th><th>An in-house SDR</th><th class="us">The Pipeline Opportunity System</th></tr></thead>
-    <tbody>
-      <tr data-step><th>Who&rsquo;s on it</th><td data-label="A bought lead list"><span class="m">Anyone who matches a filter</span></td><td data-label="An in-house SDR"><span class="m">Whoever they find</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">Researched against your ICP</span></td></tr>
-      <tr data-step><th>Why them, why now</th><td data-label="A bought lead list"><span class="n">No reason given</span></td><td data-label="An in-house SDR"><span class="m">Depends on the person</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">A documented signal for each</span></td></tr>
-      <tr data-step><th>What to say</th><td data-label="A bought lead list"><span class="n">Up to you</span></td><td data-label="An in-house SDR"><span class="m">Often a script</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">Personalized messages and follow-ups</span></td></tr>
-      <tr data-step><th>Competitor insight</th><td data-label="A bought lead list"><span class="n">None</span></td><td data-label="An in-house SDR"><span class="n">Rarely</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">Built into your targeting and angles</span></td></tr>
-      <tr data-step><th>Follow-up</th><td data-label="A bought lead list"><span class="n">Up to you</span></td><td data-label="An in-house SDR"><span class="m">When they have time</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">Built into every sequence</span></td></tr>
-      <tr data-step><th>Your time</th><td data-label="A bought lead list"><span class="n">Hours of sorting and writing</span></td><td data-label="An in-house SDR"><span class="n">Hiring, training and managing</span></td><td class="us" data-label="The Pipeline Opportunity System"><span class="y">Approve, then send or hand it over</span></td></tr>
-    </tbody></table></div>
-  <p class="small" style="margin-top:12px">A general comparison of typical options, not a review of any specific provider.</p>
-</div></section>
+  <section class="band" id="formats" aria-labelledby="h-formats">
+    <div class="wrap band-grid">
+      <div class="band-head">
+        <h2 id="h-formats">Every system runs on a tool founders use on their own business.</h2>
+        <p>This is the part that pre-sells the call. A founder answers your questions or enters their numbers, sees where they stand by your standards, and leaves their details to get the full result. You choose the format that fits how you judge a business. Each sample here works; the figures are illustrative.</p>
+        <div class="tabs" role="tablist" aria-label="Tool formats" aria-orientation="vertical">
+          <button role="tab" id="t-0" aria-controls="p-0" aria-selected="true"><b>Diagnostic assessment</b><span>Questions on your framework, scored into a stage and a #1 priority.</span></button>
+          <button role="tab" id="t-1" aria-controls="p-1" aria-selected="false" tabindex="-1"><b>Financial health scorecard</b><span>A graded card across the categories you check.</span></button>
+          <button role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1"><b>Valuation calculator</b><span>Their numbers, your multiples, an indicative range.</span></button>
+          <button role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1"><b>ROI modeling tool</b><span>The return and payback of the change you recommend.</span></button>
+          <button role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1"><b>Readiness quiz</b><span>Raise, sale or audit: how ready, and what’s missing.</span></button>
+          <button role="tab" id="t-5" aria-controls="p-5" aria-selected="false" tabindex="-1"><b>Benchmarking tool</b><span>One metric against the peer range you define.</span></button>
+        </div>
+        <p class="tab-desc" id="tab-desc" aria-hidden="true">Questions on your framework, scored into a stage and a #1 priority.</p>
+      </div>
 
-<section class="sec" id="record"><div class="wrap">
-  <div class="head"><span class="label">What you get</span><h2>Every prospect comes <em>with a reason.</em></h2><p class="lead">No anonymous rows. Each prospect record shows who to contact, why now, how they fit your ICP and the message to send. Your team works from it, or we do.</p></div>
-  <div class="engine" data-viz="record">
-  <div class="eng-core">
-    <h3><span class="pulse" aria-hidden="true"></span>Your prospect records</h3>
-    <span class="k">Every record includes</span>
-    <div class="eng-chips"><span>Company and website</span><span>Decision-maker</span><span>LinkedIn profile</span><span>Business signals</span><span>Competitor context</span><span>ICP match grade</span><span>Research notes</span><span>Personalization angle</span><span>Messages and follow-ups</span></div>
-    <span class="k">Who sends the messages?</span>
-    <div class="eng-mode" role="group" aria-label="Who sends the messages">
-      <button type="button" aria-pressed="true" data-st="Ready for your team" data-text="Your team sends from your own LinkedIn account, or colleagues&rsquo; accounts you authorize. We deliver the research and every message, ready to go.">You send</button>
-      <button type="button" aria-pressed="false" data-st="Queued in your campaign" data-text="We run the agreed campaigns for you: outreach, follow-ups, monitoring and optimization, on the account setup you choose and approve.">We run it</button>
-      <button type="button" aria-pressed="false" data-st="Assigned to your SDR" data-text="Add outsourced SDR capacity and keep your personal LinkedIn out of prospecting. The SDR&rsquo;s identity and affiliation are always disclosed accurately.">Fractional SDR</button>
+      <div class="stage">
+        <!-- Diagnostic -->
+        <div class="app" role="tabpanel" id="p-0" aria-labelledby="t-0" tabindex="0">
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Meridian CFO Advisory · Profit health check</span><span class="app-tag">Sample</span></div>
+          <div class="app-body">
+            <p class="app-meta">Sample question · Cash</p>
+            <fieldset class="q">
+              <legend class="q-text">“Clients pay us within 45 days of invoice.”</legend>
+              <div class="scale">
+                <label><input type="radio" name="dq" value="0"><span><b class="num">0</b>Never</span></label>
+                <label><input type="radio" name="dq" value="1"><span><b class="num">1</b>Rarely</span></label>
+                <label><input type="radio" name="dq" value="2" checked><span><b class="num">2</b>Sometimes</span></label>
+                <label><input type="radio" name="dq" value="3"><span><b class="num">3</b>Usually</span></label>
+                <label><input type="radio" name="dq" value="4"><span><b class="num">4</b>Always</span></label>
+              </div>
+            </fieldset>
+            <div class="readout" aria-live="polite">
+              <div class="readout-row"><span>Cash score so far</span><span class="fig"><b class="num" data-out="d-score">50</b><small class="num">/100</small></span></div>
+              <div class="meter" aria-hidden="true"><i data-bar="d-bar" style="--w:50%"></i></div>
+              <div class="stages" aria-hidden="true"><span data-stage="0">Fragile</span><span data-stage="1">Stable</span><span data-stage="2">Scalable</span></div>
+              <p class="verdict">Stage: <b data-out="d-stage">Stable</b>. #1 priority so far: <b data-out="d-pri">cash collection</b>.</p>
+            </div>
+          </div>
+          <div class="app-foot"><p>Illustrative. Yours asks your questions, in your order.</p><a class="go" href="#request" data-pick="Diagnostic assessment">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+
+        <!-- Scorecard -->
+        <div class="app" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0" hidden>
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Northbridge Finance · Financial health scorecard</span><span class="app-tag">Sample</span></div>
+          <div class="app-body sc">
+            <div class="sc-overall"><span>Overall grade</span><b class="num">B−</b></div>
+            <ul class="sc-list">
+              <li><button type="button" aria-pressed="false" data-note="Twelve weeks of runway and a weekly cash view. Keep it that way."><span>Cash position</span><i aria-hidden="true" style="--w:88%"></i><b class="num">A−</b></button></li>
+              <li><button type="button" aria-pressed="false" data-note="Gross margin is steady, but below the target set for your stage."><span>Margin</span><i aria-hidden="true" style="--w:72%"></i><b class="num">B</b></button></li>
+              <li><button type="button" class="low" aria-pressed="false" data-note="Rates haven’t moved in 18 months. This is where margin leaks first."><span>Pricing</span><i aria-hidden="true" style="--w:54%"></i><b class="num">C</b></button></li>
+              <li><button type="button" aria-pressed="false" data-note="The monthly pack lands on day 9. Good; day 5 is the target."><span>Reporting</span><i aria-hidden="true" style="--w:80%"></i><b class="num">B+</b></button></li>
+              <li><button type="button" class="low" aria-pressed="true" data-note="No rolling forecast, so decisions run on last month’s numbers. Start here."><span>Forecasting</span><i aria-hidden="true" style="--w:36%"></i><b class="num">D</b></button></li>
+            </ul>
+            <p class="sc-note" aria-live="polite" data-out="sc-note">No rolling forecast, so decisions run on last month’s numbers. Start here.</p>
+          </div>
+          <div class="app-foot"><p>Illustrative. Select a category to read its finding.</p><a class="go" href="#request" data-pick="Financial health scorecard">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+
+        <!-- Valuation -->
+        <div class="app" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Meridian CFO Advisory · What is your business worth?</span><span class="app-tag">Sample</span></div>
+          <div class="app-body calc">
+            <div class="inputs">
+              <div class="range"><label for="v-rev">Annual revenue <output class="num" for="v-rev" data-show="v-rev">$6.0M</output></label><input type="range" id="v-rev" min="1" max="20" step="0.5" value="6"></div>
+              <div class="range"><label for="v-mar">EBITDA margin <output class="num" for="v-mar" data-show="v-mar">18%</output></label><input type="range" id="v-mar" min="2" max="35" step="1" value="18"></div>
+              <fieldset class="seg"><legend>Revenue growth</legend>
+                <label><input type="radio" name="vg" value="0"><span>Under 10%</span></label>
+                <label><input type="radio" name="vg" value="1" checked><span>10 to 30%</span></label>
+                <label><input type="radio" name="vg" value="2"><span>Over 30%</span></label>
+              </fieldset>
+            </div>
+            <div class="result" aria-live="polite">
+              <p class="result-k">Indicative value range</p>
+              <p class="result-v"><b class="num" data-out="v-low">$6.5M</b> <span>to</span> <b class="num" data-out="v-high">$9.2M</b></p>
+              <p class="result-s num" data-out="v-math">EBITDA $1.08M × 6.0 to 8.5</p>
+            </div>
+          </div>
+          <div class="app-foot"><p>Illustrative. Yours uses your multiples and your adjustments.</p><a class="go" href="#request" data-pick="Valuation calculator">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+
+        <!-- ROI -->
+        <div class="app" role="tabpanel" id="p-3" aria-labelledby="t-3" tabindex="0" hidden>
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Northbridge Finance · What a fractional CFO returns</span><span class="app-tag">Sample</span></div>
+          <div class="app-body calc">
+            <div class="inputs">
+              <div class="range"><label for="r-fee">Monthly CFO fee <output class="num" for="r-fee" data-show="r-fee">$6,000</output></label><input type="range" id="r-fee" min="2000" max="15000" step="500" value="6000"></div>
+              <div class="range"><label for="r-mo">Engagement length <output class="num" for="r-mo" data-show="r-mo">12 months</output></label><input type="range" id="r-mo" min="3" max="24" step="1" value="12"></div>
+              <div class="range"><label for="r-gain">Yearly gain from fixes <output class="num" for="r-gain" data-show="r-gain">$180k</output></label><input type="range" id="r-gain" min="25000" max="600000" step="5000" value="180000"></div>
+            </div>
+            <div class="result" aria-live="polite">
+              <p class="result-k">Return on the engagement</p>
+              <p class="result-v"><b class="num" data-out="r-roi">150%</b></p>
+              <p class="result-s">Pays for itself in <b class="num" data-out="r-pay">4.8 months</b></p>
+            </div>
+          </div>
+          <div class="app-foot"><p>Illustrative. Yours models the gains your work produces.</p><a class="go" href="#request" data-pick="ROI modeling tool">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+
+        <!-- Readiness -->
+        <div class="app" role="tabpanel" id="p-4" aria-labelledby="t-4" tabindex="0" hidden>
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Meridian CFO Advisory · Are you ready to raise?</span><span class="app-tag">Sample</span></div>
+          <div class="app-body calc">
+            <fieldset class="checks"><legend class="sr">What you have in place</legend>
+              <label><input type="checkbox" value="Reviewed or audited financials" checked><span>Reviewed or audited financials</span></label>
+              <label><input type="checkbox" value="Month-end close within 10 days" checked><span>Month-end close within 10 days</span></label>
+              <label><input type="checkbox" value="A 13-week cash forecast"><span>A 13-week cash forecast</span></label>
+              <label><input type="checkbox" value="A clean cap table" checked><span>A clean cap table</span></label>
+              <label><input type="checkbox" value="A monthly KPI pack"><span>A monthly KPI pack</span></label>
+              <label><input type="checkbox" value="A started data room"><span>A started data room</span></label>
+            </fieldset>
+            <div class="result" aria-live="polite">
+              <p class="result-k">Raise readiness</p>
+              <p class="result-v"><b class="num" data-out="q-pct">50%</b></p>
+              <div class="meter" aria-hidden="true"><i data-bar="q-bar" style="--w:50%"></i></div>
+              <p class="result-s"><b data-out="q-level">Getting there</b>. <span data-out="q-gap">Next: a 13-week cash forecast.</span></p>
+            </div>
+          </div>
+          <div class="app-foot"><p>Illustrative. Yours checks what you check before a raise, sale or audit.</p><a class="go" href="#request" data-pick="Readiness quiz">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+
+        <!-- Benchmark -->
+        <div class="app" role="tabpanel" id="p-5" aria-labelledby="t-5" tabindex="0" hidden>
+          <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-title">Northbridge Finance · How do you compare?</span><span class="app-tag">Sample</span></div>
+          <div class="app-body bm">
+            <fieldset class="seg"><legend>Metric</legend>
+              <label><input type="radio" name="bm" value="gm" checked><span>Gross margin</span></label>
+              <label><input type="radio" name="bm" value="dso"><span>Days to get paid</span></label>
+              <label><input type="radio" name="bm" value="nrr"><span>Net revenue retention</span></label>
+            </fieldset>
+            <div class="range"><label for="b-val">Your number <output class="num" for="b-val" data-show="b-val">61%</output></label><input type="range" id="b-val" min="20" max="90" step="1" value="61"></div>
+            <div class="bm-chart" aria-hidden="true">
+              <div class="bm-track"><span class="bm-band" data-bm="band"></span><span class="bm-you" data-bm="you"><i class="num" data-bm="youlab">61%</i></span></div>
+              <div class="bm-scale num"><span data-bm="min">20%</span><span data-bm="max">90%</span></div>
+            </div>
+            <p class="verdict" aria-live="polite"><b data-out="b-verdict">Inside the peer range.</b> <span data-out="b-peer">Peer range 55 to 72%.</span></p>
+          </div>
+          <div class="app-foot"><p>Illustrative. Yours uses the peer ranges you trust.</p><a class="go" href="#request" data-pick="Benchmarking tool">Request a preview of this format <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </div>
     </div>
-    <p class="eng-mode-t" aria-live="polite">Your team sends from your own LinkedIn account, or colleagues&rsquo; accounts you authorize. We deliver the research and every message, ready to go.</p>
-  </div>
-  <div class="eng-out">
-    <div class="eng-top"><b>Prospect record</b><span class="eng-week">1 of 3</span></div>
-    <div class="eng-list rec-list"></div>
-    <div class="eng-dest">Delivered to <span>Your prospect database</span><span>Your team</span><span>Your campaigns</span></div>
-    <small class="small" style="display:block;margin-top:10px;font-size:.78rem">Illustrative records for a made-up SEO agency. People, companies and signals are made up.</small>
-  </div>
-</div>
-</div></section>
+  </section>
 
-<section class="sec soft" id="method"><div class="wrap">
-  <div class="head"><span class="label">The method</span><h2>Seven steps from your ICP <em>to a sales conversation.</em></h2><p class="lead">Each step feeds the next, so nothing reaches a prospect without research behind it.</p></div>
-  <ol class="tl tl7 draw" data-viz="steps" data-interval="320">
-    <li data-step><span class="days">Step 1</span><h3>ICP Blueprint</h3><p>Who you serve best, who to skip, and the clients you want more of.</p></li>
-    <li data-step><span class="days">Step 2</span><h3>Competitor Radar</h3><p>Who your competitors target, how they position, and the angles that leaves open.</p></li>
-    <li data-step><span class="days">Step 3</span><h3>Signal Hunter</h3><p>Hiring, funding, launches, new leaders and posts that make a company worth contacting now.</p></li>
-    <li data-step><span class="days">Step 4</span><h3>Lead Filter</h3><p>Poor matches removed or flagged before anyone writes a word.</p></li>
-    <li data-step><span class="days">Step 5</span><h3>ICP Match</h3><p>Prospects ranked by fit, with research notes and a personalization angle.</p></li>
-    <li data-step><span class="days">Step 6</span><h3>Personalization Studio</h3><p>Connection request, first message and follow-ups, written from the research.</p></li>
-    <li data-step><span class="days">Step 7</span><h3>Pipeline Activation</h3><p>You send, we run the campaigns, or you add a Fractional SDR.</p></li>
-  </ol>
-  <div class="cta-row" style="margin-top:36px"><a class="btn ghost" href="/methodology">See every step in detail</a></div>
-</div></section>
+  <section class="sec why" aria-labelledby="h-why">
+    <div class="wrap split">
+      <h2 id="h-why">Founders book calls with the CFO whose thinking they’ve already seen.</h2>
+      <div class="why-body">
+        <p>Most CFOs on LinkedIn post good advice and collect likes. The founder reading it still can’t tell what working with you would change for their business, so the first call goes on explaining what you do.</p>
+        <p>The system closes that gap. Your posts make the argument, your tool lets a founder test it on their own numbers, and their results reach your inbox before they reach your calendar. The call starts where your method left off.</p>
+        <table class="compare">
+          <caption class="sr">LinkedIn on its own compared with an Authority-to-Calls System</caption>
+          <thead><tr><th scope="col">LinkedIn on its own</th><th scope="col">With your system</th></tr></thead>
+          <tbody>
+            <tr><td>Posts that earn likes</td><td>Posts that send readers to your tool</td></tr>
+            <tr><td>Cold messages to find prospects</td><td>Founders who come to you through your posts</td></tr>
+            <tr><td>First calls spent explaining what you do</td><td>First calls that start from their results</td></tr>
+          </tbody>
+        </table>
+        <p class="aside">I never message your network or anyone else’s. Everything runs through your posts and your name.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="sec night" id="how"><div class="wrap">
-  <div class="head"><span class="label">How the system works</span><h2>One connected system, <em>from market research to booked call.</em></h2><p class="lead">Many companies go in. Only the ones that fit your ICP and have a reason to talk come out the other side, each with a message written for them.</p></div>
-  <pl-funnel cta="home-funnel"></pl-funnel>
-</div></section>
+  <section class="sec what" id="what" aria-labelledby="h-what">
+    <div class="wrap">
+      <h2 id="h-what" class="h-narrow">Your 30-day authority pack, built for you.</h2>
+      <p class="intro">You send your website or framework docs and five posts you’ve written. I build everything below, on your method and in your voice.</p>
+      <ol class="parts">
+        <li>
+          <h3>The interactive tool</h3>
+          <p>Built on your framework, in the format that fits it: your questions or inputs, your scoring logic, your next steps. Founders see their result on screen right away.</p>
+          <a class="go" href="#work" data-open="0">See sample screens <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
+        </li>
+        <li>
+          <h3>The sign-up step</h3>
+          <p>The full result unlocks with a name and email. Each founder’s details and results land in your inbox, so you know their numbers before the call.</p>
+          <a class="go" href="#work" data-open="3">See the sign-up step <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
+        </li>
+        <li>
+          <h3><span class="num">15</span> LinkedIn posts with graphics</h3>
+          <p>A month of posts in your voice, built from your framework, with static and animated graphics. Each one points readers to your tool. Scheduling the whole pack takes under 5 minutes.</p>
+          <a class="go" href="#work" data-open="2">See a graphic <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-<section class="sec soft" id="plans"><div class="wrap">
-  <div class="head"><span class="label">Ways to work with us</span><h2>Choose how much <em>you hand over.</em></h2><p class="lead">Every plan starts with the same research. The difference is who sends the messages.</p></div>
-  <div class="plans">
-    <div class="plan"><span class="tag">You send</span><h3>Pipeline Intelligence Kit</h3><p class="sub">Research, qualification and personalized messages, delivered to your team.</p><ul>
-      <li>Strategy and ICP mapping</li><li>Competitor and buying-signal research</li><li>Decision-makers found, filtered and prioritized</li><li>Connection requests, first messages and follow-ups for every prospect</li><li>An organized prospect database with research notes</li><li>A monthly delivery report</li></ul>
-      <p class="ideal">For owners who want to keep outreach in-house, without the hours of research and writing.</p></div>
-    <div class="plan feature"><span class="tag">We run it</span><h3>Pipeline Activation System</h3><p class="sub">Everything in the Intelligence Kit, plus we manage your LinkedIn campaigns.</p><ul>
-      <li>Campaign strategy and segmentation</li><li>Campaign setup on the accounts you approve</li><li>Outreach and follow-up execution</li><li>Reply monitoring and response classification, if agreed</li><li>Ongoing targeting and messaging refinement</li><li>Performance reporting</li></ul>
-      <p class="ideal">For owners who want outbound handled, from research to conversations.</p></div>
-    <div class="plan"><span class="tag add">Add-on</span><h3>Fractional SDR Expansion</h3><p class="sub">Extra outreach capacity, added to a managed campaign.</p><ul>
-      <li>An outsourced sales-development resource</li><li>Prospect research and LinkedIn outreach</li><li>Follow-up management and campaign monitoring</li><li>Reply handling and qualification, where agreed</li><li>Campaign reporting</li><li>Add more SDRs as your campaigns grow</li></ul>
-      <p class="ideal">For owners who&rsquo;d rather keep their personal LinkedIn out of prospecting. The SDR&rsquo;s identity and affiliation are always disclosed accurately.</p></div>
-  </div>
-  <div class="after"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Your accounts, your rules.</b> Messages go out from the setup you choose: your own LinkedIn, colleagues&rsquo; or team members&rsquo; accounts, or a Fractional SDR. Scope, permissions and platform rules are agreed in writing before anything is sent.</div></div>
-  <div class="gets" role="list" aria-label="Bonuses, depending on your plan"><span class="gl" role="listitem">Depending on your plan:</span><span role="listitem"><i></i>ICP Clarity Workshop</span><span role="listitem"><i></i>Competitor Intelligence Report</span><span role="listitem"><i></i>Outreach Angle Library</span><span role="listitem"><i></i>Follow-Up Message Library</span><span role="listitem"><i></i>Campaign Review</span><span role="listitem"><i></i>Prospecting SOP</span></div>
-  <div class="cta-row" style="margin-top:36px"><a class="btn" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-plans" target="_blank" rel="noopener">Book your Pipeline Strategy Call</a><span class="small">Investment is set on the call, based on your scope, volume and research needs.</span></div>
-</div></section>
+  <section class="work" id="work" aria-labelledby="h-work">
+    <div class="wrap work-head">
+      <h2 id="h-work">What a finished system looks like.</h2>
+      <p>Samples built for fictional firms. Each one is styled in the firm’s own brand. Client work stays private. Select any sample to see it full size.</p>
+      <div class="work-actions">
+        <button class="btn btn-line btn-sm" type="button" id="tray-toggle" aria-pressed="false">Pause</button>
+        <a class="btn btn-line btn-sm" href="assets/showcase/diagnostic/index.html" target="_blank" rel="noopener">Try the live demo<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <div class="lanes" id="lanes">
+      <div class="lane" data-dir="left">
+        <ul class="track">
+          <li><button class="ex ex-wide" type="button" data-full="assets/showcase/screens/diag-intro.webp" data-cap="Diagnostic, opening screen. Meridian CFO Advisory (fictional)."><span class="ex-img"><img src="assets/showcase/screens/diag-intro.webp" alt="Diagnostic opening screen with headline, example report and start button" width="1280" height="800" loading="lazy"></span><span class="ex-cap"><b>Opening screen</b><small>Diagnostic</small></span></button></li>
+          <li><button class="ex ex-wide" type="button" data-full="assets/showcase/screens/diag-quiz.webp" data-cap="Diagnostic, one-tap question on a 0 to 4 scale."><span class="ex-img"><img src="assets/showcase/screens/diag-quiz.webp" alt="Diagnostic question with five answer buttons and a progress bar" width="1280" height="800" loading="lazy"></span><span class="ex-cap"><b>One-tap question</b><small>Diagnostic</small></span></button></li>
+          <li><button class="ex ex-tall" type="button" data-full="assets/showcase/graphics/meridian-anim.gif" data-cap="Animated LinkedIn graphic, 4-second loop, promoting the diagnostic."><span class="ex-img"><img src="assets/showcase/graphics/meridian-anim-poster.webp" alt="Animated graphic scanning an example scorecard report (still frame; opens animated)" width="1080" height="1350" loading="lazy"><i class="anim">Plays when opened</i></span><span class="ex-cap"><b>Animated graphic</b><small>LinkedIn post</small></span></button></li>
+          <li><button class="ex ex-wide" type="button" data-full="assets/showcase/screens/diag-gate.webp" data-cap="Sign-up step: the headline score shows first, the full report unlocks with name and email."><span class="ex-img"><img src="assets/showcase/screens/diag-gate.webp" alt="Headline score beside the email form that unlocks the full report" width="1280" height="800" loading="lazy"></span><span class="ex-cap"><b>Sign-up step</b><small>Lead capture</small></span></button></li>
+          <li><button class="ex ex-wide" type="button" data-full="assets/showcase/screens/diag-report.webp" data-cap="Full report: score, stage, #1 priority and area-by-area results."><span class="ex-img"><img src="assets/showcase/screens/diag-report.webp" alt="Report with score ring, stage track, top priority and area bars" width="1280" height="800" loading="lazy"></span><span class="ex-cap"><b>Full report</b><small>Diagnostic</small></span></button></li>
+          <li><button class="ex ex-wide" type="button" data-full="assets/showcase/screens/diag-plan.webp" data-cap="Report tools: a fix plan and a calculator the prospect uses with their own numbers."><span class="ex-img"><img src="assets/showcase/screens/diag-plan.webp" alt="Fix plan steps and a cash calculator" width="1280" height="800" loading="lazy"></span><span class="ex-cap"><b>Plan and calculator</b><small>Diagnostic</small></span></button></li>
+        </ul>
+      </div>
+      <div class="lane" data-dir="right">
+        <ul class="track">
+          <li><button class="ex ex-tall" type="button" data-full="assets/showcase/graphics/meridian-01.webp" data-cap="Static LinkedIn infographic, 1080 x 1350."><span class="ex-img"><img src="assets/showcase/graphics/meridian-01.webp" alt="Infographic: four places margin leaks" width="1080" height="1350" loading="lazy"></span><span class="ex-cap"><b>Infographic</b><small>LinkedIn post</small></span></button></li>
+          <li><button class="ex ex-tall" type="button" data-full="assets/showcase/graphics/northbridge-anim.gif" data-cap="Animated LinkedIn graphic for Northbridge Finance (fictional)."><span class="ex-img"><img src="assets/showcase/graphics/northbridge-anim-poster.webp" alt="Animated graphic walking through four board questions (still frame; opens animated)" width="1080" height="1350" loading="lazy"><i class="anim">Plays when opened</i></span><span class="ex-cap"><b>Animated graphic</b><small>LinkedIn post</small></span></button></li>
+          <li><button class="ex ex-tall" type="button" data-full="assets/showcase/graphics/meridian-02.webp" data-cap="Static infographic explaining the CFO's framework."><span class="ex-img"><img src="assets/showcase/graphics/meridian-02.webp" alt="Infographic: fix the lowest rung first" width="1080" height="1350" loading="lazy"></span><span class="ex-cap"><b>Framework graphic</b><small>LinkedIn post</small></span></button></li>
+          <li><button class="ex ex-tall" type="button" data-full="assets/showcase/graphics/northbridge-01.webp" data-cap="Static infographic for Northbridge Finance (fictional)."><span class="ex-img"><img src="assets/showcase/graphics/northbridge-01.webp" alt="Infographic: four numbers your board asks first" width="1080" height="1350" loading="lazy"></span><span class="ex-cap"><b>Infographic</b><small>LinkedIn post</small></span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><span class="label">Try it first</span><h2>Try the method <em>before you talk to us.</em></h2><p class="lead">Our free resources show how we think about prospecting. Start with the newest one.</p></div>
-  <a class="latest" href="/resources" data-latest>
-    <div class="lt"><small data-l="meta">Free resource</small><h3 data-l="title">Browse the free resources</h3><p data-l="summary">Prompts and kits for agency owners who want better sales conversations on LinkedIn.</p><span class="go">Open the free resource</span></div>
-    <div class="lv" aria-hidden="true"><div class="mini-dm"><span class="me">Saw Northvale is hiring a Head of Growth. I wrote a one-page plan for keeping content moving while you hire. Here if useful.</span><span class="them">Thanks, this is timely. Do you help with this?</span></div></div>
-  </a>
-</div></section>
+  <section class="sec how" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <div class="how-head">
+        <h2 id="h-how" class="h-narrow">How the system turns your posts into booked calls.</h2>
+        <p>Every founder moves through the same four stages, all built on your framework. Many read, fewer test their numbers, and the ones who fit book a call.</p>
+      </div>
+      <figure class="funnel" aria-labelledby="fn-cap">
+        <div class="fn-bar">
+          <ul class="fn-key" aria-label="Legend">
+            <li><i class="k-a"></i>Reading your posts</li>
+            <li><i class="k-b"></i>Testing their numbers</li>
+            <li><i class="k-c"></i>Ready for a call</li>
+          </ul>
+          <button class="btn btn-line btn-sm fn-toggle" type="button" id="fn-toggle" aria-pressed="false" hidden>Pause animation</button>
+        </div>
+        <div class="fn-stage"><svg class="fn-svg fn-svg-h" viewBox="0 0 1200 260" aria-hidden="true" focusable="false"><defs><path id="fph-a0" d="M0 42C190 42 300 123 450 130"/><path id="fph-a1" d="M0 86C190 86 300 126.5 450 130"/><path id="fph-a2" d="M0 130C190 130 300 130 450 130"/><path id="fph-a3" d="M0 174C190 174 300 133.5 450 130"/><path id="fph-a4" d="M0 218C190 218 300 137 450 130"/><path id="fph-b0" d="M450 130C540 92 660 92 750 130"/><path id="fph-b1" d="M450 130C550 130 650 130 750 130"/><path id="fph-b2" d="M450 130C540 168 660 168 750 130"/><path id="fph-c0" d="M750 130C850 130 950 130 1050 130"/></defs><path class="fn-band" d="M0 8L1200 94L1200 166L0 252Z"/><path class="fn-div" d="M300 35.5L300 224.5"/><path class="fn-div" d="M600 57L600 203"/><path class="fn-div" d="M900 78.5L900 181.5"/><path class="fn-edge" d="M0 8L1200 94M0 252L1200 166"/><use href="#fph-a0" class="fn-line fn-line-a"/><use href="#fph-a1" class="fn-line fn-line-a"/><use href="#fph-a2" class="fn-line fn-line-a"/><use href="#fph-a3" class="fn-line fn-line-a"/><use href="#fph-a4" class="fn-line fn-line-a"/><use href="#fph-b0" class="fn-line fn-line-b"/><use href="#fph-b1" class="fn-line fn-line-b"/><use href="#fph-b2" class="fn-line fn-line-b"/><use href="#fph-c0" class="fn-line fn-line-c"/><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite"><mpath href="#fph-a0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite"><mpath href="#fph-a0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-1.7s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-1.26s" repeatCount="indefinite"><mpath href="#fph-a1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-1.26s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-2.96s" repeatCount="indefinite"><mpath href="#fph-a1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-2.96s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-2.52s" repeatCount="indefinite"><mpath href="#fph-a2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-2.52s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-4.22s" repeatCount="indefinite"><mpath href="#fph-a2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-4.22s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-3.77s" repeatCount="indefinite"><mpath href="#fph-a3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-3.77s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-5.47s" repeatCount="indefinite"><mpath href="#fph-a3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-5.47s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-5.03s" repeatCount="indefinite"><mpath href="#fph-a4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-5.03s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.6"><animateMotion dur="3.4s" begin="-6.73s" repeatCount="indefinite"><mpath href="#fph-a4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-6.73s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="4.2"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite"><mpath href="#fph-b0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="4.2"><animateMotion dur="2.8s" begin="-1.04s" repeatCount="indefinite"><mpath href="#fph-b1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="-1.04s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="4.2"><animateMotion dur="2.8s" begin="-2.07s" repeatCount="indefinite"><mpath href="#fph-b2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="-2.07s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-c" r="5.4"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#fph-c0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.2s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-halo" cx="150" cy="130" r="40"/><circle class="fn-node" cx="150" cy="130" r="34"/><g class="fn-ico" transform="translate(150 130) scale(1.5) translate(-12 -12)"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5zM8 8.5h8M8 12h8M8 15.5h5"/></g><circle class="fn-halo" cx="450" cy="130" r="40"/><circle class="fn-node" cx="450" cy="130" r="34"/><g class="fn-ico" transform="translate(450 130) scale(1.5) translate(-12 -12)"><path d="M4 16.5a8 8 0 0 1 16 0M12 16.5l3.6-5.2"/><circle cx="12" cy="16.5" r="1.2"/></g><circle class="fn-halo" cx="750" cy="130" r="40"/><circle class="fn-node" cx="750" cy="130" r="34"/><g class="fn-ico" transform="translate(750 130) scale(1.5) translate(-12 -12)"><path d="M5 6h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 6z"/><path d="M4 7l8 6 8-6"/></g><circle class="fn-halo fn-halo-end" cx="1050" cy="130" r="44"/><circle class="fn-node fn-node-end" cx="1050" cy="130" r="38"/><g class="fn-ico fn-ico-end" transform="translate(1050 130) scale(1.5) translate(-12 -12)"><path d="M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5zM4.5 9.5h15M8.5 3v4M15.5 3v4M9 14.5l2 2 4-4"/></g></svg><svg class="fn-svg fn-svg-v" viewBox="0 0 340 532" aria-hidden="true" focusable="false"><defs><path id="fpv-a0" d="M30 26C30 102 80.2 146 84.6 206"/><path id="fpv-a1" d="M57.3 26C57.3 102 82.4 146 84.6 206"/><path id="fpv-a2" d="M84.6 26C84.6 102 84.6 146 84.6 206"/><path id="fpv-a3" d="M111.9 26C111.9 102 86.8 146 84.6 206"/><path id="fpv-a4" d="M139.2 26C139.2 102 89 146 84.6 206"/><path id="fpv-b0" d="M84.6 206C61 242 61 290 84.6 326"/><path id="fpv-b1" d="M84.6 206C84.6 246 84.6 286 84.6 326"/><path id="fpv-b2" d="M84.6 206C108.2 242 108.2 290 84.6 326"/><path id="fpv-c0" d="M84.6 326C84.6 366 84.6 406 84.6 446"/></defs><path class="fn-band" d="M9 26L62.3 506L106.9 506L160.2 26Z"/><path class="fn-div" d="M26 146L143.2 146"/><path class="fn-div" d="M39.3 266L129.9 266"/><path class="fn-div" d="M52.7 386L116.5 386"/><path class="fn-edge" d="M9 26L62.3 506M160.2 26L106.9 506"/><use href="#fpv-a0" class="fn-line fn-line-a"/><use href="#fpv-a1" class="fn-line fn-line-a"/><use href="#fpv-a2" class="fn-line fn-line-a"/><use href="#fpv-a3" class="fn-line fn-line-a"/><use href="#fpv-a4" class="fn-line fn-line-a"/><use href="#fpv-b0" class="fn-line fn-line-b"/><use href="#fpv-b1" class="fn-line fn-line-b"/><use href="#fpv-b2" class="fn-line fn-line-b"/><use href="#fpv-c0" class="fn-line fn-line-c"/><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite"><mpath href="#fpv-a0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite"><mpath href="#fpv-a0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-1.7s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-1.26s" repeatCount="indefinite"><mpath href="#fpv-a1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-1.26s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-2.96s" repeatCount="indefinite"><mpath href="#fpv-a1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-2.96s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-2.52s" repeatCount="indefinite"><mpath href="#fpv-a2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-2.52s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-4.22s" repeatCount="indefinite"><mpath href="#fpv-a2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-4.22s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-3.77s" repeatCount="indefinite"><mpath href="#fpv-a3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-3.77s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-5.47s" repeatCount="indefinite"><mpath href="#fpv-a3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-5.47s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-5.03s" repeatCount="indefinite"><mpath href="#fpv-a4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-5.03s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-a" r="3.2"><animateMotion dur="3.4s" begin="-6.73s" repeatCount="indefinite"><mpath href="#fpv-a4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" begin="-6.73s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="3.8"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite"><mpath href="#fpv-b0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="3.8"><animateMotion dur="2.8s" begin="-1.04s" repeatCount="indefinite"><mpath href="#fpv-b1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="-1.04s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-b" r="3.8"><animateMotion dur="2.8s" begin="-2.07s" repeatCount="indefinite"><mpath href="#fpv-b2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.8s" begin="-2.07s" repeatCount="indefinite"/></circle><circle class="fn-dot fn-dot-c" r="4.9"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#fpv-c0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.2s" begin="0s" repeatCount="indefinite"/></circle><circle class="fn-halo" cx="84.6" cy="86" r="33.9"/><circle class="fn-node" cx="84.6" cy="86" r="27.9"/><g class="fn-ico" transform="translate(84.6 86) scale(1.2) translate(-12 -12)"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5zM8 8.5h8M8 12h8M8 15.5h5"/></g><text class="fn-lab" x="182" y="91"><tspan class="fn-lab-n">1</tspan><tspan dx="8">Attract</tspan></text><circle class="fn-halo" cx="84.6" cy="206" r="33.9"/><circle class="fn-node" cx="84.6" cy="206" r="27.9"/><g class="fn-ico" transform="translate(84.6 206) scale(1.2) translate(-12 -12)"><path d="M4 16.5a8 8 0 0 1 16 0M12 16.5l3.6-5.2"/><circle cx="12" cy="16.5" r="1.2"/></g><text class="fn-lab" x="182" y="211"><tspan class="fn-lab-n">2</tspan><tspan dx="8">Prove authority</tspan></text><circle class="fn-halo" cx="84.6" cy="326" r="33.9"/><circle class="fn-node" cx="84.6" cy="326" r="27.9"/><g class="fn-ico" transform="translate(84.6 326) scale(1.2) translate(-12 -12)"><path d="M5 6h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 6z"/><path d="M4 7l8 6 8-6"/></g><text class="fn-lab" x="182" y="331"><tspan class="fn-lab-n">3</tspan><tspan dx="8">Capture and qualify</tspan></text><circle class="fn-halo fn-halo-end" cx="84.6" cy="446" r="37.2"/><circle class="fn-node fn-node-end" cx="84.6" cy="446" r="31.2"/><g class="fn-ico fn-ico-end" transform="translate(84.6 446) scale(1.2) translate(-12 -12)"><path d="M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5zM4.5 9.5h15M8.5 3v4M15.5 3v4M9 14.5l2 2 4-4"/></g><text class="fn-lab" x="182" y="451"><tspan class="fn-lab-n">4</tspan><tspan dx="8">Booked calls</tspan></text></svg></div>
+        <figcaption id="fn-cap" class="sr">The prospect journey, from your LinkedIn posts to a booked discovery call</figcaption>
+        <ol class="fn-list">
+          <li><h3><span class="fn-n">1</span>Attract</h3><p><b>15 human-voiced LinkedIn posts with animated graphics</b>, written 100% in your voice. Each one sends readers to your tool.</p></li>
+          <li><h3><span class="fn-n">2</span>Prove authority</h3><p><b>Your interactive financial tool</b>: a diagnostic, scorecard, valuation calculator, ROI model, readiness quiz or benchmark, built on your own framework.</p></li>
+          <li><h3><span class="fn-n">3</span>Capture and qualify</h3><p><b>An instant teaser result, then the email gate.</b> The full result unlocks with a work email, and you receive their company and financial gaps automatically.</p></li>
+          <li class="fn-end"><h3><span class="fn-n">4</span>Booked calls</h3><p><b>Pre-sold discovery calls with CEOs and founders</b> who already trust your method and arrive ready to talk.</p></li>
+        </ol>
+      </figure>
+      <h3 class="how-sub" id="h-start">Getting started: a working preview in 48 hours</h3>
+      <ol class="steps" aria-labelledby="h-start">
+        <li><span class="when">Day 0</span><h3>Send your framework</h3><p>A link to your website or docs (a PDF link works), or a few lines on how you judge a company.</p></li>
+        <li><span class="when">Within 48 h</span><h3>See your preview</h3><p>A working tool built on your method. You judge it before you pay anything.</p></li>
+        <li><span class="when">Your call</span><h3>Decide with it in front of you</h3><p>If it fits, we agree scope and price, and you send five of your posts so I can match your voice. If not, you owe nothing.</p></li>
+        <li><span class="when">+7 days</span><h3>Schedule your 30 days</h3><p>Your tool, sign-up step, 15 posts and graphics, ready within 7 days of approving your preview. Scheduling takes under 5 minutes.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<section class="sec soft" id="founder"><div class="wrap founder">
-  <img src="/assets/saurabh-560.jpg" width="547" height="560" alt="Saurabh M., founder of Pipelind" loading="lazy">
-  <div>
-    <span class="label">Who builds it</span>
-    <h2>Built by someone who has been on the receiving end of outreach</h2>
-    <p>For 16+ years I worked in corporate IT with clients across the US and UK, building and customising ERP systems. Much of that time I sat on the buyer side, the side your prospects sit on. The vendor messages that got a reply named something real about our business. The rest were deleted unread.</p>
-    <p>ERP work also taught me that a process only works if every step feeds the next, and it keeps running when no one is watching. Outbound is the same: research, targeting, messaging and follow-up have to connect.</p>
-    <p>Since 2020 I&rsquo;ve built LinkedIn client-acquisition systems for B2B service businesses, including more than two years full-time at CoachPersona. Now I build that process for agency owners: the research, the signals, the messages and, if you want it, the campaigns.</p>
-    <p class="sign">Saurabh M.<small>Founder, Pipelind</small></p>
-  </div>
-</div></section>
+  <section class="sec plans" id="plans" aria-labelledby="h-plans">
+    <div class="wrap split">
+      <div class="plans-head">
+        <h2 id="h-plans">Hand it over, or let me run it.</h2>
+        <p>Both plans include the full system: your tool, the sign-up step and 15 posts with graphics, live 7 days after you approve your preview. You own all of it: the code, the posts and the graphics.</p>
+      </div>
+      <div class="plan-pair">
+        <div class="plan">
+          <h3>Done-For-You</h3>
+          <p class="plan-line">I build it, hand it over, and you run it.</p>
+          <dl>
+            <div><dt>Who runs it</dt><dd>You, from launch day</dd></div>
+            <div><dt>Your time</dt><dd>One launch review, then under 5 minutes to schedule the month from your own LinkedIn</dd></div>
+          </dl>
+        </div>
+        <div class="plan">
+          <h3>Done-With-You</h3>
+          <p class="plan-line">I build it and keep it running with you.</p>
+          <dl>
+            <div><dt>Who runs it</dt><dd>I run the system and send you each month’s posts and graphics</dd></div>
+            <div><dt>Your time</dt><dd>About <span class="num">10</span> minutes a month to review, approve and schedule from your own LinkedIn</dd></div>
+          </dl>
+        </div>
+        <p class="plan-note">Pricing is custom because every framework and scope is different. We discuss it once you’ve seen your preview, so you judge the work first.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="sec" id="fit"><div class="wrap">
-  <div class="head"><span class="label">Is it a fit?</span><h2>Who this is for (and who it isn&rsquo;t)</h2></div>
-  <div class="fit">
-    <div class="yes"><h3>A good fit if you</h3><ul>
-      <li>Run a B2B agency with clearly defined services</li>
-      <li>Have a validated offer and existing clients</li>
-      <li>Have room to take on more clients</li>
-      <li>Want relevant conversations, not message volume</li>
-      <li>Can approve messaging and the account setup</li></ul></div>
-    <div class="no"><h3>Not a fit if you</h3><ul>
-      <li>Don&rsquo;t have a defined service yet</li>
-      <li>Want guaranteed meetings, sales or revenue</li>
-      <li>Want thousands of generic messages sent</li>
-      <li>Won&rsquo;t take part in approvals or account setup</li></ul></div>
-  </div>
-</div></section>
+  <section class="sec about" id="about" aria-labelledby="h-about">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <img src="assets/saurabh-founder.jpg" alt="Saurabh M., founder of Pipelind" width="280" height="280" loading="lazy">
+        <figcaption><b>Saurabh M.</b>Founder, Pipelind</figcaption>
+      </figure>
+      <div class="about-copy">
+        <h2 id="h-about">I’ve sat on the buyer’s side of the table.</h2>
+        <p>For 16+ years I built ERP systems for clients in the US and UK, much of it as the person receiving vendor pitches. The messages I answered named something real about our business. The rest I deleted unread.</p>
+        <p>Since 2020 I’ve built LinkedIn client-acquisition systems for B2B service businesses, including more than two years full-time at CoachPersona. Now I build Authority-to-Calls Systems that let a CFO’s own method do that work: show a founder something true about their business before the first call.</p>
+        <p class="about-links"><a href="https://www.linkedin.com/in/saurabh-m15/" target="_blank" rel="noopener">Connect with me on LinkedIn<span class="sr"> (opens in a new tab)</span></a><span class="dot" aria-hidden="true"></span><a data-calendly="about" href="https://calendly.com/saurabh_zentro/30-min" target="_blank" rel="noopener">Book 30 minutes<span class="sr"> (opens in a new tab)</span></a></p>
+      </div>
+      <blockquote class="quote">
+        <p>“That context made a huge difference. Instead of guessing who might be a fit, I could prioritize conversations with people already likely to have a need.”</p>
+        <footer><b>Kam Emami</b>, Sales Compensation Leader<span>Former client, on an earlier pipeline research engagement. <a href="https://www.linkedin.com/in/saurabh-m15/" target="_blank" rel="noopener">Read it on my LinkedIn<span class="sr"> (opens in a new tab)</span></a></span></footer>
+      </blockquote>
+    </div>
+  </section>
 
-<section class="sec soft" id="meeting"><div class="wrap meet">
-  <div>
-    <span class="label">The next step</span>
-    <h2>Book your Pipeline Strategy Call. Here&rsquo;s what we&rsquo;ll cover.</h2>
-    <ol class="steps" style="margin-top:30px">
-      <li>Your agency, your services and your goals.</li>
-      <li>Your ideal customers, and who to leave out.</li>
-      <li>Your current prospecting process and where it stalls.</li>
-      <li>The competitor and buying-signal research worth doing in your market.</li>
-      <li>Your preferred LinkedIn account setup.</li>
-      <li>The plan that fits, with the campaign strategy and investment.</li>
-    </ol>
-  </div>
-  <div>
-    <div class="commit"><h3><span class="fi g" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Our commitment</h3><p>We deliver the agreed research, qualification, personalization and campaign work, with a focus on relevance, transparency and improving every month. We don&rsquo;t guarantee sales, revenue, replies or meetings unless a specific commitment is agreed separately in writing.</p></div>
-    <a class="btn" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-meeting" target="_blank" rel="noopener">Book your Pipeline Strategy Call</a>
-    <div class="reassure"><span>Free 30-minute call</span><span>Investment set on the call</span><span>A written plan if it&rsquo;s a fit</span></div>
-  </div>
-</div></section>
+  <section class="sec faq" id="faq" aria-labelledby="h-q">
+    <div class="wrap split">
+      <h2 id="h-q">Questions</h2>
+      <div class="queries">
+        <details><summary>Will this bring me discovery calls?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>That’s what it’s built for. Founders use your tool, leave their details and results, and your posts keep bringing new readers to it. I can’t promise a number of calls, because that depends on your audience and how often you post. You see the working preview before you decide anything.</p></details>
+        <details><summary>What does it cost?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Pricing is custom, based on your framework and scope. We discuss it only after you’ve seen your preview.</p></details>
+        <details><summary>Which format should I pick?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>You don’t have to decide. Send your framework and I’ll suggest the one that fits it. Diagnostics and scorecards suit methods built on stages or categories; valuation calculators, ROI models and readiness quizzes suit work on raises, exits and big decisions.</p></details>
+        <details><summary>What do I need to send?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>For the preview, your website or framework docs. A link works. For the full build, five posts you’ve written, so the new ones sound like you.</p></details>
+        <details><summary>Is the preview really free?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Yes. No call and no commitment. If it isn’t right for you, you owe nothing.</p></details>
+        <details><summary>How long does the full build take?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>7 days from the day you approve your preview. Scheduling the 30-day pack after that takes under 5 minutes.</p></details>
+        <details><summary>Do I own what you build?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Yes, on both plans. The tool’s code, the posts and the graphics are yours.</p></details>
+        <details><summary>Will you contact my network or run outreach?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. There’s no bulk outreach. The system works through your own posts and your name.</p></details>
+        <details><summary>Where do leads go?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Straight to your inbox, with each person’s answers and results.</p></details>
+        <details><summary>Do I have to share my LinkedIn?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. It’s optional and only helps me match your voice in the posts.</p></details>
+      </div>
+    </div>
+  </section>
 
-<section class="sec" id="faq"><div class="wrap">
-  <div class="head center"><span class="label">FAQ</span><h2>Questions agency owners ask</h2></div>
-  <div class="faq">
-<details><summary>What exactly do you research?</summary><p>Your competitors and how they position, public business signals such as hiring, funding, launches, leadership changes and relevant LinkedIn posts, and the decision-makers at companies that match your ideal customer profile.</p></details>
-<details><summary>What&rsquo;s in a prospect record?</summary><p>The company, website, decision-maker and LinkedIn profile, company information, business signals, competitor context, an ICP match grade, research notes and a personalization angle. Plus the connection request, first message and follow-ups to send.</p></details>
-<details><summary>What counts as a buying signal?</summary><p>A public sign that a company may be worth contacting now: a job ad, an expansion, a funding round, a new leader, a launch or a relevant post. We treat a signal as a reason to start a conversation, never as proof that someone is ready to buy.</p></details>
-<details><summary>Who sends the messages?</summary><p>Your choice. Your team can send them from your own or your colleagues&rsquo; LinkedIn accounts, we can run the campaigns on the account setup you approve, or you can add a Fractional SDR. Permissions and account arrangements are agreed in writing before anything is sent.</p></details>
-<details><summary>Can I keep my personal LinkedIn out of it?</summary><p>Yes. Team members can send from their own accounts, or you can add a Fractional SDR resource. Their identity and affiliation are always disclosed accurately.</p></details>
-<details><summary>How is this different from buying a lead list?</summary><p>A list gives you names. We give you a reason to contact each person, the context behind it, and the messages and follow-ups to send. Poor matches are filtered out before they ever reach you.</p></details>
-<details><summary>Do you send thousands of messages?</summary><p>No. We focus on relevance over volume, with respectful follow-up sequences at reasonable intervals.</p></details>
-<details><summary>How much does it cost?</summary><p>It depends on your outreach scope, campaign volume, research depth, reply handling and account setup. We agree the scope and investment on the strategy call, and you get it in writing before you commit.</p></details>
-<details><summary>Do you guarantee meetings?</summary><p>No one can honestly promise sales, replies or meetings, so we don&rsquo;t, unless a specific commitment is agreed separately in writing. We commit to delivering the agreed research, messaging and campaign work, and to improving it every month.</p></details>
-  </div>
-</div></section>
-
-<section class="sec night final"><div class="wrap">
-  <h2>Your next clients are already out there. <em>Let&rsquo;s find the ones worth talking to.</em></h2>
-  <p class="lead">One free 30-minute call. We&rsquo;ll map your ideal customers, the signals worth tracking in your market, and the plan that fits how you want to work.</p>
-  <div class="cta-row" style="margin-top:28px"><a class="btn" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-final" target="_blank" rel="noopener">Book your Pipeline Strategy Call</a></div>
-</div></section>
+  <section class="close" aria-labelledby="h-close">
+    <div class="wrap close-in">
+      <h2 id="h-close">See your system working on your own method before you decide anything.</h2>
+      <div class="close-actions">
+        <a class="btn btn-go" href="#request">Get your free preview</a>
+        <a class="go" data-calendly="close" href="https://calendly.com/saurabh_zentro/30-min" target="_blank" rel="noopener">Or book 30 minutes<span class="sr"> (opens in a new tab)</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer class="foot">
-  <div class="wrap">
-    <span>&copy; 2026 Pipelind &middot; Saurabh M.</span>
-    <span class="links-f"><a href="/methodology">How it works</a><a href="/resources">Free resources</a><a href="https://www.linkedin.com/in/saurabh-m15/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:saurabh@pipelind.com">saurabh@pipelind.com</a></span>
+  <div class="wrap foot-in">
+    <span>&copy; <span id="yr">2026</span> Pipelind</span>
+    <span>Samples are built for fictional firms.</span>
+    <a href="https://www.linkedin.com/in/saurabh-m15/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
   </div>
 </footer>
-<div class="mcta"><a class="btn" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=cta&amp;utm_campaign=home-mobile" target="_blank" rel="noopener">Book your free strategy call</a></div>
-<script src="/assets/funnel.js" defer></script>
-<script src="/assets/motion.js" defer></script>
-<script src="/assets/site.js" defer></script>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-cap">
+  <div class="viewer-in">
+    <div class="viewer-frame" id="viewer-frame"><img id="viewer-img" src="assets/showcase/screens/diag-intro.webp" alt="Diagnostic opening screen"></div>
+    <p class="viewer-hint" id="viewer-hint" hidden>Scroll sideways to read the full screen.</p>
+    <div class="viewer-foot">
+      <p id="viewer-cap"></p>
+      <div class="viewer-nav">
+        <button type="button" class="btn btn-line btn-sm" id="v-prev">Previous</button>
+        <button type="button" class="btn btn-line btn-sm" id="v-next">Next</button>
+        <button type="button" class="btn btn-ink btn-sm" id="v-close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="main.js" defer></script>
 </body>
 </html>
