@@ -1,24 +1,33 @@
 # Pipelind
 
-> Pipelind helps independent B2B agency owners in the USA, UK, Canada, Australia and other English-speaking markets build a focused outbound pipeline. The offer is The Pipeline Opportunity System: ICP research, competitor intelligence, buying-signal research, prospect filtering and prioritization, and personalized LinkedIn messages and follow-ups, with optional managed LinkedIn campaigns and Fractional SDR capacity. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 30 November 2026.
+> Pipelind builds Fractional CFOs a done-for-you Authority-to-Calls System: an interactive financial tool built on the CFO's own framework, a sign-up step that sends the CFO each founder's details and results, and 15 LinkedIn posts with graphics written in the CFO's voice. It is built to bring the CFO discovery calls with CEOs and founders who have already seen the CFO's method work on their own numbers, without cold outreach. A Fractional CFO can request a free working preview, delivered within 48 hours. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 4 December 2026.
 
 ## Key facts
-- Audience: independent B2B agency owners (marketing, SEO, PPC, web development, software, AI automation, branding, consulting, recruitment and other B2B agencies)
-- The 7-step Pipeline Opportunity Method: 1 ICP Blueprint, 2 Competitor Radar, 3 Signal Hunter, 4 Lead Filter, 5 ICP Match and Prioritization, 6 Personalization Studio, 7 Pipeline Activation
-- Buying signals (hiring, expansion, launches, funding, leadership changes, public challenges, relevant LinkedIn posts) are treated as indicators of relevance, not proof that a prospect is ready to buy
-- Each prospect record can include: company, website, decision-maker, LinkedIn profile, company information, business signals, competitor context, ICP match category, research notes and a personalization angle, plus connection request, first message and follow-ups
-- Plan 1, Pipeline Intelligence Kit: research, qualification and personalized messages delivered to the client's team, who send from their own or properly authorized accounts
-- Plan 2, Pipeline Activation System: everything in Plan 1 plus managed LinkedIn campaigns (setup, outreach and follow-up execution, monitoring, reply classification if agreed, optimization, reporting) on account arrangements agreed in advance
-- Plan 3, Fractional SDR Expansion: an add-on that provides outsourced sales-development capacity; identity and affiliation are disclosed accurately
-- Pricing: customized and agreed on a free strategy call; no public price list
-- Not guaranteed: sales, revenue, replies or booked meetings, unless a specific commitment is agreed separately in writing
+- Audience: Fractional CFOs (part-time and outsourced CFOs who advise growing companies)
+- How the system works, in four stages: 1 Attract: 15 human-voiced LinkedIn posts with static and animated graphics, written in the CFO's voice, each pointing readers to the tool. 2 Prove authority: an interactive financial tool built on the CFO's own framework. 3 Capture and qualify: the founder sees an instant teaser result, and the full result unlocks with a work email, so the CFO receives the founder's company, answers and financial gaps. 4 Booked calls: founders who want to talk book a discovery call already knowing the CFO's method
+- Six tool formats: diagnostic, scorecard, valuation calculator, ROI model, readiness quiz, benchmark. The CFO does not have to choose; Pipelind suggests the format that fits the framework
+- The 30-day authority pack: the tool, the sign-up step, and 15 posts with graphics. Scheduling the whole pack takes under 5 minutes
+- What the CFO sends: their website or framework docs for the preview; five posts they have written for the full build, so the new posts match their voice
+- Free preview: a working tool built on the CFO's method, delivered within 48 hours, with no call and no commitment
+- Full build: live 7 days after the CFO approves the preview
+- Done-For-You plan: Pipelind builds the system and hands it over; the CFO runs it from launch day
+- Done-With-You plan: Pipelind builds the system and keeps it running, sending each month's posts and graphics; about 10 minutes a month of the CFO's time to review, approve and schedule
+- Ownership: the CFO owns the tool's code, the posts and the graphics on both plans
+- No outreach: Pipelind never messages the CFO's network or anyone else's. Everything runs through the CFO's own posts and name
+- Pricing: custom, based on the framework and scope, and discussed only after the CFO has seen the preview. No public price list
+- Not guaranteed: a specific number of calls, leads or revenue. Results depend on the CFO's audience and how often they post
+- Samples on the site are built for fictional firms (Meridian CFO Advisory and Northbridge Finance) and use illustrative figures
 
 ## Pages
-- [Home](https://www.pipelind.com/)
-- [How it works: the 7-step method](https://www.pipelind.com/methodology)
-- [Free resources](https://www.pipelind.com/resources)
-- [The no-pitch DM kit](https://www.pipelind.com/resources/no-pitch-dm-kit): a free prompt that writes short LinkedIn messages that open with a real reason to talk and ask for nothing
-- [The Agency Pipeline Leak Audit](https://www.pipelind.com/pipeline-readiness): a free 3-minute self-assessment across 7 outbound areas
+- [Home](https://www.pipelind.com/): the Authority-to-Calls System for Fractional CFOs, working samples of all six tool formats, and the free preview request form
 
-## Book a call
-- Free 30-minute Pipeline Strategy Call: https://calendly.com/saurabh_zentro/30-min
+## Get started
+- Request a free preview: https://www.pipelind.com/#request
+- Or book a 30-minute call: https://calendly.com/saurabh_zentro/30-min
+
+## Earlier resources
+These pages are still online but were written for B2B agency owners under Pipelind's previous outbound offer. They do not describe the current offer for Fractional CFOs.
+- [The 7-step Pipeline Opportunity Method](https://www.pipelind.com/methodology)
+- [Free resources](https://www.pipelind.com/resources)
+- [The no-pitch DM kit](https://www.pipelind.com/resources/no-pitch-dm-kit)
+- [The Agency Pipeline Leak Audit](https://www.pipelind.com/pipeline-readiness)
