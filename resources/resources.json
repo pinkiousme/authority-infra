@@ -7,27 +7,31 @@
     "format": "Prompt",
     "minutes": 12,
     "published": "2026-11-29",
-    "status": "live"
+    "status": "archived"
   },
   {
     "slug": "cfo-linkedin-authority-audit",
     "href": "/pipeline-readiness",
     "title": "The Fractional CFO LinkedIn Authority Audit",
-    "summary": "16 one-tap questions that score how well your LinkedIn turns your method into pre-sold discovery calls across 4 stages, name your #1 bottleneck and give you a 3-step fix plan.",
+    "summary": "16 one-tap questions that score how well your LinkedIn turns your method into pre-sold discovery calls. You get your #1 bottleneck and a 3-step fix plan.",
     "category": "LinkedIn authority",
     "format": "Interactive audit",
     "minutes": 4,
     "published": "2026-12-04",
-    "status": "live"
+    "status": "live",
+    "stages": "Attract · Prove · Capture · Book",
+    "cta": "Take the audit"
   },
   {
     "slug": "claude-authority-to-calls-team",
     "title": "The Claude Authority-to-Calls Team for Fractional CFOs",
-    "summary": "7 Claude agents that turn your framework docs into a month of posts, a scored tool for founders and a brief on every lead before the call. Every prompt included.",
+    "summary": "7 Claude agents that turn your framework docs into a scored tool, a month of posts in your voice and a brief on every founder before the call. Every prompt, template and worked example included.",
     "category": "LinkedIn authority",
-    "format": "Free guide",
-    "minutes": 15,
+    "format": "Free guide + Claude kit",
+    "minutes": 20,
     "published": "2026-12-06",
-    "status": "live"
+    "status": "live",
+    "stages": "Attract · Prove · Capture · Book",
+    "cta": "Get the guide"
   }
 ]

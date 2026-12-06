@@ -1,199 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Claude Authority-to-Calls Team for Fractional CFOs | Free guide | Pipelind</title>
-<meta name="description" content="A free guide for Fractional CFOs: 7 Claude agents that turn your framework docs into a month of posts, a scored tool for founders and a brief on every lead before the call. Every prompt included.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Claude Authority-to-Calls Team for Fractional CFOs | Free guide + Claude kit | Pipelind</title>
+<meta name="description" content="A free guide and Claude kit for Fractional CFOs: 7 agents that turn your framework docs into a scored tool, a month of posts in your voice and a brief on every founder before the call. Every prompt, template and worked example included.">
 <link rel="canonical" href="https://www.pipelind.com/resources/claude-authority-to-calls-team">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Saurabh M.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pipelind">
 <meta property="og:title" content="The Claude Authority-to-Calls Team for Fractional CFOs">
-<meta property="og:description" content="A free guide for Fractional CFOs: 7 Claude agents that turn your framework docs into a month of posts, a scored tool for founders and a brief on every lead before the call. Every prompt included.">
+<meta property="og:description" content="A free guide and Claude kit for Fractional CFOs: 7 agents that turn your framework docs into a scored tool, a month of posts in your voice and a brief on every founder before the call. Every prompt, template and worked example included.">
 <meta property="og:url" content="https://www.pipelind.com/resources/claude-authority-to-calls-team">
 <meta property="og:image" content="https://www.pipelind.com/resources/claude-authority-to-calls-team/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.pipelind.com/resources/claude-authority-to-calls-team/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C9704C'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='22' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FAFAF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%2334D399' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 <style>
-:root{--bg:#F1F0ED;--card:#FCFCFC;--ink:#1F1E1C;--ink2:#45433F;--mute:#62605B;--line:#E2DFD9;--tc:#C9704C;--tcd:#A9552F;--pink:#FCF8F7;--lblue:#EEF4FC;--blue:#0A66C2;--green:#2E7D4F}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--tcd)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.narrow{max-width:760px;margin:0 auto}
-.mono{font-family:'IBM Plex Mono',monospace}
-.label{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--tcd);font-weight:500}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.1}
-h1{font-size:clamp(38px,6vw,64px)} h1 em{font-style:normal;color:#B65E3A}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
-h3{font-size:24px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-nav.top{border-bottom:1px solid var(--line);background:rgba(241,240,237,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{color:var(--ink2);text-decoration:none;font-size:15px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:8px;background:var(--tcd);color:#fff;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}
-.btn:hover{background:#8E4524} .btn:active{transform:translateY(1px)}
-.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #C9C6C0} .btn.ghost:hover{background:#fff}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #E9A88C;outline-offset:2px}
-header.hero{padding:64px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
-.hero p.lead{font-size:20px;color:var(--ink2);margin:20px 0 26px;max-width:560px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chips span{font-family:'IBM Plex Mono',monospace;font-size:13px;border:1px solid #CFCBC4;border-radius:20px;padding:4px 12px;color:var(--ink2)}
-.hero-viz{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(60,45,30,.14);border:1px solid #E3E0DA;background:#fff}
-.hero-viz img{display:block;width:100%;height:auto}
-section{padding:56px 0}
-.roles{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
-.roles li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 58px;position:relative}
-.roles .r-n{position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:6px;background:var(--pink);border:1px solid #EFC6B6;color:var(--tcd);font-family:'IBM Plex Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center}
-.roles b{display:block;font-size:17px} .roles span{color:var(--ink2);font-size:15px}
-.gate{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;box-shadow:0 10px 30px rgba(60,45,30,.06)}
-.gate-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.steps{display:flex;gap:8px} .steps span{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:4px}
-.steps span.on{color:var(--tcd);border-color:var(--tc)}
-.fs{display:none} .fs.on{display:block}
-.fs h3{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.2em;color:var(--tcd);margin-bottom:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}
-label small{font-weight:400;color:var(--mute)}
-input,select{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 14px;border:1.5px solid #D6D2CB;border-radius:8px;background:#fff;font:400 16px Inter,sans-serif;color:var(--ink)}
-input:focus,select:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 3px rgba(201,112,76,.18)}
-.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.err{color:#B3261E;font-size:14px;min-height:20px;margin:-4px 0 10px}
-.fine{font-size:13px;color:var(--mute);margin-top:12px}
-.gate-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit;font-size:15px;min-height:44px}
-#guide{display:none} #guide.on{display:block}
-.unlocked{background:var(--lblue);border:1px solid #CFE0F7;border-radius:12px;padding:18px 22px;color:#174E94;margin-bottom:34px}
-.g-intro p{margin-bottom:14px;font-size:18px;color:var(--ink2)}
-.callout{background:var(--pink);border:1.5px dashed #EBB9A6;border-radius:10px;padding:18px 22px;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.callout p{margin:0;font-size:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
-.box h3{font-size:21px;margin-bottom:10px} .box li{margin:0 0 6px 20px;color:var(--ink2);font-size:16px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 30px}
-.toc a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:8px;min-height:44px;align-items:center}
-.toc a span{font-family:'IBM Plex Mono',monospace;color:var(--tcd)}
-.agent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;margin-bottom:22px;scroll-margin-top:84px}
-.ag-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
-.ag-n{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#fff;background:var(--tcd);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
-.ag-step{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.ag-does{font-size:18px;color:var(--ink2);margin-bottom:16px}
-.ag-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.ag-meta div{border-top:1px solid var(--line);padding-top:10px}
-.ag-meta dt{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.ag-meta dd{font-size:15px}
-.prompt{border:1px solid #DCD8D1;border-radius:10px;overflow:hidden;margin-bottom:16px}
-.prompt-bar{display:flex;justify-content:space-between;align-items:center;background:#F6F4F1;padding:6px 8px 6px 14px;border-bottom:1px solid #DCD8D1;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink2)}
-.copy{font:500 13px 'IBM Plex Mono',monospace;background:#fff;border:1px solid #D0CCC5;border-radius:6px;padding:0 14px;min-height:36px;cursor:pointer;color:var(--ink)}
-.copy.done{background:var(--green);border-color:var(--green);color:#fff}
-pre{white-space:pre-wrap;word-wrap:break-word;font:400 14.5px/1.6 'IBM Plex Mono',monospace;padding:16px 18px;background:#fff;color:#2A2926;max-height:420px;overflow:auto}
-.ag-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ag-two>div{border-radius:10px;padding:14px 16px;font-size:15px}
-.ag-two b{display:block;font-size:14px;margin-bottom:4px}
-.ok{background:#EFF6F1;border:1px solid #CFE5D7} .ok b{color:var(--green)}
-.warn{background:var(--pink);border:1px solid #F0D5CA} .warn b{color:var(--tcd)}
-.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-.rhythm div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.rhythm b{display:block;font-size:15px;margin-bottom:4px} .rhythm span{font-size:15px;color:var(--ink2)}
-.rules{margin:16px 0 0 20px} .rules li{margin-bottom:6px}
-.final{background:#1F1E1C;color:#F1F0ED;border-radius:16px;padding:44px;margin-top:40px}
-.final h2{color:#fff} .final p{color:#D5D1CA;font-size:18px;max-width:620px;margin-bottom:24px}
-.final .btn.ghost{color:#fff;border-color:#5A5752} .final .btn.ghost:hover{background:#2C2B28}
-.cross{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px}
-.cross p{margin:0;color:var(--ink2)}
-.who{display:flex;gap:16px;align-items:center;margin-top:26px}
-.who .av{width:52px;height:52px;border-radius:50%;background:var(--tcd);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.who p{font-size:15px;color:var(--ink2);margin:0}
-footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap} footer a{color:var(--ink2)}
-@media (max-width:860px){
- .hero-grid,.two,.roles,.ag-meta,.ag-two,.row{grid-template-columns:1fr}
- .rhythm{grid-template-columns:1fr 1fr}
- .nav-links a:not(.btn){display:none}
- header.hero{padding:40px 0 24px} .gate,.agent,.final{padding:22px}
- section{padding:40px 0}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav.top,.gate-wrap,.final,.cross,footer,.copy,.hero-viz{display:none!important} #guide{display:block!important} body{background:#fff} .agent{break-inside:avoid;border:1px solid #ccc}}
+.g-hero{padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px)}
+.g-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,64px);align-items:center}
+.g-hero h1{font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.g-chips span{font:500 13px/1 var(--mono);padding:8px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.g-acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.g-by{display:flex;gap:12px;align-items:center;margin-top:28px;font-size:14.5px;color:var(--ink-2)}
+.g-by img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.team-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--sunk);font:500 13px/1 var(--mono);color:var(--ink-2)}
+.team-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.team-bar b{margin-left:auto;color:var(--go);font-weight:500}
+.team-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
+.t-col{display:grid;gap:8px;align-content:start}
+.t-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.t-h span{font:500 12px/1 var(--mono);background:var(--navy);color:var(--on-navy);border-radius:5px;padding:5px 6px}
+.t-ag{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--canvas)}
+.t-ag b{display:block;font-size:14px} .t-ag span{display:block;font-size:13px;line-height:1.45;color:var(--ink-3);margin-top:3px}
+.team-foot{display:flex;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:var(--wash);color:var(--go-hi);font-size:14px;font-weight:600}
+.team-foot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-body{max-width:780px;margin:0 auto}
+.g-body > h2,.g-h2{font-size:clamp(1.6rem,2.8vw,2.2rem);letter-spacing:-.03em;line-height:1.15;margin:56px 0 16px}
+.g-intro p{font-size:18px;color:var(--ink-2);margin-bottom:14px}
+.g-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.g-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.g-box h3{font-size:18px;margin-bottom:10px} .g-box ul,.g-box ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:15.5px} .g-box li{margin-bottom:6px}
+.g-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.g-toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}
+.g-toc a span{font:500 12.5px/1 var(--mono);color:var(--go)}
+.g-agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.g-ah{display:flex;gap:14px;align-items:center}
+.g-n{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);color:var(--mint);font:500 15px/44px var(--mono);text-align:center}
+.g-step{font:500 12.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);margin-bottom:5px}
+.g-ah h3{font-size:22px;letter-spacing:-.02em}
+.g-does{margin:16px 0;font-size:17px;color:var(--ink-2)}
+.g-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.g-meta div{border-top:1px solid var(--line);padding-top:10px}
+.g-meta dt{font:500 12.5px/1.2 var(--mono);color:var(--ink-3);margin-bottom:4px} .g-meta dd{margin:0;font-size:15px}
+.g-code{border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.g-code-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:var(--navy);color:var(--on-navy-2);font:500 13px/1 var(--mono)}
+.g-copy{font:600 13px/1 var(--sans);min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--navy-line);background:var(--navy-2);color:var(--on-navy);cursor:pointer}
+.g-copy:hover{background:#334155} .g-copy.done{background:var(--go);border-color:var(--go)}
+.g-agent pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:400 14.5px/1.6 var(--mono);padding:16px 18px;background:var(--surface);color:var(--ink);max-height:440px;overflow:auto}
+.g-ex{margin-top:12px;border:1px solid var(--wash-line);border-radius:12px;background:var(--wash)}
+.g-ex summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:15px;color:var(--go-hi);min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-ex summary span{font:400 13px/1.3 var(--mono);color:var(--ink-3)}
+.g-ex pre{background:transparent;border-top:1px solid var(--wash-line);max-height:none}
+.g-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.g-two>div{border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+.g-k{font-weight:700;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.g-ok{background:var(--sunk)} .g-warn{background:#FEF3F2;border:1px solid #FECDCA} .g-warn .g-k{color:var(--bad)}
+.g-gate{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow-lg)}
+.g-gate h2{font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.025em;line-height:1.2}
+.g-gate > div > p{margin-top:10px;color:var(--ink-2);font-size:15.5px}
+.g-locked{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.g-locked li{position:relative;padding:12px 12px 12px 46px;border:1px dashed var(--line-2);border-radius:10px;font-size:14px;color:var(--ink-3)}
+.g-locked li b{color:var(--ink)} .g-locked li span{position:absolute;left:12px;top:12px;font:500 12.5px/1 var(--mono);color:var(--go);background:var(--wash);border-radius:5px;padding:5px 6px}
+.unlock-list svg,.g-kit svg{fill:none;stroke:var(--go);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unlock-list{list-style:none;padding:0;display:grid;gap:9px}.unlock-list li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}.unlock-list svg{flex:none;width:18px;height:18px;margin-top:3px}
+.g-form .btn{width:100%}
+.g-form .fine{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
+#g-rest{display:none} #g-rest.on{display:block}
+.g-done{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border:1px solid var(--wash-line);border-radius:var(--r);padding:16px 18px;margin:8px 0 28px;color:var(--go-hi);font-size:15.5px}
+.g-kit{background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:clamp(22px,4vw,40px);margin:8px 0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.g-kit h2{color:var(--on-navy);font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.025em}
+.g-kit ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.g-kit li{display:flex;gap:10px;color:var(--on-navy-2);font-size:15px} .g-kit li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--mint)}
+.g-kit .acts{display:grid;gap:12px}
+.g-kit .btn-line{background:transparent;color:var(--on-navy);border-color:var(--navy-line)}
+.g-rhythm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g-rhythm div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.g-rhythm b{display:block;font-size:15px} .g-rhythm span{font-size:15px;color:var(--ink-2)}
+.g-rules{padding-left:20px;color:var(--ink-2)} .g-rules li{margin-bottom:6px}
+.g-close{background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:clamp(24px,4.5vw,48px);margin-top:48px}
+.g-close h2{color:var(--on-navy);font-size:clamp(1.5rem,2.8vw,2.1rem);letter-spacing:-.03em}
+.g-close p{margin-top:12px;color:var(--on-navy-2);max-width:56ch}
+.g-close .g-acts .go{color:var(--mint)}
+.g-cross{margin-top:20px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.g-cross p{color:var(--ink-2);font-size:15.5px}
+@media (max-width:900px){.g-hero-grid,.g-gate,.g-kit{grid-template-columns:1fr}}
+@media (max-width:640px){.g-twocol,.g-meta,.g-two,.g-rhythm,.team-cols{grid-template-columns:1fr}}
+@media print{.bar,.g-gate,.g-close,.g-cross,.foot,.g-copy,.team,.g-kit .acts{display:none!important} #g-rest{display:block!important} details{display:block} body{background:#fff} .g-agent{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap">
-  <a class="logo" href="/"><svg width="34" height="22" viewBox="0 0 52 32" fill="none" aria-hidden="true"><circle cx="7" cy="16" r="6" fill="#C9704C" opacity=".55"/><line x1="13" y1="16" x2="20" y2="16" stroke="#C9704C" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="16" r="5" fill="#C9704C" opacity=".75"/><line x1="31" y1="16" x2="37" y2="16" stroke="#C9704C" stroke-width="2.5" stroke-linecap="round"/><circle cx="45" cy="16" r="7" fill="#C9704C"/></svg>Pipelind</a>
-  <div class="nav-links"><a href="/resources">Free resources</a><a href="/pipeline-readiness">Authority Audit</a><a class="btn sm" href="#get">Get the guide</a></div>
-</div></nav>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/" aria-label="Pipelind home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0F172A"/><path d="M8.5 14.5l3.6 3.7L19.8 10" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Pipelind</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/resources">Free resources</a><a href="/pipeline-readiness">Authority Audit</a></nav>
+    <a class="btn btn-go btn-sm" href="https://www.pipelind.com/#request">Get your free preview</a>
+  </div>
+</header>
 
 <main id="main">
-<header class="hero"><div class="wrap hero-grid">
+<section class="g-hero"><div class="wrap g-hero-grid">
   <div>
-    <span class="label">Free guide · Claude for Fractional CFOs</span>
-    <h1 style="margin-top:14px">The Claude Authority-to-Calls Team <em>for Fractional CFOs.</em></h1>
-    <p class="lead">7 agents that take you from a folder of framework docs to a month of posts, a scored tool founders can take, and a brief on every founder before the call. You approve every post.</p>
-    <div class="chips"><span>7 agents</span><span>4 steps</span><span>Every prompt included</span><span>Claude Pro or Team</span></div>
-    <a class="btn" href="#get">Get the guide <span aria-hidden="true">↓</span></a>
-    <div class="who"><span class="av">SM</span><p><b>Saurabh M.</b>, Pipelind. 16+ years building ERP systems, now building LinkedIn systems for Fractional CFOs.</p></div>
+    <h1>The Claude Authority-to-Calls Team for Fractional CFOs</h1>
+    <p class="lede">7 Claude agents that take you from a folder of framework docs to a scored tool founders can take, a month of posts in your voice, and a one-page brief on every founder before the call. You approve every post.</p>
+    <div class="g-chips"><span>7 agents</span><span>Every prompt</span><span>Worked examples</span><span>Claude Project kit</span><span>Google Sheets scorecard</span></div>
+    <div class="g-acts"><a class="btn btn-go" href="#guide">Start reading</a><a class="go" href="#get">Get the full kit<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+    <div class="g-by"><img src="/assets/saurabh-founder.jpg" alt="" width="44" height="44"><span><b>Saurabh M.</b> 16+ years building ERP systems. Now I build LinkedIn systems for Fractional CFOs, and this is the team I run.</span></div>
   </div>
-  <div class="hero-viz"><img src="/resources/claude-authority-to-calls-team/claude-team-page.gif" width="1200" height="1262" alt="Claude window showing 7 agents across 4 columns: Read, Find, Build, Capture and follow up, for a sample firm called Meridian CFO Advisory"></div>
-</div></header>
-
-<section style="padding-top:8px"><div class="wrap narrow">
-  <span class="label">The 7 roles</span>
-  <h2 style="margin-top:10px">What each agent does</h2>
-  <ul class="roles"><li><span class="r-n">1</span><b>Framework Reader</b><span>Pulls your method, your stages and the questions you always ask out of your documents.</span></li><li><span class="r-n">2</span><b>Voice Reader</b><span>Learns how you write from your 5 best posts, so every draft sounds like you.</span></li><li><span class="r-n">3</span><b>Gap Finder</b><span>Finds the 6 ideas founders would want to see before a call, and flags anything that needs your judgement.</span></li><li><span class="r-n">4</span><b>Tool Designer</b><span>Turns your method into scored questions and bands a founder can answer in under 5 minutes.</span></li><li><span class="r-n">5</span><b>Post Writer</b><span>Drafts 15 posts in your voice, each one teaching your method and pointing to your tool.</span></li><li><span class="r-n">6</span><b>Lead Brief Writer</b><span>Turns every tool lead into a one-page brief you can read in 2 minutes before the call.</span></li><li><span class="r-n">7</span><b>Follow-up Agent</b><span>Drafts the link DM for everyone who asked, the follow-up for anyone who didn&#x27;t book, and confirms every booked call.</span></li></ul>
-</div></section>
-
-<section id="get" class="gate-wrap"><div class="wrap narrow">
-  <div class="gate">
-    <div class="gate-head"><div><span class="label">Get the guide</span><h2 style="margin:8px 0 0">It opens right here.</h2></div><div class="steps" aria-hidden="true"><span id="s1" class="on">01 YOUR DETAILS</span><span id="s2">02 YOUR FIRM</span></div></div>
-    <form id="gf" novalidate>
-      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website_hp" id="website_hp" tabindex="-1" autocomplete="off"></label><input type="checkbox" name="botcheck" tabindex="-1"></div>
-      <div class="fs on" id="fs1">
-        <label>First name <input name="first_name" id="first_name" autocomplete="given-name" required></label>
-        <label>Work email <input type="email" name="email" id="email" autocomplete="email" required></label>
-        <label>LinkedIn profile URL <input type="url" name="linkedin" id="linkedin" placeholder="linkedin.com/in/yourname" required></label>
-        <p class="err" id="e1" role="alert"></p>
-        <div class="gate-actions"><button type="button" class="btn" id="next">Continue</button></div>
-      </div>
-      <div class="fs" id="fs2">
-        <div class="row"><label>Firm name <input name="firm" id="firm" autocomplete="organization" required></label>
-        <label>Website <small>(optional)</small><input name="firm_website" id="firm_website" placeholder="yourfirm.com"></label></div>
-        <label>How do most new clients find you today?<select name="source" id="source" required><option value="">Choose one</option><option>Referrals</option><option>LinkedIn</option><option>Partners (accountants, VCs, banks)</option><option>Events or speaking</option><option>Still working that out</option></select></label>
-        <label>Does your method have a name?<select name="named_method" id="named_method" required><option value="">Choose one</option><option>Yes, it has a name and stages</option><option>Sort of, it's in my head</option><option>Not yet</option></select></label>
-        <p class="err" id="e2" role="alert"></p>
-        <div class="gate-actions"><button type="submit" class="btn" id="sub">Open the guide</button><button type="button" class="linkbtn" id="back">Back</button></div>
-      </div>
-      <p class="fine">Free. Your details come only to me. No newsletter, no sharing.</p>
-    </form>
+  <div class="team" role="img" aria-label="The 7 agents across 4 steps: Read, Find, Build, Capture and follow up">
+    <div class="team-bar"><i></i><i></i><i></i><span style="margin-left:8px">Claude · Authority-to-Calls</span><b>7 agents</b></div>
+    <div class="team-cols"><div class="t-col"><p class="t-h"><span>1</span>Read</p><div class="t-ag"><b>Framework Reader</b><span>Pulls your method, your stages and the questions you always ask out of your documents.</span></div><div class="t-ag"><b>Voice Reader</b><span>Learns how you write from your 5 best posts, so every draft sounds like you.</span></div></div><div class="t-col"><p class="t-h"><span>2</span>Find</p><div class="t-ag"><b>Gap Finder</b><span>Finds the 6 ideas founders would want to see before a call, and flags anything that needs your judgement.</span></div></div><div class="t-col"><p class="t-h"><span>3</span>Build</p><div class="t-ag"><b>Tool Designer</b><span>Turns your method into scored questions and bands a founder can answer in under 5 minutes.</span></div><div class="t-ag"><b>Post Writer</b><span>Drafts 15 posts in your voice, each one teaching your method and pointing to your tool.</span></div></div><div class="t-col"><p class="t-h"><span>4</span>Capture + follow up</p><div class="t-ag"><b>Lead Brief Writer</b><span>Turns every tool lead into a one-page brief you can read in 2 minutes before the call.</span></div><div class="t-ag"><b>Follow-up Agent</b><span>Drafts the link DM for everyone who asked, the follow-up for anyone who didn&#x27;t book, and confirms every booked call.</span></div></div></div>
+    <div class="team-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Nothing posts, sends or books until you approve it</div>
   </div>
 </div></section>
 
-<section id="guide" aria-live="polite"><div class="wrap narrow">
-  <div class="unlocked" id="hello">The guide is open. It's saved on this device, so you can come back to it. <a href="/resources/claude-authority-to-calls-team/claude-authority-to-calls-team.md" download>Download it as a file</a>.</div>
-  <span class="label">The guide</span>
-  <h2 style="margin-top:10px">The Claude Authority-to-Calls Team for Fractional CFOs</h2>
+<section id="guide" class="sec" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap"><div class="g-body">
   <div class="g-intro"><p>I&#x27;m Saurabh. I spent 16+ years building ERP systems, a lot of it sitting on the buyer&#x27;s side of vendor pitches. Now I build LinkedIn systems for Fractional CFOs, and this is the team of 7 Claude agents I run for them.</p><p>It takes you from a folder of framework docs to a month of posts, a scored tool founders can take, and a one-page brief on every founder before the call. You stay in charge: nothing posts, sends or books until you approve it.</p><p>Use it as is. If you&#x27;d rather I set it up on your own method, the free 48-hour preview is at the end.</p></div>
-  <div class="callout"><p><b>Prefer it built on your method?</b> I'll build a free 48-hour preview of your tool.</p><a class="btn sm" href="https://www.pipelind.com/#request" target="_blank" rel="noopener" data-cta="guide-top-preview">Get the free preview</a></div>
-  <div class="two"><div class="box"><h3>What you need</h3><ul><li>Claude Pro or Team, with one Project called Authority-to-Calls</li><li>Your website pages and framework docs (decks, onboarding packs, templates)</li><li>Your 5 best LinkedIn posts and your About section</li><li>Google Sheets for the tool, and any form tool that emails you the answers</li><li>Your calendar booking link</li></ul></div><div class="box"><h3>Set up once</h3><ol><li>Create a Claude Project called Authority-to-Calls.</li><li>Upload your website pages and framework docs to the Project knowledge.</li><li>Run the agents in order. Save each agent&#x27;s output back into the Project as a file, so the next agent can read it.</li><li>Agents 1 to 4 run once. Agent 5 runs every month. Agents 6 and 7 run every time a lead comes in.</li></ol></div></div>
+  <div class="g-twocol"><div class="g-box"><h3>What you need</h3><ul><li>Claude Pro or Team, with one Project called Authority-to-Calls</li><li>Your website pages and framework docs (decks, onboarding packs, templates)</li><li>Your 5 best LinkedIn posts and your About section</li><li>Google Sheets for the tool, and any form tool that emails you the answers</li><li>Your calendar booking link</li></ul></div><div class="g-box"><h3>Set up once</h3><ol><li>Create a Claude Project called Authority-to-Calls.</li><li>Upload your website pages and framework docs to the Project knowledge.</li><li>Run the agents in order. Save each agent&#x27;s output back into the Project as a file, so the next agent can read it.</li><li>Agents 1 to 4 run once. Agent 5 runs every month. Agents 6 and 7 run every time a lead comes in.</li></ol></div></div>
   <h2>The 7 agents</h2>
-  <nav class="toc" aria-label="Agents"><a href="#agent-1"><span>01</span>Framework Reader</a><a href="#agent-2"><span>02</span>Voice Reader</a><a href="#agent-3"><span>03</span>Gap Finder</a><a href="#agent-4"><span>04</span>Tool Designer</a><a href="#agent-5"><span>05</span>Post Writer</a><a href="#agent-6"><span>06</span>Lead Brief Writer</a><a href="#agent-7"><span>07</span>Follow-up Agent</a></nav>
+  <nav class="g-toc" aria-label="Agents"><a href="#agent-1"><span>01</span>Framework Reader</a><a href="#agent-2"><span>02</span>Voice Reader</a><a href="#agent-3"><span>03</span>Gap Finder</a><a href="#agent-4"><span>04</span>Tool Designer</a><a href="#agent-5"><span>05</span>Post Writer</a><a href="#agent-6"><span>06</span>Lead Brief Writer</a><a href="#agent-7"><span>07</span>Follow-up Agent</a></nav>
   
-<article class="agent" id="agent-1">
-  <div class="ag-head"><span class="ag-n">01</span><div><span class="ag-step">Read</span><h3>Framework Reader</h3></div></div>
-  <p class="ag-does">Pulls your method, your stages and the questions you always ask out of your documents.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Once, then again whenever your method changes.</dd></div><div><dt>What goes in</dt><dd>Your website pages and framework docs.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Framework Reader prompt">Copy</button></div><pre>You are my Framework Reader. I&#x27;m a Fractional CFO. My website pages and framework documents are in this project.
+<article class="g-agent" id="agent-1">
+  <header class="g-ah"><span class="g-n">01</span><div><p class="g-step">Read</p><h3>Framework Reader</h3></div></header>
+  <p class="g-does">Pulls your method, your stages and the questions you always ask out of your documents.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once, then again whenever your method changes.</dd></div><div><dt>What goes in</dt><dd>Your website pages and framework docs.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Framework Reader prompt</span></button></div><pre>You are my Framework Reader. I&#x27;m a Fractional CFO. My website pages and framework documents are in this project.
 
 Read all of them and give me back:
 1. My method in one sentence, in my words, not yours.
@@ -202,13 +154,21 @@ Read all of them and give me back:
 4. Anything that looks like part of a method but has no name or no clear order. Mark it GAP and don&#x27;t fill it in.
 
 Rules: use only what&#x27;s in my documents. If something isn&#x27;t there, write NOT FOUND. Don&#x27;t invent stages, benchmarks, client results or figures.</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>Every question has a source next to it, and you recognise every stage name as your own.</p></div><div class="warn"><b>How it fails</b><p>It tidies your method into textbook stages you never use. Ask it to quote the page for each stage and delete anything it can&#x27;t quote.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>Method: &quot;Cash first, then growth.&quot;
+Stages:
+  1. Cash visibility: 13-week cash view, debtor days, payroll cover
+  2. Margin: margin by service line, pricing reviews
+  3. Forecast: next 2 quarters, hiring plan against cash
+  4. Board-ready: a 5-page monthly pack
+GAP: pricing reviews appear in 3 decks but have no stage of their own.
+NOT FOUND: any benchmark for debtor days.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Every question has a source next to it, and you recognise every stage name as your own.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It tidies your method into textbook stages you never use. Ask it to quote the page for each stage and delete anything it can&#x27;t quote.</p></div></div>
 </article>
-<article class="agent" id="agent-2">
-  <div class="ag-head"><span class="ag-n">02</span><div><span class="ag-step">Read</span><h3>Voice Reader</h3></div></div>
-  <p class="ag-does">Learns how you write from your 5 best posts, so every draft sounds like you.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Once. Refresh it when you have 5 newer posts you like more.</dd></div><div><dt>What goes in</dt><dd>Your 5 best LinkedIn posts and your About section.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Voice Reader prompt">Copy</button></div><pre>You are my Voice Reader. My 5 best LinkedIn posts and my About section are below.
+<article class="g-agent" id="agent-2">
+  <header class="g-ah"><span class="g-n">02</span><div><p class="g-step">Read</p><h3>Voice Reader</h3></div></header>
+  <p class="g-does">Learns how you write from your 5 best posts, so every draft sounds like you.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once. Refresh it when you have 5 newer posts you like more.</dd></div><div><dt>What goes in</dt><dd>Your 5 best LinkedIn posts and your About section.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Voice Reader prompt</span></button></div><pre>You are my Voice Reader. My 5 best LinkedIn posts and my About section are below.
 
 Build me a voice card with:
 - My average sentence length, and how often I use very short lines.
@@ -221,13 +181,47 @@ Build me a voice card with:
 Then write one 80-word paragraph about cash flow in my voice, and list which rules you used.
 
 [Paste your 5 posts and your About section here]</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>Read the sample paragraph out loud. If you wouldn&#x27;t post it, correct the voice card until you would.</p></div><div class="warn"><b>How it fails</b><p>It copies the topics of your posts instead of the rhythm, or it guesses because it had fewer than 5 posts. Give it 5, and tell it to describe how you write, not what you write about.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>Average line: 9 words. 1 in 3 lines is under 5 words.
+Opens with a short claim, then a number.
+Uses: &quot;cash&quot;, &quot;runway&quot;, &quot;the founder&quot;, &quot;here&#x27;s the thing&quot;.
+Never uses: &quot;leverage&quot;, &quot;synergy&quot;, &quot;unlock&quot;, hashtags.
+Format: one idea per line, arrows for lists, no emojis.
+Ends with a question to founders.
+Rule 3: say the number before the advice.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Read the sample paragraph out loud. If you wouldn&#x27;t post it, correct the voice card until you would.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It copies the topics of your posts instead of the rhythm, or it guesses because it had fewer than 5 posts. Give it 5, and tell it to describe how you write, not what you write about.</p></div></div>
 </article>
-<article class="agent" id="agent-3">
-  <div class="ag-head"><span class="ag-n">03</span><div><span class="ag-step">Find</span><h3>Gap Finder</h3></div></div>
-  <p class="ag-does">Finds the 6 ideas founders would want to see before a call, and flags anything that needs your judgement.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Once, then every quarter.</dd></div><div><dt>What goes in</dt><dd>The Framework Reader output, the voice card and your 5 posts.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Gap Finder prompt">Copy</button></div><pre>You are my Gap Finder. Use my method summary and my voice card from this project.
+
+  <div class="g-gate" id="get">
+    <div>
+      <h2>Get agents 3 to 7 and the full Claude kit</h2>
+      <p>The first 2 agents read your method and your voice. The next 5 turn them into a tool, a month of posts and booked calls.</p>
+      <ul class="g-locked"><li><span>03</span><b>Gap Finder</b> Finds the 6 ideas founders would want to see before a call, and flags anything that needs your judgement.</li><li><span>04</span><b>Tool Designer</b> Turns your method into scored questions and bands a founder can answer in under 5 minutes.</li><li><span>05</span><b>Post Writer</b> Drafts 15 posts in your voice, each one teaching your method and pointing to your tool.</li><li><span>06</span><b>Lead Brief Writer</b> Turns every tool lead into a one-page brief you can read in 2 minutes before the call.</li><li><span>07</span><b>Follow-up Agent</b> Drafts the link DM for everyone who asked, the follow-up for anyone who didn&#x27;t book, and confirms every booked call.</li></ul>
+    </div>
+    <form class="g-form" id="gf" novalidate>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hp" aria-hidden="true"><label for="website_hp">Website</label><input id="website_hp" name="website_hp" type="text" tabindex="-1" autocomplete="off"></div>
+      <ul class="unlock-list" style="margin:0 0 20px"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Agents 3 to 7: Gap Finder, Tool Designer, Post Writer, Lead Brief Writer, Follow-up Agent</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A worked example for every agent</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>The Claude Project kit (zip, 17 files)</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Your weekly rhythm and ground rules</span></li></ul>
+      <div class="field"><label for="f-name">First name</label><input id="f-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+      <div class="field"><label for="f-site">Firm website <span class="opt">optional</span></label><input id="f-site" name="firm_website" type="text" inputmode="url" placeholder="yourfirm.com"></div>
+      <button class="btn btn-go" type="submit" id="sub">Unlock the full guide and kit</button>
+      <p class="err" id="form-err" role="alert"></p>
+      <p class="fine">Opens on this page straight away. Your details come only to me. No newsletter.</p>
+    </form>
+  </div>
+
+  <div id="g-rest" aria-live="polite">
+    <div class="g-done" id="g-done" tabindex="-1"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" style="flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3.5 8.5l3 3 6-7"/></svg><span id="g-hello">Unlocked. It stays open on this device.</span></div>
+    <div class="g-kit">
+      <div><h2>The Claude Project kit</h2><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Claude Project instructions: paste once, then call any agent by name</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>All 7 prompts as separate files, ready to upload</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Google Sheets scorecard with live formulas for score, band and weakest stage</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Method map, voice card and lead brief templates</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>30-day post calendar and an approval checklist</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>The keyword DM and 3 follow-up email scripts</span></li></ul></div>
+      <div class="acts"><a class="btn btn-go" href="/resources/claude-authority-to-calls-team/claude-authority-to-calls-team-kit.zip" download>Download the kit (zip)</a><a class="btn btn-line" href="/resources/claude-authority-to-calls-team/claude-authority-to-calls-team.md" download>Download the guide (.md)</a></div>
+    </div>
+    
+<article class="g-agent" id="agent-3">
+  <header class="g-ah"><span class="g-n">03</span><div><p class="g-step">Find</p><h3>Gap Finder</h3></div></header>
+  <p class="g-does">Finds the 6 ideas founders would want to see before a call, and flags anything that needs your judgement.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once, then every quarter.</dd></div><div><dt>What goes in</dt><dd>The Framework Reader output, the voice card and your 5 posts.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Gap Finder prompt</span></button></div><pre>You are my Gap Finder. Use my method summary and my voice card from this project.
 
 Find 6 ideas from my method that a founder would want to see before booking a call. For each one:
 - The idea in one line.
@@ -237,13 +231,19 @@ Find 6 ideas from my method that a founder would want to see before booking a ca
 - Mark it YOUR CALL if it needs my judgement, a number I haven&#x27;t given you, or a claim about results.
 
 Rank them by how often a founder runs into the problem. Don&#x27;t write any posts yet.</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>You&#x27;d say each idea on a first call. Anything marked YOUR CALL gets your answer or gets deleted.</p></div><div class="warn"><b>How it fails</b><p>It drifts into general finance tips anyone could post. Ask which page of your documents each idea comes from, and cut the ones without an answer.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>1. Why profitable firms still run out of cash
+   Stage 1 · founders feel it every payroll week · not posted yet · ready
+2. The 13-week view, in plain English
+   Stage 1 · asked on most first calls · posted once, no next step · ready
+4. What a board pack should show in 5 pages
+   Stage 4 · YOUR CALL: confirm 5 pages is your rule</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>You&#x27;d say each idea on a first call. Anything marked YOUR CALL gets your answer or gets deleted.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It drifts into general finance tips anyone could post. Ask which page of your documents each idea comes from, and cut the ones without an answer.</p></div></div>
 </article>
-<article class="agent" id="agent-4">
-  <div class="ag-head"><span class="ag-n">04</span><div><span class="ag-step">Build</span><h3>Tool Designer</h3></div></div>
-  <p class="ag-does">Turns your method into scored questions and bands a founder can answer in under 5 minutes.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Once. Adjust it after the first 20 founders take it.</dd></div><div><dt>What goes in</dt><dd>The Framework Reader output.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Tool Designer prompt">Copy</button></div><pre>You are my Tool Designer. Turn my method into a short scored self-assessment a founder can finish in under 5 minutes.
+<article class="g-agent" id="agent-4">
+  <header class="g-ah"><span class="g-n">04</span><div><p class="g-step">Build</p><h3>Tool Designer</h3></div></header>
+  <p class="g-does">Turns your method into scored questions and bands a founder can answer in under 5 minutes.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once. Adjust it after the first 20 founders take it.</dd></div><div><dt>What goes in</dt><dd>The Framework Reader output.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Tool Designer prompt</span></button></div><pre>You are my Tool Designer. Turn my method into a short scored self-assessment a founder can finish in under 5 minutes.
 
 Use only the stages and questions from my method summary.
 - 4 questions per stage, each answered on a 1 to 5 scale, with a plain label for 1, 3 and 5.
@@ -252,13 +252,18 @@ Use only the stages and questions from my method summary.
 - For each stage, the one fix I&#x27;d recommend to a founder who scores lowest there.
 
 Give me a table I can paste into Google Sheets: Stage | Question | Label 1 | Label 3 | Label 5 | Weight. Then a second table for the bands. Then the scoring formula as a Google Sheets formula.</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>Score a real client you know well (no names). If the band doesn&#x27;t match what you told them, fix the weights before anyone else sees it.</p></div><div class="warn"><b>How it fails</b><p>It writes questions only an accountant could answer. Tell it: rewrite each question so a founder can answer without opening their books.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>Stage           | Question                                         | 1          | 3            | 5               | Weight
+Cash visibility | Can you see your cash for the next 13 weeks?     | No idea    | Rough guess  | Updated weekly  | 30%
+Margin          | Do you know your margin by service line?         | No         | For some     | For all, monthly| 25%
+
+Bands: 0-49 Cash blind · 50-74 Getting visible · 75-100 Board-ready</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Score a real client you know well (no names). If the band doesn&#x27;t match what you told them, fix the weights before anyone else sees it.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It writes questions only an accountant could answer. Tell it: rewrite each question so a founder can answer without opening their books.</p></div></div>
 </article>
-<article class="agent" id="agent-5">
-  <div class="ag-head"><span class="ag-n">05</span><div><span class="ag-step">Build</span><h3>Post Writer</h3></div></div>
-  <p class="ag-does">Drafts 15 posts in your voice, each one teaching your method and pointing to your tool.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Once a month.</dd></div><div><dt>What goes in</dt><dd>The voice card, your 6 approved ideas and your tool.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Post Writer prompt">Copy</button></div><pre>You are my Post Writer. Use my voice card, my 6 approved ideas and my tool from this project.
+<article class="g-agent" id="agent-5">
+  <header class="g-ah"><span class="g-n">05</span><div><p class="g-step">Build</p><h3>Post Writer</h3></div></header>
+  <p class="g-does">Drafts 15 posts in your voice, each one teaching your method and pointing to your tool.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once a month.</dd></div><div><dt>What goes in</dt><dd>The voice card, your 6 approved ideas and your tool.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Post Writer prompt</span></button></div><pre>You are my Post Writer. Use my voice card, my 6 approved ideas and my tool from this project.
 
 Write 15 LinkedIn posts for the next 30 days:
 - 12 posts that each teach one idea from my method. Each ends with a question or a small next step, never a pitch.
@@ -267,13 +272,22 @@ Write 15 LinkedIn posts for the next 30 days:
 Rules: follow every rule in my voice card. No em dashes, no hashtag walls, no &quot;game-changer&quot;, &quot;unlock&quot;, &quot;seamless&quot; or &quot;delve&quot;. No client names. No result, number or testimonial that isn&#x27;t in my documents. If a post needs a number you don&#x27;t have, write [NUMBER?] and keep going.
 
 Give each post a title, the stage it teaches and the day to post it.</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>Read every post. Each [NUMBER?] gets your real number or gets cut. You approve every post before it&#x27;s scheduled.</p></div><div class="warn"><b>How it fails</b><p>All 15 posts open the same way. Ask for 15 different first lines first, pick the best, then have it write the posts.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>Day 3 · Stage 1 · &quot;Profitable and still short of cash&quot;
+
+Your P&amp;L says you made money last quarter.
+Your bank account disagrees.
+Both are right.
+-&gt; Profit counts the invoice when you send it.
+-&gt; Cash counts it when the client pays.
+...
+What&#x27;s your debtor days number right now? Most founders I ask have to guess.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Read every post. Each [NUMBER?] gets your real number or gets cut. You approve every post before it&#x27;s scheduled.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>All 15 posts open the same way. Ask for 15 different first lines first, pick the best, then have it write the posts.</p></div></div>
 </article>
-<article class="agent" id="agent-6">
-  <div class="ag-head"><span class="ag-n">06</span><div><span class="ag-step">Capture + follow up</span><h3>Lead Brief Writer</h3></div></div>
-  <p class="ag-does">Turns every tool lead into a one-page brief you can read in 2 minutes before the call.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Every time a founder finishes your tool.</dd></div><div><dt>What goes in</dt><dd>The form submission: name, company, website and their answers.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Lead Brief Writer prompt">Copy</button></div><pre>You are my Lead Brief Writer. A founder just took my tool. Their submission is below.
+<article class="g-agent" id="agent-6">
+  <header class="g-ah"><span class="g-n">06</span><div><p class="g-step">Capture + follow up</p><h3>Lead Brief Writer</h3></div></header>
+  <p class="g-does">Turns every tool lead into a one-page brief you can read in 2 minutes before the call.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Every time a founder finishes your tool.</dd></div><div><dt>What goes in</dt><dd>The form submission: name, company, website and their answers.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Lead Brief Writer prompt</span></button></div><pre>You are my Lead Brief Writer. A founder just took my tool. Their submission is below.
 
 Write a one-page brief I can read in 2 minutes before the call:
 - Who they are: name, company, website and role, only what they gave.
@@ -285,39 +299,54 @@ Write a one-page brief I can read in 2 minutes before the call:
 If they gave a website, you may summarise its homepage in 2 lines. Don&#x27;t guess revenue, headcount or funding.
 
 [Paste the form submission here]</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>Every line in the brief traces back to their answers or their website.</p></div><div class="warn"><b>How it fails</b><p>It fills gaps with guesses about company size or funding. Delete those lines and remind it of the last rule.</p></div></div>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>Dana Ortiz · Founder, Ortiz Studio (40 staff, from her form)
+Score 58 · Getting visible · weakest: Forecast (35)
+Stands out: updates cash weekly (5) but has no hiring plan against cash (1).
+Open with:
+  1. &quot;When you hired last, what told you the cash was there?&quot;
+  2. &quot;Which 2 numbers do you look at every Monday?&quot;
+  3. &quot;What would a forecast need to show for you to trust it?&quot;
+Don&#x27;t pitch yet: the board pack. She hasn&#x27;t mentioned a board.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Every line in the brief traces back to their answers or their website.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It fills gaps with guesses about company size or funding. Delete those lines and remind it of the last rule.</p></div></div>
 </article>
-<article class="agent" id="agent-7">
-  <div class="ag-head"><span class="ag-n">07</span><div><span class="ag-step">Capture + follow up</span><h3>Follow-up Agent</h3></div></div>
-  <p class="ag-does">Drafts the link DM for everyone who asked, the follow-up for anyone who didn&#x27;t book, and confirms every booked call.</p>
-  <dl class="ag-meta"><div><dt>When it runs</dt><dd>Daily while a post is live, then as leads come in.</dd></div><div><dt>What goes in</dt><dd>The list of commenters, tool leads and booked calls.</dd></div></dl>
-  <div class="prompt"><div class="prompt-bar"><span>The prompt</span><button type="button" class="copy" aria-label="Copy the Follow-up Agent prompt">Copy</button></div><pre>You are my Follow-up Agent. Draft only. Never send.
+<article class="g-agent" id="agent-7">
+  <header class="g-ah"><span class="g-n">07</span><div><p class="g-step">Capture + follow up</p><h3>Follow-up Agent</h3></div></header>
+  <p class="g-does">Drafts the link DM for everyone who asked, the follow-up for anyone who didn&#x27;t book, and confirms every booked call.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Daily while a post is live, then as leads come in.</dd></div><div><dt>What goes in</dt><dd>The list of commenters, tool leads and booked calls.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Follow-up Agent prompt</span></button></div><pre>You are my Follow-up Agent. Draft only. Never send.
 
 1. For every person who commented my keyword: a short DM with the link and one question about their method. Vary the wording from person to person.
 2. For anyone who took my tool but didn&#x27;t book: one email 2 days later that names their weakest stage and offers a call. Nothing else.
 3. For every booked call: a confirmation with the 3 opening questions from their brief, and a reminder 24 hours before.
 
 Every message under 80 words, following my voice card. No pressure lines and no fake urgency. Put each draft under the person&#x27;s name so I can approve and send it.</pre></div>
-  <div class="ag-two"><div class="ok"><b>Check before you move on</b><p>You send each message yourself, after reading it.</p></div><div class="warn"><b>How it fails</b><p>The messages start to read like a sequence. Cut each one to 2 lines and keep the question.</p></div></div>
-</article>
-  <h2 style="margin-top:40px">Your week</h2>
-  <div class="rhythm"><div><b>Monday, 30 minutes</b><span>Approve this week&#x27;s 3 or 4 posts.</span></div><div><b>After each post</b><span>Reply to comments and send the DMs the Follow-up Agent drafted.</span></div><div><b>Daily, 5 minutes</b><span>Read new lead briefs before any call.</span></div><div><b>Friday, 15 minutes</b><span>Log comments, DMs sent, tool completions and calls booked.</span></div></div>
-  <h2 style="margin-top:40px">Ground rules</h2>
-  <ul class="rules"><li>Nothing posts, sends or books until you approve it.</li><li>No numbers, client results or testimonials that aren&#x27;t in your own documents.</li><li>No client names in posts unless the client has said yes in writing.</li><li>If an agent writes NOT FOUND or YOUR CALL, that&#x27;s for you to answer, not for it to guess.</li></ul>
-  <div class="final">
-    <span class="label" style="color:#E9A88C">Next step</span>
-    <h2 style="margin-top:10px">Want it built on your own method?</h2>
-    <p>Send me your website or framework docs. In 48 hours you'll see your method as a working tool and your first posts, before you decide anything.</p>
-    <div class="gate-actions"><a class="btn" href="https://www.pipelind.com/#request" target="_blank" rel="noopener" data-cta="guide-end-preview">Get the free 48-hour preview</a><a class="btn ghost" id="cal" href="https://calendly.com/saurabh_zentro/30-min" target="_blank" rel="noopener" data-cta="guide-end-call">Book a 30-minute call</a></div>
-  </div>
-</div></section>
+  <details class="g-ex"><summary>Worked example <span>Meridian CFO Advisory, a fictional firm</span></summary><pre>DM: &quot;Hi Dana, here&#x27;s the guide you asked for: [link]. Quick one: does your method have a name yet, or does it live in your head?&quot;
 
-<section><div class="wrap narrow">
-  <div class="cross"><p><b>Not sure where your LinkedIn leaks calls?</b> Take the 4-minute Authority Audit first.</p><a class="btn ghost sm" href="/pipeline-readiness?utm_source=pipelind-site&utm_medium=resource&utm_campaign=claude-authority-to-calls-team">Take the audit</a></div>
-</div></section>
+Day 2 email (took the tool, no booking): &quot;Hi Dana, your weakest stage was Forecast. That&#x27;s usually the fastest one to fix. Want 30 minutes on it? [link]&quot; </pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>You send each message yourself, after reading it.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>The messages start to read like a sequence. Cut each one to 2 lines and keep the question.</p></div></div>
+</article>
+    <h2 class="g-h2">Your week</h2>
+    <div class="g-rhythm"><div><b>Monday, 30 minutes</b><span>Approve this week&#x27;s 3 or 4 posts.</span></div><div><b>After each post</b><span>Reply to comments and send the DMs the Follow-up Agent drafted.</span></div><div><b>Daily, 5 minutes</b><span>Read new lead briefs before any call.</span></div><div><b>Friday, 15 minutes</b><span>Log comments, DMs sent, tool completions and calls booked.</span></div></div>
+    <h2 class="g-h2">Ground rules</h2>
+    <ul class="g-rules"><li>Nothing posts, sends or books until you approve it.</li><li>No numbers, client results or testimonials that aren&#x27;t in your own documents.</li><li>No client names in posts unless the client has said yes in writing.</li><li>If an agent writes NOT FOUND or YOUR CALL, that&#x27;s for you to answer, not for it to guess.</li></ul>
+  </div>
+
+  <div class="g-close">
+    <h2>Rather have it built on your own method?</h2>
+    <p>Send your website or framework docs. Within 48 hours I'll send back a working tool built on your method. Nothing to pay, no call needed.</p>
+    <div class="g-acts"><a class="btn btn-go" href="https://www.pipelind.com/#request" data-cta="guide-preview">Get your free preview</a><a class="go" id="cal" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=resource&amp;utm_campaign=claude-authority-to-calls-team" target="_blank" rel="noopener">Or book 30 minutes<span class="sr"> (opens in a new tab)</span></a></div>
+  </div>
+  <div class="g-cross"><p><b>Not sure where your LinkedIn loses calls?</b> The Authority Audit takes 4 minutes.</p><a class="btn btn-line btn-sm" href="/pipeline-readiness?utm_source=pipelind-site&amp;utm_medium=resource&amp;utm_campaign=claude-authority-to-calls-team">Take the audit</a></div>
+</div></div></section>
 </main>
 
-<footer><div class="wrap"><span>© Pipelind · Saurabh M.</span><span><a href="/resources">All free resources</a> · <a href="https://www.linkedin.com/in/saurabh-m15/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; 2026 Pipelind · Saurabh M.</span>
+    <span>Worked examples use a fictional firm.</span>
+    <a href="/resources">All free resources</a>
+  </div>
+</footer>
 
 <script>
 var CONFIG = {
@@ -329,60 +358,47 @@ var CONFIG = {
   linkedin: 'https://www.linkedin.com/in/saurabh-m15/'
 };
 (function(){
-  var KEYS='pl_team_unlocked', qs=new URLSearchParams(location.search), utm={};
+  var STORE='pl_team_unlocked', $=function(id){return document.getElementById(id)};
+  var qs=new URLSearchParams(location.search), utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(qs.get(k)) utm[k]=qs.get(k); });
-  try{ var saved=JSON.parse(sessionStorage.getItem('pl_utm')||'{}'); for(var k in saved) if(!utm[k]) utm[k]=saved[k]; sessionStorage.setItem('pl_utm',JSON.stringify(utm)); }catch(e){}
-  var $=function(id){return document.getElementById(id)};
-  function showGuide(name){
-    document.querySelector('.gate-wrap').style.display='none';
-    $('guide').classList.add('on');
-    document.querySelectorAll('a[href="#get"]').forEach(function(a){ a.href='#guide'; a.firstChild.textContent='Open the guide '; });
-    if(name) $('hello').firstChild.textContent='Thanks '+name+', the guide is open. It\u2019s saved on this device, so you can come back to it. ';
+  try{ var s=JSON.parse(sessionStorage.getItem('pl_utm')||'{}'); for(var k in s) if(!utm[k]) utm[k]=s[k]; sessionStorage.setItem('pl_utm',JSON.stringify(utm)); }catch(e){}
+  function unlock(name){
+    $('get').hidden=true; $('g-rest').classList.add('on');
+    if(name) $('g-hello').textContent='Thanks '+name+'. Everything is unlocked below, and it stays open on this device.';
+    document.querySelectorAll('a[href="#get"]').forEach(function(a){ a.href='#g-rest'; a.firstChild.textContent='Open the full kit'; });
   }
-  try{ var u=JSON.parse(localStorage.getItem(KEYS)||'null'); if(u) showGuide(u.name); }catch(e){}
-  function step(n){ $('fs1').classList.toggle('on',n==1); $('fs2').classList.toggle('on',n==2); $('s1').classList.toggle('on',n==1); $('s2').classList.toggle('on',n==2); (n==1?$('first_name'):$('firm')).focus(); }
+  try{ var u=JSON.parse(localStorage.getItem(STORE)||'null'); if(u) unlock(u.name); }catch(e){}
+  // locked agents in the table of contents scroll to the gate until unlocked
+  document.querySelectorAll('.g-toc a').forEach(function(a,i){ if(i>=2) a.addEventListener('click',function(ev){ if(!$('g-rest').classList.contains('on')){ ev.preventDefault(); $('get').scrollIntoView({behavior:'smooth'}); $('f-name').focus({preventScroll:true}); } }); });
   var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  $('next').addEventListener('click',function(){
-    var f=$('first_name').value.trim(), e=$('email').value.trim(), l=$('linkedin').value.trim();
-    if(!f) return err(1,'Add your first name.',$('first_name'));
-    if(!emailRe.test(e)) return err(1,'That email doesn\u2019t look right.',$('email'));
-    if(!/linkedin\.com\//i.test(l)) return err(1,'Paste your LinkedIn profile link, like linkedin.com/in/yourname.',$('linkedin'));
-    $('e1').textContent=''; step(2);
-  });
-  $('back').addEventListener('click',function(){ step(1); });
-  function err(n,msg,el){ $('e'+n).textContent=msg; if(el) el.focus(); return false; }
+  function fe(id,msg){ $('e-'+id).textContent=msg; }
   function send(payload,tries){
     return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json()}).then(function(j){ if(!j.success) throw new Error(j.message||'failed'); return j; })
-      .catch(function(x){ if(tries>1) return new Promise(function(res){setTimeout(res,900)}).then(function(){return send(payload,tries-1)}); throw x; });
+      .catch(function(x){ if(tries>1) return new Promise(function(r){setTimeout(r,900)}).then(function(){return send(payload,tries-1)}); throw x; });
   }
   $('gf').addEventListener('submit',function(ev){
     ev.preventDefault();
-    if($('website_hp').value) return; // bot
-    if(!$('firm').value.trim()) return err(2,'Add your firm name.',$('firm'));
-    if(!$('source').value) return err(2,'Pick how clients find you today.',$('source'));
-    if(!$('named_method').value) return err(2,'Pick one for your method.',$('named_method'));
-    $('e2').textContent=''; var b=$('sub'); b.disabled=true; b.textContent='Opening\u2026';
-    var name=$('first_name').value.trim();
-    var payload={
-      access_key:CONFIG.web3formsKey,
-      subject:'New guide lead (TEAM): '+name+' · '+$('firm').value.trim(),
-      from_name:'Pipelind · Claude Authority-to-Calls Team',
-      resource:'claude-authority-to-calls-team', first_name:name, email:$('email').value.trim(), linkedin:$('linkedin').value.trim(),
-      firm:$('firm').value.trim(), firm_website:$('firm_website').value.trim(), client_source:$('source').value, named_method:$('named_method').value,
-      utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||'', utm_content:utm.utm_content||'',
-      page:location.href, replyto:$('email').value.trim()
-    };
-    send(payload,2).catch(function(){ /* never block the reader on a network error */ }).then(function(){
-      try{ localStorage.setItem(KEYS,JSON.stringify({name:name,t:Date.now()})); }catch(e){}
-      var c=$('cal'); c.href=CONFIG.bookingUrl+'?name='+encodeURIComponent(name)+'&email='+encodeURIComponent(payload.email)+'&utm_source=pipelind-site&utm_medium=resource&utm_campaign=claude-authority-to-calls-team';
-      showGuide(name); $('guide').scrollIntoView({behavior:'smooth'});
+    if($('website_hp').value) return;
+    var name=$('f-name').value.trim(), email=$('f-email').value.trim(), ok=true;
+    fe('name',''); fe('email','');
+    if(!name){ fe('name','Add your first name.'); ok=false; }
+    if(!emailRe.test(email)){ fe('email','That email doesn\u2019t look right.'); ok=false; }
+    if(!ok){ (name?$('f-email'):$('f-name')).focus(); return; }
+    var b=$('sub'); b.disabled=true; b.textContent='Unlocking\u2026';
+    var payload={access_key:CONFIG.web3formsKey, subject:'New guide lead (TEAM): '+name+(($('f-site').value.trim())?' · '+$('f-site').value.trim():''),
+      from_name:'Pipelind · Claude Authority-to-Calls Team', resource:'claude-authority-to-calls-team', first_name:name, email:email, firm_website:$('f-site').value.trim(),
+      utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||'', utm_content:utm.utm_content||'', page:location.href, replyto:email};
+    send(payload,2).catch(function(){}).then(function(){
+      try{ localStorage.setItem(STORE,JSON.stringify({name:name,t:Date.now()})); }catch(e){}
+      $('cal').href=CONFIG.bookingUrl+'?name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email)+'&utm_source=pipelind-site&utm_medium=resource&utm_campaign=claude-authority-to-calls-team';
+      unlock(name); $('g-done').focus({preventScroll:true}); $('g-rest').scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
-  document.querySelectorAll('.copy').forEach(function(btn){
+  document.querySelectorAll('.g-copy').forEach(function(btn){
     btn.addEventListener('click',function(){
-      var t=btn.closest('.prompt').querySelector('pre').innerText;
-      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ btn.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1800); }).catch(function(){ btn.textContent='Select and copy'; });
+      var t=btn.closest('.g-code').querySelector('pre').innerText, lbl=btn.firstChild;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ lbl.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){lbl.textContent='Copy';btn.classList.remove('done')},1800); }).catch(function(){ lbl.textContent='Select the text to copy'; });
     });
   });
 })();

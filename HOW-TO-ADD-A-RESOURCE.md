@@ -46,7 +46,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 - **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
 
 ## Who the resources are for
-B2B agency owners in the US, UK, Canada and Australia who want to find the right prospects and start better sales conversations on LinkedIn. Every resource should connect to one step of the 7-step Pipeline Opportunity Method.
+Fractional CFOs who want founders to find them on LinkedIn, try their method and book a call already trusting it. Every resource should connect to at least one stage of the Authority-to-Calls System: Attract, Prove, Capture, Book. Set "stages" in resources.json to show it on the hub card.
 
 ## Rules for every resource
 - Only publish material you own or have written permission to share.

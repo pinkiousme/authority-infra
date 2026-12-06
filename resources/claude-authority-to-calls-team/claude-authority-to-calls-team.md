@@ -8,9 +8,6 @@ It takes you from a folder of framework docs to a month of posts, a scored tool 
 
 Use it as is. If you'd rather I set it up on your own method, the free 48-hour preview is at the end.
 
-Free 48-hour preview on your own method: https://www.pipelind.com/#request
-Or book a 30-minute call: https://calendly.com/saurabh_zentro/30-min
-
 ## What you need
 
 - Claude Pro or Team, with one Project called Authority-to-Calls
@@ -48,6 +45,19 @@ Read all of them and give me back:
 Rules: use only what's in my documents. If something isn't there, write NOT FOUND. Don't invent stages, benchmarks, client results or figures.
 ```
 
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+Method: "Cash first, then growth."
+Stages:
+  1. Cash visibility: 13-week cash view, debtor days, payroll cover
+  2. Margin: margin by service line, pricing reviews
+  3. Forecast: next 2 quarters, hiring plan against cash
+  4. Board-ready: a 5-page monthly pack
+GAP: pricing reviews appear in 3 decks but have no stage of their own.
+NOT FOUND: any benchmark for debtor days.
+```
+
 **Check before you move on:** Every question has a source next to it, and you recognise every stage name as your own.
 
 **How it fails:** It tidies your method into textbook stages you never use. Ask it to quote the page for each stage and delete anything it can't quote.
@@ -78,6 +88,18 @@ Then write one 80-word paragraph about cash flow in my voice, and list which rul
 [Paste your 5 posts and your About section here]
 ```
 
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+Average line: 9 words. 1 in 3 lines is under 5 words.
+Opens with a short claim, then a number.
+Uses: "cash", "runway", "the founder", "here's the thing".
+Never uses: "leverage", "synergy", "unlock", hashtags.
+Format: one idea per line, arrows for lists, no emojis.
+Ends with a question to founders.
+Rule 3: say the number before the advice.
+```
+
 **Check before you move on:** Read the sample paragraph out loud. If you wouldn't post it, correct the voice card until you would.
 
 **How it fails:** It copies the topics of your posts instead of the rhythm, or it guesses because it had fewer than 5 posts. Give it 5, and tell it to describe how you write, not what you write about.
@@ -103,6 +125,17 @@ Find 6 ideas from my method that a founder would want to see before booking a ca
 - Mark it YOUR CALL if it needs my judgement, a number I haven't given you, or a claim about results.
 
 Rank them by how often a founder runs into the problem. Don't write any posts yet.
+```
+
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+1. Why profitable firms still run out of cash
+   Stage 1 · founders feel it every payroll week · not posted yet · ready
+2. The 13-week view, in plain English
+   Stage 1 · asked on most first calls · posted once, no next step · ready
+4. What a board pack should show in 5 pages
+   Stage 4 · YOUR CALL: confirm 5 pages is your rule
 ```
 
 **Check before you move on:** You'd say each idea on a first call. Anything marked YOUR CALL gets your answer or gets deleted.
@@ -131,6 +164,16 @@ Use only the stages and questions from my method summary.
 Give me a table I can paste into Google Sheets: Stage | Question | Label 1 | Label 3 | Label 5 | Weight. Then a second table for the bands. Then the scoring formula as a Google Sheets formula.
 ```
 
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+Stage           | Question                                         | 1          | 3            | 5               | Weight
+Cash visibility | Can you see your cash for the next 13 weeks?     | No idea    | Rough guess  | Updated weekly  | 30%
+Margin          | Do you know your margin by service line?         | No         | For some     | For all, monthly| 25%
+
+Bands: 0-49 Cash blind · 50-74 Getting visible · 75-100 Board-ready
+```
+
 **Check before you move on:** Score a real client you know well (no names). If the band doesn't match what you told them, fix the weights before anyone else sees it.
 
 **How it fails:** It writes questions only an accountant could answer. Tell it: rewrite each question so a founder can answer without opening their books.
@@ -155,6 +198,20 @@ Write 15 LinkedIn posts for the next 30 days:
 Rules: follow every rule in my voice card. No em dashes, no hashtag walls, no "game-changer", "unlock", "seamless" or "delve". No client names. No result, number or testimonial that isn't in my documents. If a post needs a number you don't have, write [NUMBER?] and keep going.
 
 Give each post a title, the stage it teaches and the day to post it.
+```
+
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+Day 3 · Stage 1 · "Profitable and still short of cash"
+
+Your P&L says you made money last quarter.
+Your bank account disagrees.
+Both are right.
+-> Profit counts the invoice when you send it.
+-> Cash counts it when the client pays.
+...
+What's your debtor days number right now? Most founders I ask have to guess.
 ```
 
 **Check before you move on:** Read every post. Each [NUMBER?] gets your real number or gets cut. You approve every post before it's scheduled.
@@ -186,6 +243,19 @@ If they gave a website, you may summarise its homepage in 2 lines. Don't guess r
 [Paste the form submission here]
 ```
 
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+Dana Ortiz · Founder, Ortiz Studio (40 staff, from her form)
+Score 58 · Getting visible · weakest: Forecast (35)
+Stands out: updates cash weekly (5) but has no hiring plan against cash (1).
+Open with:
+  1. "When you hired last, what told you the cash was there?"
+  2. "Which 2 numbers do you look at every Monday?"
+  3. "What would a forecast need to show for you to trust it?"
+Don't pitch yet: the board pack. She hasn't mentioned a board.
+```
+
 **Check before you move on:** Every line in the brief traces back to their answers or their website.
 
 **How it fails:** It fills gaps with guesses about company size or funding. Delete those lines and remind it of the last rule.
@@ -210,6 +280,14 @@ You are my Follow-up Agent. Draft only. Never send.
 Every message under 80 words, following my voice card. No pressure lines and no fake urgency. Put each draft under the person's name so I can approve and send it.
 ```
 
+**Worked example (Meridian CFO Advisory, a fictional firm):**
+
+```
+DM: "Hi Dana, here's the guide you asked for: [link]. Quick one: does your method have a name yet, or does it live in your head?"
+
+Day 2 email (took the tool, no booking): "Hi Dana, your weakest stage was Forecast. That's usually the fastest one to fix. Want 30 minutes on it? [link]" 
+```
+
 **Check before you move on:** You send each message yourself, after reading it.
 
 **How it fails:** The messages start to read like a sequence. Cut each one to 2 lines and keep the question.
@@ -230,7 +308,7 @@ Every message under 80 words, following my voice card. No pressure lines and no 
 
 ## Want it built on your method?
 
-I'll build a free 48-hour preview of the tool on your own framework, so you can see it before you decide anything.
+Send your website or framework docs. Within 48 hours I'll send back a working tool built on your method. Nothing to pay, no call needed.
 
 - Free 48-hour preview: https://www.pipelind.com/#request
 - 30-minute call: https://calendly.com/saurabh_zentro/30-min
