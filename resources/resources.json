@@ -19,5 +19,15 @@
     "minutes": 4,
     "published": "2026-12-04",
     "status": "live"
+  },
+  {
+    "slug": "claude-authority-to-calls-team",
+    "title": "The Claude Authority-to-Calls Team for Fractional CFOs",
+    "summary": "7 Claude agents that turn your framework docs into a month of posts, a scored tool for founders and a brief on every lead before the call. Every prompt included.",
+    "category": "LinkedIn authority",
+    "format": "Free guide",
+    "minutes": 15,
+    "published": "2026-12-06",
+    "status": "live"
   }
 ]
