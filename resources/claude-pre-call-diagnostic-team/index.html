@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Claude Pre-Call Diagnostic Team for Fractional CFOs | Free guide + Claude kit | Pipelind</title>
+<meta name="description" content="Free guide and Claude kit for Fractional CFOs: 7 agents that turn a booked prospect into a one-page diagnostic in your own framework, 3 opening questions, a call scorecard and the recap email. Every prompt, template and a worked example.">
+<link rel="canonical" href="https://www.pipelind.com/resources/claude-pre-call-diagnostic-team">
+<meta name="author" content="Saurabh M.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pipelind">
+<meta property="og:title" content="The Claude Pre-Call Diagnostic Team for Fractional CFOs">
+<meta property="og:description" content="Free guide and Claude kit for Fractional CFOs: 7 agents that turn a booked prospect into a one-page diagnostic in your own framework, 3 opening questions, a call scorecard and the recap email. Every prompt, template and a worked example.">
+<meta property="og:url" content="https://www.pipelind.com/resources/claude-pre-call-diagnostic-team">
+<meta property="og:image" content="https://www.pipelind.com/resources/claude-pre-call-diagnostic-team/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.pipelind.com/resources/claude-pre-call-diagnostic-team/og.png">
+<meta name="theme-color" content="#FAFAF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%2334D399' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.g-hero{padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px)}
+.g-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,64px);align-items:center}
+.g-eyebrow{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--go);margin-bottom:18px}
+.g-hero h1{font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.g-chips span{font:500 13px/1 var(--mono);padding:8px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.g-acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.g-by{display:flex;gap:12px;align-items:center;margin-top:28px;font-size:14.5px;color:var(--ink-2)}
+.g-by img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.team-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--sunk);font:500 13px/1 var(--mono);color:var(--ink-2)}
+.team-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.team-bar b{margin-left:auto;color:var(--go);font-weight:500}
+.team-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
+.t-col{display:grid;gap:8px;align-content:start}
+.t-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.t-h span{font:500 12px/1 var(--mono);background:var(--navy);color:var(--on-navy);border-radius:5px;padding:5px 6px}
+.t-ag{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--canvas)}
+.t-ag b{display:block;font-size:14px} .t-ag span{display:block;font-size:13px;line-height:1.45;color:var(--ink-3);margin-top:3px}
+.team-foot{display:flex;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:var(--wash);color:var(--go-hi);font-size:14px;font-weight:600}
+.team-foot svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-body{max-width:780px;margin:0 auto}
+.g-body > h2,.g-h2{font-size:clamp(1.6rem,2.8vw,2.2rem);letter-spacing:-.03em;line-height:1.15;margin:56px 0 16px}
+.g-intro p{font-size:18px;color:var(--ink-2);margin-bottom:14px}
+.g-get{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.g-get li{display:flex;gap:10px;font-size:16px;color:var(--ink-2)}
+.g-get svg,.unlock-list svg,.g-kit svg{flex:none;width:18px;height:18px;margin-top:4px;fill:none;stroke:var(--go);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.g-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.g-box h3{font-size:18px;margin-bottom:10px} .g-box ul,.g-box ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:15.5px} .g-box li{margin-bottom:6px}
+.g-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.g-toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}
+.g-toc a span{font:500 12.5px/1 var(--mono);color:var(--go)}
+.g-agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.g-ah{display:flex;gap:14px;align-items:center}
+.g-n{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);color:var(--mint);font:500 15px/44px var(--mono);text-align:center}
+.g-step{font:500 12.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);margin-bottom:5px}
+.g-ah h3{font-size:22px;letter-spacing:-.02em}
+.g-does{margin:16px 0;font-size:17px;color:var(--ink-2)}
+.g-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.g-meta div{border-top:1px solid var(--line);padding-top:10px}
+.g-meta dt{font:500 12.5px/1.2 var(--mono);color:var(--ink-3);margin-bottom:4px} .g-meta dd{margin:0;font-size:15px}
+.g-code{border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.g-code-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:var(--navy);color:var(--on-navy-2);font:500 13px/1 var(--mono)}
+.g-copy{font:600 13px/1 var(--sans);min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--navy-line);background:var(--navy-2);color:var(--on-navy);cursor:pointer}
+.g-copy:hover{background:#334155} .g-copy.done{background:var(--go);border-color:var(--go)}
+.g-agent pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:400 14.5px/1.6 var(--mono);padding:16px 18px;background:var(--surface);color:var(--ink);max-height:440px;overflow:auto}
+.g-ex{margin-top:12px;border:1px solid var(--wash-line);border-radius:12px;background:var(--wash)}
+.g-ex summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:15px;color:var(--go-hi);min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-ex summary span{font:400 13px/1.3 var(--mono);color:var(--ink-3)}
+.g-ex pre{background:transparent;border-top:1px solid var(--wash-line);max-height:none}
+.g-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.g-two>div{border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+.g-k{font-weight:700;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.g-ok{background:var(--sunk)} .g-warn{background:#FEF3F2;border:1px solid #FECDCA} .g-warn .g-k{color:var(--bad)}
+.g-gate{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow-lg);scroll-margin-top:90px}
+.g-gate h2{font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.025em;line-height:1.2}
+.g-gate > div > p{margin-top:10px;color:var(--ink-2);font-size:15.5px}
+.g-locked{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.g-locked li{position:relative;padding:12px 12px 12px 46px;border:1px dashed var(--line-2);border-radius:10px;font-size:14px;color:var(--ink-3)}
+.g-locked li b{color:var(--ink)} .g-locked li span{position:absolute;left:12px;top:12px;font:500 12.5px/1 var(--mono);color:var(--go);background:var(--wash);border-radius:5px;padding:5px 6px}
+.unlock-list{list-style:none;padding:0;display:grid;gap:9px}.unlock-list li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.g-form .btn{width:100%}
+.g-form .fine{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
+#g-rest{display:none} #g-rest.on{display:block}
+.g-done{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border:1px solid var(--wash-line);border-radius:var(--r);padding:16px 18px;margin:8px 0 28px;color:var(--go-hi);font-size:15.5px}
+.g-kit{background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:clamp(22px,4vw,40px);margin:8px 0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.g-kit h2{color:var(--on-navy);font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.025em}
+.g-kit ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.g-kit li{display:flex;gap:10px;color:var(--on-navy-2);font-size:15px} .g-kit li svg{stroke:var(--mint)}
+.g-kit .acts{display:grid;gap:12px}
+.g-kit .btn-line{background:transparent;color:var(--on-navy);border-color:var(--navy-line)}
+.g-rhythm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g-rhythm div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.g-rhythm b{display:block;font-size:15px} .g-rhythm span{font-size:15px;color:var(--ink-2)}
+.g-rules{padding-left:20px;color:var(--ink-2)} .g-rules li{margin-bottom:6px}
+.g-close{background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:clamp(24px,4.5vw,48px);margin-top:48px}
+.g-close .k{font:500 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+.g-close h2{color:var(--on-navy);font-size:clamp(1.5rem,2.8vw,2.1rem);letter-spacing:-.03em}
+.g-close p{margin-top:12px;color:var(--on-navy-2);max-width:60ch}
+.g-close p.ask{color:var(--on-navy);font-weight:600}
+.g-close .g-acts .go{color:var(--mint)}
+.foot{border-top:1px solid var(--line);padding:28px 0;margin-top:72px;font-size:14px;color:var(--ink-3)}
+.foot-in{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:900px){.g-hero-grid,.g-gate,.g-kit{grid-template-columns:1fr}}
+@media (max-width:640px){.g-twocol,.g-meta,.g-two,.g-rhythm,.team-cols{grid-template-columns:1fr} .nav{display:none}}
+@media print{.bar,.g-gate,.g-close .g-acts,.foot,.g-copy,.team,.g-kit .acts{display:none!important} #g-rest{display:block!important} body{background:#fff} .g-agent{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/" aria-label="Pipelind home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0F172A"/><path d="M8.5 14.5l3.6 3.7L19.8 10" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Pipelind</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/resources">Free resources</a><a href="/pipeline-readiness">Authority Audit</a></nav>
+    <a class="btn btn-go btn-sm" href="https://www.pipelind.com/#request">Get your free preview</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="g-hero"><div class="wrap g-hero-grid">
+  <div>
+    <h1>The Claude Pre-Call Diagnostic Team for Fractional CFOs</h1>
+    <p class="lede">7 Claude agents that turn a booked prospect into a one-page diagnostic in your own framework, the 3 questions to open with, a scorecard from the call and the recap email. You check every line before anything reaches them.</p>
+    <div class="g-chips"><span>7 agents</span><span>Every prompt</span><span>Worked example</span><span>Claude Project kit</span><span>Sheets scorecard</span></div>
+    <div class="g-acts"><a class="btn btn-go" href="#guide">Start reading</a><a class="go" href="#get">Get the full kit<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
+    <div class="g-by"><img src="/assets/saurabh-founder.jpg" alt="" width="44" height="44"><span><b>Saurabh M.</b> 16+ years building ERP systems, much of it taking vendor pitches. Now I build LinkedIn systems for Fractional CFOs.</span></div>
+  </div>
+  <div class="team" role="img" aria-label="The 7 agents across 4 steps: Read, Find, Prepare, Call and follow up">
+    <div class="team-bar"><i></i><i></i><i></i><span style="margin-left:8px">Claude · Pre-call diagnostic</span><b>7 agents</b></div>
+    <div class="team-cols"><div class="t-col"><p class="t-h"><span>1</span>Read</p><div class="t-ag"><b>Company Reader</b><span>Builds a sourced snapshot of the business from its website, its news and what the person told you when they booked.</span></div><div class="t-ag"><b>Signals Reader</b><span>Finds the events of the last 12 months that change what the finance function has to do.</span></div></div><div class="t-col"><p class="t-h"><span>2</span>Find</p><div class="t-ag"><b>Gap Finder</b><span>Maps every signal to a stage in your method and says where the company probably is, with confidence and evidence.</span></div></div><div class="t-col"><p class="t-h"><span>3</span>Prepare</p><div class="t-ag"><b>Brief Builder</b><span>Writes the one-page diagnostic you read in 2 minutes before the call.</span></div><div class="t-ag"><b>Question Writer</b><span>Writes 3 opening questions that test your hypotheses, plus a 60-second way to explain how you work.</span></div></div><div class="t-col"><p class="t-h"><span>4</span>Call + follow up</p><div class="t-ag"><b>Call Notes Agent</b><span>Turns your notes or transcript into a stage scorecard with a quote behind every score.</span></div><div class="t-ag"><b>Follow-up Agent</b><span>Drafts the same-day recap in your voice, the day-5 nudge and the note for your CRM.</span></div></div></div>
+    <div class="team-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Nothing reaches the prospect until you send it</div>
+  </div>
+</div></section>
+
+<section id="guide" class="sec" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap"><div class="g-body">
+  <div class="g-intro"><p>I&#x27;m Saurabh. I spent 16+ years building ERP systems, much of it on the buyer&#x27;s side of vendor pitches. I took a lot of first calls. I only remember the ones where the other person already knew something real about our business.</p><p>Most discovery calls go the other way. The first 15 minutes go on explaining what you do, and you walk in knowing almost nothing about their numbers. By the time the conversation gets useful, the call is half over.</p><p>This is the team of 7 Claude agents I&#x27;d give any Fractional CFO to fix that. You give it a company name and your method. It hands back a one-page diagnostic in your own framework, the 3 questions to open with, a scorecard from the call notes and the recap email. You check every line. Nothing reaches the prospect until you send it.</p><p>It takes about 20 minutes per call once it&#x27;s set up. Use it as is.</p></div>
+  <h2 class="g-h2" style="margin-top:36px">What you walk into every call with</h2>
+  <ul class="g-get"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A one-page pre-call diagnostic on every booked prospect, in your own stage names</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3 opening questions that show your method in the first 5 minutes</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A 60-second way to explain how you work, so the 15-minute version goes</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A stage scorecard from your call notes, with a quote behind every score</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A same-day recap email in your voice, ready for you to send</span></li></ul>
+  <div class="g-twocol"><div class="g-box"><h3>What you need</h3><ul><li>Claude Pro or Team, with web search turned on</li><li>One Claude Project called Pre-Call Diagnostic</li><li>Your method card, filled in once (template in the kit, about 15 minutes)</li><li>Your signal library (a starter version is in the kit)</li><li>For each call: the company name, their website, the person&#x27;s LinkedIn and whatever they wrote when they booked</li></ul></div><div class="g-box"><h3>Set up once</h3><ol><li>Create a Claude Project called Pre-Call Diagnostic and paste claude-project-instructions.md into its instructions.</li><li>Fill in templates/method-card.md: your stages, what you check at each one, and the question you always ask. Upload it to the Project.</li><li>Read templates/signal-library.md, add the signals you trust, delete the ones you don&#x27;t, and upload it too.</li><li>For each booked call, open a new chat in the Project and run agents 1 to 5 the day before. Run 6 and 7 after the call.</li></ol></div></div>
+  <h2>The 7 agents</h2>
+  <nav class="g-toc" aria-label="Agents"><a href="#agent-1"><span>01</span>Company Reader</a><a href="#agent-2"><span>02</span>Signals Reader</a><a href="#agent-3"><span>03</span>Gap Finder</a><a href="#agent-4"><span>04</span>Brief Builder</a><a href="#agent-5"><span>05</span>Question Writer</a><a href="#agent-6"><span>06</span>Call Notes Agent</a><a href="#agent-7"><span>07</span>Follow-up Agent</a></nav>
+  
+<article class="g-agent" id="agent-1">
+  <header class="g-ah"><span class="g-n">01</span><div><p class="g-step">Read</p><h3>Company Reader</h3></div></header>
+  <p class="g-does">Builds a sourced snapshot of the business from its website, its news and what the person told you when they booked.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>The day before each call. About 3 minutes.</dd></div><div><dt>What goes in</dt><dd>Company name, website, the person&#x27;s LinkedIn URL and their booking note.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Company Reader prompt</span></button></div><pre>You are my Company Reader. I&#x27;m a Fractional CFO with a discovery call booked. Use web search.
+
+Company: [name]
+Website: [url]
+Person: [name, role, LinkedIn URL]
+What they wrote when they booked: [paste it, or write NONE]
+
+Read their website (home, about, pricing, careers, news or blog), recent press about the company, and the person&#x27;s public LinkedIn profile. Then give me:
+
+1. What they sell, to whom, and how they charge (subscription, project, product, mixed). One line each.
+2. Where they operate: countries and entities you can see.
+3. Size and stage, ONLY if a source states it (headcount, funding stage, revenue). Otherwise write UNKNOWN.
+4. Who the person is: role, how long in it, anything they&#x27;ve said publicly about finance, growth or hiring.
+5. What they asked for when they booked, in their words.
+
+Rules: put the source URL after every line. If you can&#x27;t find something, write UNKNOWN. Never estimate revenue, margin, headcount or valuation. No adjectives about the company.</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>Halden Robotics (fictional) · sample output
+- Sells: warehouse picking robots to mid-size 3PLs, sold as hardware plus a monthly software fee. [halden.example/pricing]
+- Operates: UK HQ; US entity opened this year. [halden.example/news/us-launch]
+- Size and stage: Series A (stated). Headcount UNKNOWN. Revenue UNKNOWN. [press release, 4 months ago]
+- Person: Priya Nair, co-founder and CEO since 2019. Posted in October about &quot;finally getting serious about unit economics.&quot; [LinkedIn]
+- Booked because: &quot;Board wants a proper forecast before Q2 and our finance lead has left.&quot; </pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Every line has a link, and anything you&#x27;d have to guess says UNKNOWN.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It fills gaps with confident estimates (&quot;likely around 50 staff&quot;). Delete the line and remind it of the rules. A wrong number in your brief is worse than a blank.</p></div></div>
+</article>
+<article class="g-agent" id="agent-2">
+  <header class="g-ah"><span class="g-n">02</span><div><p class="g-step">Read</p><h3>Signals Reader</h3></div></header>
+  <p class="g-does">Finds the events of the last 12 months that change what the finance function has to do.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>The day before each call, straight after the Company Reader.</dd></div><div><dt>What goes in</dt><dd>The Company Reader output and your signal library.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Signals Reader prompt</span></button></div><pre>You are my Signals Reader. Use web search, the company snapshot above and my signal library in this project.
+
+Look for events in the last 12 months that change what this company&#x27;s finance function has to do. Check at least:
+- Funding rounds, new investors or new board members
+- A CFO, FD, Head of Finance or Controller leaving or joining
+- Finance job posts (Controller, FP&amp;A, Finance Manager, bookkeeper)
+- New countries, new entities, acquisitions
+- Big hiring pushes or layoffs
+- New product lines or a pricing change
+- Anything about an audit, a refinancing or a sale
+
+For each event give me: what happened, the date, the source URL, and which signal in my library it matches. If it matches none, write NOT IN MY LIBRARY and don&#x27;t explain what it means.
+
+Then list the 3 events that matter most for my first call, and why, using only the meanings in my signal library.</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>- Series A closed · 4 months ago · [press] · matches: FUNDING ROUND
+- Head of Finance left · October · [LinkedIn] · matches: FINANCE LEADER DEPARTURE
+- Financial Controller role posted · 3 weeks ago · [careers page] · matches: CONTROLLER POSTING
+- US entity opened · this year · [news] · NOT IN MY LIBRARY
+
+Top 3 for the call:
+1. Finance lead gone, board expectations up: reporting doesn&#x27;t pause while they hire.
+2. Controller posting: the finance function is being rebuilt, and nobody senior is leading it yet.
+3. Series A: first year of reporting to a board.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Each event has a date and a source. The meaning of each one comes from your library, not from Claude.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It reports old news or recycles the same press release three times. Ask it to drop anything older than 12 months and merge duplicates.</p></div></div>
+</article>
+
+  <div class="g-gate" id="get">
+    <div>
+      <h2>Get agents 3 to 7 and the full Claude kit</h2>
+      <p>Agents 1 and 2 gather the facts. The next 5 turn them into your diagnostic, your opening questions, a call scorecard and the recap.</p>
+      <ul class="g-locked"><li><span>03</span><b>Gap Finder</b> Maps every signal to a stage in your method and says where the company probably is, with confidence and evidence.</li><li><span>04</span><b>Brief Builder</b> Writes the one-page diagnostic you read in 2 minutes before the call.</li><li><span>05</span><b>Question Writer</b> Writes 3 opening questions that test your hypotheses, plus a 60-second way to explain how you work.</li><li><span>06</span><b>Call Notes Agent</b> Turns your notes or transcript into a stage scorecard with a quote behind every score.</li><li><span>07</span><b>Follow-up Agent</b> Drafts the same-day recap in your voice, the day-5 nudge and the note for your CRM.</li></ul>
+    </div>
+    <form class="g-form" id="gf" novalidate>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hp" aria-hidden="true"><label for="website_hp">Website</label><input id="website_hp" name="website_hp" type="text" tabindex="-1" autocomplete="off"></div>
+      <ul class="unlock-list" style="margin:0 0 20px"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Agents 3 to 7: Gap Finder, Brief Builder, Question Writer, Call Notes Agent, Follow-up Agent</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>A worked example for every agent, on one fictional prospect</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>The Claude Project kit (zip, 17 files)</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Your per-call rhythm and ground rules</span></li></ul>
+      <div class="field"><label for="f-name">First name</label><input id="f-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+      <div class="field"><label for="f-site">Firm website <span class="opt">optional</span></label><input id="f-site" name="firm_website" type="text" inputmode="url" placeholder="yourfirm.com"></div>
+      <button class="btn btn-go" type="submit" id="sub">Unlock the full guide and kit</button>
+      <p class="err" id="form-err" role="alert"></p>
+      <p class="fine">Opens on this page straight away. Your details come only to me. No newsletter.</p>
+    </form>
+  </div>
+
+  <div id="g-rest" aria-live="polite">
+    <div class="g-done" id="g-done" tabindex="-1"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" style="flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3.5 8.5l3 3 6-7"/></svg><span id="g-hello">Unlocked. It stays open on this device.</span></div>
+    <div class="g-kit">
+      <div><h2>The Claude Project kit</h2><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Claude Project instructions: paste once, then call any agent by name</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>All 7 prompts as separate files, ready to upload</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Method card and signal library templates (with a fictional example)</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Pre-call brief template and a 5-minute pre-call checklist</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Google Sheets call scorecard with live formulas, plus a filled-in example</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>The same-day recap email shape</span></li></ul></div>
+      <div class="acts"><a class="btn btn-go" href="/resources/claude-pre-call-diagnostic-team/claude-pre-call-diagnostic-team-kit.zip" download>Download the kit (zip)</a><a class="btn btn-line" href="/resources/claude-pre-call-diagnostic-team/claude-pre-call-diagnostic-team.md" download>Download the guide (.md)</a></div>
+    </div>
+    
+<article class="g-agent" id="agent-3">
+  <header class="g-ah"><span class="g-n">03</span><div><p class="g-step">Find</p><h3>Gap Finder</h3></div></header>
+  <p class="g-does">Maps every signal to a stage in your method and says where the company probably is, with confidence and evidence.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once per call, after agents 1 and 2.</dd></div><div><dt>What goes in</dt><dd>Both outputs above and your method card.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Gap Finder prompt</span></button></div><pre>You are my Gap Finder. Use my method card, the company snapshot and the signals above.
+
+For each stage of my method, in my order and using my stage names:
+- What the evidence suggests about this company at this stage. Quote the signal or snapshot line.
+- Confidence: HIGH (2+ independent sources), MEDIUM (1 source), LOW (inference only).
+- What I can&#x27;t know until I ask.
+
+Then:
+1. The stage where they most likely are, and the stage most likely to hurt them next.
+2. 2 or 3 hypotheses I should test on the call. Write each as &quot;I think X, because Y. If I&#x27;m wrong, Z would be true.&quot;
+3. Mark every inference as GUESS.
+
+Rules: these are hypotheses, not findings. Don&#x27;t invent numbers. Don&#x27;t use any stage, check or benchmark that isn&#x27;t on my method card.</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>Stage 1 Cash visibility · MEDIUM · Booking note asks for &quot;a proper forecast&quot;. GUESS: no rolling 13-week view.
+Stage 2 Margin · LOW · Hardware plus software fee; margin by line UNKNOWN.
+Stage 3 Forecast · HIGH · Board asked for a forecast (booking note) + finance lead left (LinkedIn).
+Stage 4 Board-ready · MEDIUM · First board year after the Series A.
+
+Most likely here: Stage 3. Most likely to hurt next: Stage 4.
+Hypothesis 1: I think the forecast lives in the founder&#x27;s spreadsheet, because the finance lead left in October. If I&#x27;m wrong, someone else owns it and I should ask who.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Read it as the founder would. If any line would feel presumptuous coming from a stranger, soften it or cut it.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It turns a LOW-confidence guess into a confident diagnosis. Anything without two sources stays a question for the call, not a claim.</p></div></div>
+</article>
+<article class="g-agent" id="agent-4">
+  <header class="g-ah"><span class="g-n">04</span><div><p class="g-step">Prepare</p><h3>Brief Builder</h3></div></header>
+  <p class="g-does">Writes the one-page diagnostic you read in 2 minutes before the call.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once per call, the day before.</dd></div><div><dt>What goes in</dt><dd>Outputs from agents 1 to 3.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Brief Builder prompt</span></button></div><pre>You are my Brief Builder. Turn everything above into a one-page pre-call diagnostic using the pre-call brief template in this project.
+
+Fill in:
+- The business in 2 lines.
+- The 3 signals that matter, each with a date.
+- Where I think they are in my method, and why, in 3 lines. Keep the confidence labels.
+- The one thing I&#x27;d look at first if they hired me tomorrow.
+- What they asked for when they booked, in their words.
+- What NOT to bring up yet, and why.
+- Unknowns I need to ask about.
+
+Rules: one page, under 300 words. Keep every source link at the bottom. If it doesn&#x27;t fit, cut the least important signal, never the unknowns.</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>PRE-CALL DIAGNOSTIC · Halden Robotics (fictional) · Thu 10:00
+Business: robots plus monthly software for 3PLs. UK, new US entity.
+Signals: Series A (4 mo) · Head of Finance left (Oct) · Controller posted (3 wks)
+Where I think they are: Stage 3, Forecast (HIGH). Board pressure arrives as Stage 4.
+First thing I&#x27;d look at: whether hardware and software are forecast separately.
+They asked for: &quot;a proper forecast before Q2.&quot;
+Don&#x27;t bring up yet: the US entity&#x27;s tax setup. They haven&#x27;t mentioned it.
+Unknowns: revenue, headcount, who owns the numbers today.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Could you walk into the call with only this page? If you&#x27;d still want to open their website, something is missing.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It turns into a company profile. The brief is about their finance function through your method, not about their product.</p></div></div>
+</article>
+<article class="g-agent" id="agent-5">
+  <header class="g-ah"><span class="g-n">05</span><div><p class="g-step">Prepare</p><h3>Question Writer</h3></div></header>
+  <p class="g-does">Writes 3 opening questions that test your hypotheses, plus a 60-second way to explain how you work.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Once per call, right after the brief.</dd></div><div><dt>What goes in</dt><dd>The brief and your method card.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Question Writer prompt</span></button></div><pre>You are my Question Writer. Use the brief above and my method card.
+
+1. Write 3 opening questions for the call.
+   - Each one tests one hypothesis from the brief and belongs to one stage of my method. Name the stage.
+   - A founder can answer it without opening their books.
+   - It shows I&#x27;ve done my homework without reciting it back to them.
+   - Under 20 words. Plain words, no finance jargon.
+   Under each question: &quot;Listen for&quot; (what answer confirms the hypothesis) and &quot;If not&quot; (the follow-up if I&#x27;m wrong).
+
+2. Write my &quot;how I work&quot; in 60 seconds, in my voice: my method&#x27;s stages by name, in order, and where this company probably sits. End with a question back to them. Under 120 words.
+
+Use only my method card and the brief. No claims about results.</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>1. &quot;Who updates the forecast today, and when did the board last see it?&quot; (Stage 3)
+   Listen for: the founder, or &quot;it&#x27;s been a while&quot;. If not: ask what the board saw instead.
+2. &quot;When you hire the Controller, what do you want off your desk first?&quot; (Stage 1)
+3. &quot;Do you look at the hardware and the software fee as one number or two?&quot; (Stage 2)
+
+How I work, 60 seconds: &quot;I work in four stages: cash visibility, margin, forecast, then board-ready. From what you&#x27;ve told me, you&#x27;re mostly in forecast, with the board already asking for stage four. Is that how it feels from your side?&quot; </pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Say the 3 questions out loud. If one sounds like an interview question you&#x27;d find online, rewrite it.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>Questions that show off what you found (&quot;I saw you raised a Series A...&quot;). Turn them around so the founder does the telling.</p></div></div>
+</article>
+<article class="g-agent" id="agent-6">
+  <header class="g-ah"><span class="g-n">06</span><div><p class="g-step">Call + follow up</p><h3>Call Notes Agent</h3></div></header>
+  <p class="g-does">Turns your notes or transcript into a stage scorecard with a quote behind every score.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Within an hour of the call.</dd></div><div><dt>What goes in</dt><dd>Your notes or the call transcript, plus the brief.</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Call Notes Agent prompt</span></button></div><pre>You are my Call Notes Agent. My notes or transcript from the call are below. The brief is above.
+
+Give me:
+1. For each stage of my method: a score from 1 to 5 using the labels on my method card, and the quote or note that justifies it. If it wasn&#x27;t discussed, write NOT DISCUSSED instead of a score.
+2. Each hypothesis from the brief: CONFIRMED, WRONG or OPEN, with the quote.
+3. Every number they said out loud, exactly as they said it.
+4. What they want, in their words.
+5. Agreed next steps, each with an owner and a date.
+6. What I still don&#x27;t know.
+
+Rules: never infer a number they didn&#x27;t say. Never score a stage that wasn&#x27;t discussed.
+
+[Paste your notes or transcript here]</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>Stage 1 Cash visibility · 2 · &quot;I check the bank balance every Friday.&quot;
+Stage 2 Margin · NOT DISCUSSED
+Stage 3 Forecast · 1 · &quot;The forecast is my spreadsheet from the raise.&quot;
+Stage 4 Board-ready · 2 · &quot;The last board pack took me a weekend.&quot;
+Hypothesis 1 (founder owns the forecast): CONFIRMED.
+Numbers said: &quot;about 9 months of runway&quot;.
+Next step: send a one-page forecast outline · me · Friday.</pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>Every score has a quote. If you can&#x27;t remember them saying it, it isn&#x27;t in the scorecard.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>It scores every stage to look complete. NOT DISCUSSED is an honest answer and tells you what to ask next time.</p></div></div>
+</article>
+<article class="g-agent" id="agent-7">
+  <header class="g-ah"><span class="g-n">07</span><div><p class="g-step">Call + follow up</p><h3>Follow-up Agent</h3></div></header>
+  <p class="g-does">Drafts the same-day recap in your voice, the day-5 nudge and the note for your CRM.</p>
+  <dl class="g-meta"><div><dt>When it runs</dt><dd>Straight after the Call Notes Agent.</dd></div><div><dt>What goes in</dt><dd>The call scorecard and your voice notes (or 3 of your sent emails).</dd></div></dl>
+  <div class="g-code"><div class="g-code-bar"><span>The prompt</span><button type="button" class="g-copy">Copy<span class="sr"> the Follow-up Agent prompt</span></button></div><pre>You are my Follow-up Agent. Draft only. Never send.
+
+Using the call scorecard above, write:
+1. A recap email for today, under 150 words:
+   - What I heard, in their words (2 or 3 lines).
+   - The one thing I&#x27;d look at first, and why, tied to one stage of my method.
+   - The next step we agreed, with a date. If we agreed none, suggest one small next step.
+2. A day-5 nudge if they haven&#x27;t replied: 2 lines, one question, no pressure.
+3. A CRM note: stage scores, confirmed hypotheses, next step, date.
+
+Rules: sound like me (my sent emails are below). No &quot;just checking in&quot;, no &quot;circling back&quot;, no fake urgency. No figure they didn&#x27;t give me.
+
+[Paste 3 emails you&#x27;ve sent, so it learns your tone]</pre></div>
+  <details class="g-ex"><summary>Worked example <span>Halden Robotics, a fictional prospect, prepared by the fictional Meridian CFO Advisory</span></summary><pre>Subject: Your forecast, and the one thing I&#x27;d look at first
+
+Priya, thanks for today. What I heard: the forecast is still the spreadsheet from the raise, the last board pack took you a weekend, and you&#x27;d like the Controller to take the weekly cash check off your desk.
+
+The first thing I&#x27;d look at is splitting the hardware and the software fee in the forecast. They behave differently, and the board will ask.
+
+As agreed, I&#x27;ll send a one-page forecast outline by Friday.
+
+Day-5 nudge: &quot;Priya, did the outline land? Happy to walk through it in 15 minutes if that&#x27;s easier.&quot; </pre></details>
+  <div class="g-two"><div class="g-ok"><p class="g-k">Check before you move on</p><p>You send the recap yourself, the same day, after reading it out loud once.</p></div><div class="g-warn"><p class="g-k">How it fails</p><p>The recap turns into a proposal. Keep it to what you heard and one next step. The proposal comes after they reply.</p></div></div>
+</article>
+    <h2 class="g-h2">Your rhythm</h2>
+    <div class="g-rhythm"><div><b>Once, 15 minutes</b><span>Fill in your method card and trim the signal library.</span></div><div><b>Day before each call, 20 minutes</b><span>Run agents 1 to 5. Read the brief. Cut anything you can&#x27;t stand behind.</span></div><div><b>5 minutes before the call</b><span>Read the brief and your 3 questions. Nothing else.</span></div><div><b>Within an hour after</b><span>Run agents 6 and 7. Send the recap yourself the same day.</span></div></div>
+    <h2 class="g-h2">Ground rules</h2>
+    <ul class="g-rules"><li>Nothing reaches the prospect until you send it yourself.</li><li>Public sources only. Don&#x27;t upload anything a prospect shared in confidence into a tool your engagement letter doesn&#x27;t cover.</li><li>No numbers you can&#x27;t link to a source or to something they said.</li><li>UNKNOWN, GUESS and NOT DISCUSSED are answers. Never let an agent fill them in.</li><li>The brief is a set of hypotheses. On the call, ask before you tell.</li></ul>
+
+    <div class="g-close" id="next">
+      <h2>What this team can&#x27;t do</h2>
+      <p>Run it on three calls and you&#x27;ll notice something.</p><p>The brief is good. The questions land. Founders say things like &quot;you&#x27;ve really done your homework.&quot; And every bit of it starts after someone has already decided to book.</p><p>The founders who never booked never saw any of it. They read your posts, nodded, and moved on, because nothing let them see your method work on their own business.</p><p>Look at what you filled in to make this team run: your stages, what you check at each one, the signals that point to each stage, and the questions you always open with.</p><p>That&#x27;s most of what a founder-facing tool needs. Put those questions in front of the founder before the call, score their answers against your stages, and the diagnostic arrives in your inbox with their name, their company and their weakest stage. They book already knowing where they stand by your standards.</p><p>That&#x27;s what I build for Fractional CFOs: the tool on your method, the email step that sends you their answers, and 15 posts in your voice that send founders to it.</p>
+      <p class="ask">Send me the method card you filled in for this kit, or just your website. Within 48 hours I&#x27;ll send back a working preview of that tool, built on your method. Nothing to pay, no call needed. If it isn&#x27;t right, you owe nothing.</p>
+      <div class="g-acts"><a class="btn btn-go" href="https://www.pipelind.com/#request" data-cta="brief-preview">Get your free 48-hour preview</a><a class="go" id="cal" href="https://calendly.com/saurabh_zentro/30-min?utm_source=pipelind-site&amp;utm_medium=resource&amp;utm_campaign=claude-pre-call-diagnostic-team" target="_blank" rel="noopener">Or book 30 minutes<span class="sr"> (opens in a new tab)</span></a></div>
+    </div>
+  </div>
+</div></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; 2026 Pipelind · Saurabh M.</span>
+    <span>All worked examples use fictional companies.</span>
+    <a href="/resources">All free resources</a>
+  </div>
+</footer>
+
+<script>
+var CONFIG = {
+  web3formsKey: '54e4bfc3-4b35-49a5-979f-988a9ac22fa2',
+  recipientEmailLabel: 'pinkious.me@gmail.com',
+  bookingUrl: 'https://calendly.com/saurabh_zentro/30-min',
+  previewUrl: 'https://www.pipelind.com/#request',
+  pageUrl: 'https://www.pipelind.com/resources/claude-pre-call-diagnostic-team',
+  linkedin: 'https://www.linkedin.com/in/saurabh-m15/'
+};
+(function(){
+  var STORE='pl_brief_unlocked', $=function(id){return document.getElementById(id)};
+  var qs=new URLSearchParams(location.search), utm={};
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(qs.get(k)) utm[k]=qs.get(k); });
+  try{ var s=JSON.parse(sessionStorage.getItem('pl_utm')||'{}'); for(var k in s) if(!utm[k]) utm[k]=s[k]; sessionStorage.setItem('pl_utm',JSON.stringify(utm)); }catch(e){}
+  // carry the campaign into the preview link
+  document.querySelectorAll('a[href^="https://www.pipelind.com/#request"]').forEach(function(a){ a.href='https://www.pipelind.com/?utm_source='+encodeURIComponent(utm.utm_source||'brief-guide')+'&utm_medium='+encodeURIComponent(utm.utm_medium||'resource')+'&utm_campaign=claude-pre-call-diagnostic-team#request'; });
+  function unlock(name){
+    $('get').hidden=true; $('g-rest').classList.add('on');
+    if(name) $('g-hello').textContent='Thanks '+name+'. Everything is unlocked below, and it stays open on this device.';
+    document.querySelectorAll('a[href="#get"]').forEach(function(a){ a.href='#g-rest'; a.firstChild.textContent='Open the full kit'; });
+  }
+  try{ var u=JSON.parse(localStorage.getItem(STORE)||'null'); if(u) unlock(u.name); }catch(e){}
+  document.querySelectorAll('.g-toc a').forEach(function(a,i){ if(i>=2) a.addEventListener('click',function(ev){ if(!$('g-rest').classList.contains('on')){ ev.preventDefault(); $('get').scrollIntoView({behavior:'smooth'}); $('f-name').focus({preventScroll:true}); } }); });
+  var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function fe(id,msg){ $('e-'+id).textContent=msg; $('e-'+id).parentNode.classList.toggle('bad',!!msg); }
+  function send(payload,tries){
+    return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json()}).then(function(j){ if(!j.success) throw new Error(j.message||'failed'); return j; })
+      .catch(function(x){ if(tries>1) return new Promise(function(r){setTimeout(r,900)}).then(function(){return send(payload,tries-1)}); throw x; });
+  }
+  $('gf').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if($('website_hp').value) return;
+    var name=$('f-name').value.trim(), email=$('f-email').value.trim(), site=$('f-site').value.trim(), ok=true;
+    fe('name',''); fe('email','');
+    if(!name){ fe('name','Add your first name.'); ok=false; }
+    if(!emailRe.test(email)){ fe('email','That email doesn\u2019t look right.'); ok=false; }
+    if(!ok){ (name?$('f-email'):$('f-name')).focus(); return; }
+    var b=$('sub'); b.disabled=true; b.textContent='Unlocking\u2026';
+    var payload={access_key:CONFIG.web3formsKey, subject:'New guide lead (BRIEF): '+name+(site?' · '+site:''),
+      from_name:'Pipelind · Claude Pre-Call Diagnostic Team', resource:'claude-pre-call-diagnostic-team', first_name:name, email:email, firm_website:site,
+      utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||'', utm_content:utm.utm_content||'', page:location.href, replyto:email};
+    send(payload,2).catch(function(){}).then(function(){
+      try{ localStorage.setItem(STORE,JSON.stringify({name:name,t:Date.now()})); }catch(e){}
+      $('cal').href=CONFIG.bookingUrl+'?name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email)+'&utm_source=pipelind-site&utm_medium=resource&utm_campaign=claude-pre-call-diagnostic-team';
+      unlock(name); $('g-done').focus({preventScroll:true}); $('g-rest').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  document.querySelectorAll('.g-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.closest('.g-code').querySelector('pre').innerText, lbl=btn.firstChild;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ lbl.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){lbl.textContent='Copy';btn.classList.remove('done')},1800); }).catch(function(){ lbl.textContent='Select the text to copy'; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

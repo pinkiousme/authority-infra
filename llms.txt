@@ -28,6 +28,7 @@
 ## Free resources for Fractional CFOs
 - [The Fractional CFO LinkedIn Authority Audit](https://www.pipelind.com/pipeline-readiness): a free 4-minute audit scoring Attract, Prove, Capture and Book
 - [The Claude Authority-to-Calls Team for Fractional CFOs](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude Project kit: 7 agents (Framework Reader, Voice Reader, Gap Finder, Tool Designer, Post Writer, Lead Brief Writer, Follow-up Agent) with every prompt, worked examples and a Google Sheets scorecard
+- [The Claude Pre-Call Diagnostic Team for Fractional CFOs](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude Project kit: 7 agents (Company Reader, Signals Reader, Gap Finder, Brief Builder, Question Writer, Call Notes Agent, Follow-up Agent) that prepare a one-page diagnostic before every discovery call, with every prompt, a worked example and a Google Sheets call scorecard
 - [Free resources](https://www.pipelind.com/resources): all free tools and guides for Fractional CFOs
 
 ## Earlier resources

@@ -33,5 +33,17 @@
     "status": "live",
     "stages": "Attract · Prove · Capture · Book",
     "cta": "Get the guide"
+  },
+  {
+    "slug": "claude-pre-call-diagnostic-team",
+    "title": "The Claude Pre-Call Diagnostic Team for Fractional CFOs",
+    "summary": "7 Claude agents that turn a booked prospect into a one-page diagnostic in your own framework, 3 opening questions, a call scorecard and the recap email. Every prompt, template and a worked example included.",
+    "category": "LinkedIn authority",
+    "format": "Free guide + Claude kit",
+    "minutes": 15,
+    "published": "2026-12-06",
+    "status": "live",
+    "stages": "Book",
+    "cta": "Get the guide"
   }
 ]
