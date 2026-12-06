@@ -30,6 +30,9 @@
 .g-acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .g-by{display:flex;gap:12px;align-items:center;margin-top:28px;font-size:14.5px;color:var(--ink-2)}
 .g-by img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.g-shot{margin:0;justify-self:center;width:100%;max-width:500px}
+.g-shot img{width:100%;height:auto;border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.g-shot figcaption{margin-top:10px;font:500 12.5px/1.4 var(--mono);color:var(--ink-3);text-align:center}
 .team{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
 .team-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--sunk);font:500 13px/1 var(--mono);color:var(--ink-2)}
 .team-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
@@ -105,7 +108,7 @@
 .g-close .g-acts .go{color:var(--mint)}
 .foot{border-top:1px solid var(--line);padding:28px 0;margin-top:72px;font-size:14px;color:var(--ink-3)}
 .foot-in{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
-@media (max-width:900px){.g-hero-grid,.g-gate,.g-kit{grid-template-columns:1fr}}
+@media (max-width:900px){.g-shot{max-width:440px} .g-hero-grid,.g-gate,.g-kit{grid-template-columns:1fr}}
 @media (max-width:640px){.g-twocol,.g-meta,.g-two,.g-rhythm,.team-cols{grid-template-columns:1fr} .nav{display:none}}
 @media print{.bar,.g-gate,.g-close .g-acts,.foot,.g-copy,.team,.g-kit .acts{display:none!important} #g-rest{display:block!important} body{background:#fff} .g-agent{break-inside:avoid;box-shadow:none}}
 </style>
@@ -132,11 +135,8 @@
     <div class="g-acts"><a class="btn btn-go" href="#guide">Start reading</a><a class="go" href="#get">Get the full kit<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a></div>
     <div class="g-by"><img src="/assets/saurabh-founder.jpg" alt="" width="44" height="44"><span><b>Saurabh M.</b> 16+ years building ERP systems, much of it taking vendor pitches. Now I build LinkedIn systems for Fractional CFOs.</span></div>
   </div>
-  <div class="team" role="img" aria-label="The 7 agents across 4 steps: Read, Find, Prepare, Call and follow up">
-    <div class="team-bar"><i></i><i></i><i></i><span style="margin-left:8px">Claude · Pre-call diagnostic</span><b>7 agents</b></div>
-    <div class="team-cols"><div class="t-col"><p class="t-h"><span>1</span>Read</p><div class="t-ag"><b>Company Reader</b><span>Builds a sourced snapshot of the business from its website, its news and what the person told you when they booked.</span></div><div class="t-ag"><b>Signals Reader</b><span>Finds the events of the last 12 months that change what the finance function has to do.</span></div></div><div class="t-col"><p class="t-h"><span>2</span>Find</p><div class="t-ag"><b>Gap Finder</b><span>Maps every signal to a stage in your method and says where the company probably is, with confidence and evidence.</span></div></div><div class="t-col"><p class="t-h"><span>3</span>Prepare</p><div class="t-ag"><b>Brief Builder</b><span>Writes the one-page diagnostic you read in 2 minutes before the call.</span></div><div class="t-ag"><b>Question Writer</b><span>Writes 3 opening questions that test your hypotheses, plus a 60-second way to explain how you work.</span></div></div><div class="t-col"><p class="t-h"><span>4</span>Call + follow up</p><div class="t-ag"><b>Call Notes Agent</b><span>Turns your notes or transcript into a stage scorecard with a quote behind every score.</span></div><div class="t-ag"><b>Follow-up Agent</b><span>Drafts the same-day recap in your voice, the day-5 nudge and the note for your CRM.</span></div></div></div>
-    <div class="team-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Nothing reaches the prospect until you send it</div>
-  </div>
+  <figure class="g-shot"><img src="/resources/claude-pre-call-diagnostic-team/viral_lead_magnet.gif" width="1080" height="1350" alt="The 7 Claude agents across 4 steps (Read, Find, Prepare, Call and follow up) working through a pre-call brief for a fictional company. The same image as the LinkedIn post."><figcaption>The image from the LinkedIn post. Sample company is fictional.</figcaption></figure>
+</div>
 </div></section>
 
 <section id="guide" class="sec" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap"><div class="g-body">
