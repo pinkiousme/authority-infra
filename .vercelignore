@@ -1,0 +1,4 @@
+# Client material stays in the repo but is never published on pipelind.com
+/inputs
+/clients
+/prod
