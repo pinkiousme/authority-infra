@@ -310,9 +310,27 @@ var CONFIG = {
     p.classList.add('is-entering');
     if (focus) tabs[i].focus();
     if (tabDesc) tabDesc.textContent = tabs[i].querySelector('span').textContent;
+    keepTabInRow(i);
+  }
+  /* Narrow screens: the tabs are one scrolling row, and the sample sits below it */
+  var tabRow = tabs.length ? tabs[0].parentNode : null;
+  var stage = document.querySelector('#formats .stage');
+  var narrow = window.matchMedia('(max-width:960px)');
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  function keepTabInRow(i) {
+    if (!narrow.matches || !tabRow) return;
+    var t = tabs[i], left = t.offsetLeft - tabRow.offsetLeft, pad = 20;
+    if (left < tabRow.scrollLeft + pad || left + t.offsetWidth > tabRow.scrollLeft + tabRow.clientWidth - 40) {
+      tabRow.scrollTo({ left: Math.max(0, left - pad), behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+  }
+  function revealStage() {
+    if (!narrow.matches || !stage) return;
+    var r = stage.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.55 || r.bottom < 120) tabRow.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(i); });
+    t.addEventListener('click', function () { selectTab(i); revealStage(); });
     t.addEventListener('keydown', function (e) {
       var k = e.key, n = tabs.length, to = null;
       if (k === 'ArrowDown' || k === 'ArrowRight') to = (i + 1) % n;
@@ -327,7 +345,13 @@ var CONFIG = {
   panels.forEach(function (p) { p.addEventListener('animationend', function (e) { if (e.target === p) p.classList.remove('is-entering'); }); });
   /* Format pills in the hero open their sample in the console */
   document.querySelectorAll('a[data-format]').forEach(function (a) {
-    a.addEventListener('click', function () { selectTab(+a.dataset.format); });
+    a.addEventListener('click', function (e) {
+      selectTab(+a.dataset.format);
+      if (narrow.matches && tabRow) {
+        e.preventDefault();
+        tabRow.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
   });
 
   /* Diagnostic */
@@ -339,7 +363,7 @@ var CONFIG = {
     roll('d-score', score, function (x) { return String(Math.round(x)); });
     bar('d-bar', score);
     setText('d-stage', STAGES[st]);
-    setText('d-pri', v <= 2 ? 'cash collection' : 'pricing, your next-lowest area');
+    setText('d-pri', v <= 2 ? 'operations, so the operations partner takes the call' : 'marketing, so the marketing partner takes the call');
     document.querySelectorAll('[data-stage]').forEach(function (s) { s.classList.toggle('is-on', +s.dataset.stage === st); });
   }
   document.querySelectorAll('input[name=dq]').forEach(function (r) { r.addEventListener('change', diag); });
@@ -392,7 +416,7 @@ var CONFIG = {
     var pct = Math.round(on / checks.length * 100);
     roll('q-pct', pct, function (x) { return Math.round(x) + '%'; });
     bar('q-bar', pct);
-    setText('q-level', pct < 50 ? 'Not yet' : pct < 100 ? 'Getting there' : 'Ready to raise');
+    setText('q-level', pct < 50 ? 'Not yet' : pct < 100 ? 'Getting there' : 'Ready for review');
     setText('q-gap', gaps.length ? 'Next: ' + gaps[0].charAt(0).toLowerCase() + gaps[0].slice(1) + '.' : 'Nothing missing on this list.');
   }
   checks.forEach(function (c) { c.addEventListener('change', ready); });
@@ -431,84 +455,14 @@ var CONFIG = {
   diag(); val(); roi(); ready(); bench(true);
   motion = wasMotion;
 
-  /* "Request this format" carries the choice into the form */
-  var fmtSel = document.getElementById('f-format');
-  var fmtChange = document.getElementById('f-change');
-  /* "Compare" goes back to the console, on the format chosen */
-  fmtChange.addEventListener('click', function () {
-    tabs.forEach(function (t, i) { if (t.querySelector('b').textContent === fmtSel.value) selectTab(i); });
-  });
+  /* "Build my firm's preview" under a sample goes to the form */
   document.querySelectorAll('a[data-pick]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      fmtSel.value = a.dataset.pick;
-      var f = fmtSel.closest('.field');
-      f.classList.add('is-picked');
-      fmtChange.hidden = false;
       sheet.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
-      setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, motion ? 600 : 0);
+      setTimeout(function () { document.getElementById('f-url').focus({ preventScroll: true }); }, motion ? 600 : 0);
     });
   });
-  fmtSel.addEventListener('change', function () { fmtSel.closest('.field').classList.toggle('is-picked', !!fmtSel.value); fmtChange.hidden = !fmtSel.value; });
-
-  /* ---------------- Live framework tie-out ----------------
-     As a CFO types a principle, it is set down as a scored question
-     under the field. Plain wording rules, no AI. */
-  var fwInput = document.getElementById('f-fw');
-  var tieCard = document.getElementById('tieout');
-  var tieTimer = null, lastTie = '';
-  var IMPERATIVE = /^(fix|track|know|build|price|reprice|raise|review|cut|set|get|keep|hold|measure|close|collect|plan|hire|stop|start|protect|invoice|forecast|bill|charge|own|focus|run|reduce|grow|check|test|lead|separate|automate|document|standardise|standardize|prioritise|prioritize|align|match|watch|report|agree|limit|cap|bank|save|spend|invest|delegate|systemise|systemize)\b/i;
-  function firstPrinciple(v) {
-    v = v.replace(/\s+/g, ' ').trim();
-    var m = v.match(/^(.{8,160}?[.!?])(\s|$)/);
-    var s = (m ? m[1] : v).trim();
-    if (s.length > 140) s = s.slice(0, 137).replace(/\s+\S*$/, '') + '...';
-    return s;
-  }
-  function toQuestion(s) {
-    var body = s.replace(/[.!?]+$/, '');
-    var m;
-    if ((m = body.match(/^(?:you|founders|owners|firms|companies|businesses)\s+(?:should|must|need to|have to|ought to)\s+(.+)$/i))) body = 'We ' + m[1];
-    else if ((m = body.match(/^always\s+(.+)$/i))) body = 'We always ' + m[1];
-    else if ((m = body.match(/^never\s+(.+)$/i))) body = 'We never ' + m[1];
-    else if ((m = body.match(/^(?:don't|don’t|do not)\s+(.+)$/i))) body = 'We don’t ' + m[1];
-    else if (IMPERATIVE.test(body)) body = 'We ' + body.charAt(0).toLowerCase() + body.slice(1);
-    else return '“' + s.replace(/[.!?]*$/, '.') + '” How true is this for your business today?';
-    return '“' + body.replace(/\byour\b/gi, 'our').replace(/\byou\b/gi, 'we') + '.”';
-  }
-  function looksLikeLink(v) {
-    return /^(https?:\/\/|www\.)\S+$/i.test(v) || /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v);
-  }
-  function tieOut() {
-    var v = fwInput.value.trim();
-    if (v.length < 12) { tieCard.hidden = true; lastTie = ''; return; }
-    var key, q;
-    if (looksLikeLink(v)) {
-      var host = v.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0];
-      key = 'link:' + host;
-      q = 'I’ll read your framework on ' + host + ' and turn each principle into a scored question or input.';
-    } else {
-      var s = firstPrinciple(v);
-      key = s;
-      q = toQuestion(s);
-    }
-    if (key === lastTie) return;
-    lastTie = key;
-    tieCard.querySelector('[data-tie=q]').textContent = q;
-    var isLink = key.indexOf('link:') === 0;
-    tieCard.querySelector('.tieout-scale').hidden = isLink;
-    tieCard.querySelector('.tieout-h').textContent = isLink ? 'What happens next' : 'Your tool could ask';
-    tieCard.hidden = false;
-  }
-  if (fwInput && tieCard) {
-    fwInput.addEventListener('input', function () {
-      clearTimeout(tieTimer);
-      tieTimer = setTimeout(tieOut, 650);
-    });
-    /* Never reveal the card while the visitor is pressing Send: it would move the button */
-    var sendBtn = document.querySelector('#preview-form button[type=submit]');
-    sendBtn.addEventListener('pointerdown', function () { clearTimeout(tieTimer); });
-  }
 
   /* ---------------- Preview request form (Web3Forms) ---------------- */
   var form = document.getElementById('preview-form');
@@ -532,28 +486,19 @@ var CONFIG = {
     if (e.target.id && e.target.closest('.field.bad')) mark(e.target.id, '');
     if (!form.querySelector('.field.bad')) err.textContent = '';
   });
-  function checkLinkedIn(v) {
-    if (!v) return '';
-    var u = normaliseUrl(v);
-    if (!/^https?:\/\/([\w-]+\.)*linkedin\.com\/\S+/i.test(u)) return 'That doesn\'t look like a LinkedIn profile link. Leave it blank if you prefer.';
-    return '';
+  /* Accepts yourfirm.com, www.yourfirm.com/about or a LinkedIn link */
+  function isUrl(v) {
+    if (/\s|@/.test(v)) return false;
+    try { return /^([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i.test(new URL(normaliseUrl(v)).hostname); } catch (x) { return false; }
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.textContent = '';
-    var name = form.elements['name'].value.trim();
-    var firm = form.elements['firm'].value.trim();
-    var liRaw = form.elements['linkedin'].value.trim();
-    var li = liRaw ? normaliseUrl(liRaw) : '';
+    var raw = form.elements['url'].value.trim();
     var email = form.elements['email'].value.trim();
-    var fw = form.elements['framework'].value.trim();
-    var fmt = form.elements['format'].value || 'Not sure yet';
     var checks = [
-      ['f-name', name ? '' : 'Please add your name.'],
-      ['f-firm', firm ? '' : 'Please add your firm name.'],
-      ['f-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : (email ? 'That email address looks incomplete.' : 'Please add your email, so I can send your preview.')],
-      ['f-li', checkLinkedIn(liRaw)],
-      ['f-fw', fw ? '' : 'Please add a link or a few lines about your framework.']
+      ['f-url', !raw ? 'Please add your firm’s website or LinkedIn URL.' : isUrl(raw) ? '' : 'That doesn’t look like a web address. Try yourfirm.com.'],
+      ['f-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : (email ? 'That email address looks incomplete.' : 'Please add your work email, so I can send your preview.')]
     ];
     var firstBad = null, count = 0;
     checks.forEach(function (c) { if (!mark(c[0], c[1])) { count++; if (!firstBad) firstBad = c[0]; } });
@@ -567,11 +512,12 @@ var CONFIG = {
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    var url = normaliseUrl(raw);
     var payload = {
       access_key: CONFIG.web3formsKey,
-      subject: CONFIG.leadSubject + ': ' + firm + ' (' + name + ')',
+      subject: CONFIG.leadSubject + ': ' + url.replace(/^https?:\/\/(www\.)?/i, ''),
       from_name: CONFIG.leadFromName,
-      name: name, firm: firm, email: email, linkedin: li, format: fmt, framework: fw,
+      email: email, firm_url: url,
       page: location.href
     };
     fetch('https://api.web3forms.com/submit', {
@@ -581,7 +527,6 @@ var CONFIG = {
     }).then(function (r) {
       return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'Failed'); });
     }).then(function () {
-      document.getElementById('sent-name').textContent = name.split(' ')[0];
       document.getElementById('sent-email').textContent = email;
       form.hidden = true;
       document.getElementById('h-form').textContent = 'Request received';
@@ -598,7 +543,7 @@ var CONFIG = {
       document.getElementById('h-form').focus();
     }).catch(function () {
       btn.disabled = false;
-      btn.textContent = 'Send me my free preview';
+      btn.textContent = 'Build my firm’s preview';
       err.textContent = 'That didn’t go through. Please try again in a moment, or book 30 minutes below.';
     });
   });

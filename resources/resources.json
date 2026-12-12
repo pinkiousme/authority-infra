@@ -10,40 +10,40 @@
     "status": "archived"
   },
   {
-    "slug": "cfo-linkedin-authority-audit",
+    "slug": "firm-pipeline-readiness",
     "href": "/pipeline-readiness",
-    "title": "The Fractional CFO LinkedIn Authority Audit",
-    "summary": "16 one-tap questions that score how well your LinkedIn turns your method into pre-sold discovery calls. You get your #1 bottleneck and a 3-step fix plan.",
-    "category": "LinkedIn authority",
-    "format": "Interactive audit",
+    "title": "The Firm Pipeline Readiness Assessment",
+    "summary": "16 one-tap questions for Managing Partners. See whether new work reaches your partners without you, which stage to fix first, and a 3-step plan.",
+    "category": "Firm pipeline",
+    "format": "Interactive assessment",
     "minutes": 4,
     "published": "2026-12-04",
     "status": "live",
-    "stages": "Attract · Prove · Capture · Book",
-    "cta": "Take the audit"
+    "stages": "Source · Method · Handoff · Bench",
+    "cta": "Take the assessment"
   },
   {
     "slug": "claude-authority-to-calls-team",
-    "title": "The Claude Authority-to-Calls Team for Fractional CFOs",
-    "summary": "7 Claude agents that turn your framework docs into a scored tool, a month of posts in your voice and a brief on every founder before the call. Every prompt, template and worked example included.",
-    "category": "LinkedIn authority",
+    "title": "The Claude Firm Methodology Team",
+    "summary": "7 Claude agents that turn your firm's methodology into a scored assessment, a month of posts in the Managing Partner's voice and a brief on every prospect before the call. Every prompt, template and worked example included.",
+    "category": "Firm pipeline",
     "format": "Free guide + Claude kit",
     "minutes": 20,
     "published": "2026-12-06",
     "status": "live",
-    "stages": "Attract · Prove · Capture · Book",
+    "stages": "Source · Method · Handoff · Bench",
     "cta": "Get the guide"
   },
   {
     "slug": "claude-pre-call-diagnostic-team",
-    "title": "The Claude Pre-Call Diagnostic Team for Fractional CFOs",
-    "summary": "7 Claude agents that turn a booked prospect into a one-page diagnostic in your own framework, 3 opening questions, a call scorecard and the recap email. Every prompt, template and a worked example included.",
-    "category": "LinkedIn authority",
+    "title": "The Claude Pre-Call Diagnostic Team for Fractional Firms",
+    "summary": "7 Claude agents that turn a booked prospect into a one-page diagnostic in your firm's methodology, 3 opening questions, a call scorecard and the recap email. Every prompt, template and a worked example included.",
+    "category": "Firm pipeline",
     "format": "Free guide + Claude kit",
     "minutes": 15,
     "published": "2026-12-06",
     "status": "live",
-    "stages": "Book",
+    "stages": "Handoff",
     "cta": "Get the guide"
   }
 ]

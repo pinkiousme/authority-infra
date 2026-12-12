@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Finance Benchmarking Tool | Alder &amp; Co. CFO Advisory (demo)</title>
+<meta name="description" content="Demo build. Pick your industry, enter four metrics, and see where you sit against illustrative peer ranges. Unlock a Priority Gap Report.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(/assets/showcase/_src/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#F6F6F8; --card:#fff; --ink:#17151F; --ink2:#3B3947; --muted:#615E70;
+  --line:#E4E3EA; --line2:#CFCDD8; --soft:#F0EFF4;
+  --plum:#5B3FA8; --plum2:#47318A; --plum-soft:#EEEAF8;
+  --zb:#F7DEDA; --zm:#E9E8EF; --zt:#D5EEDF; --bad:#A3321F; --mid:#7A5A0A; --good:#1B7148;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:16px; --shadow:0 1px 2px rgba(23,21,31,.04),0 10px 28px rgba(23,21,31,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3,h4{color:var(--ink);letter-spacing:-.03em;font-weight:800}
+
+.pl-bar{background:var(--plum2);color:#DCD3F2;font-size:13px;line-height:1.3}
+.pl-bar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;padding-top:5px;padding-bottom:5px}
+.pl-bar b{color:#fff;font-weight:600}
+.pl-bar a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--plum2);font-weight:700;font-size:12.5px;text-decoration:none}
+.pl-bar a:hover{background:#EEEAF8}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:17px;letter-spacing:-.02em}
+.brand em{font-style:normal;color:var(--plum)}
+.mark{width:34px;height:34px;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center}
+.top .tag{font-size:14px;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:10px;border:0;cursor:pointer;font:700 15.5px/1 var(--sans);text-decoration:none;transition:transform .15s,background .15s}
+.btn-plum{background:var(--plum);color:#fff}.btn-plum:hover{background:var(--plum2);transform:translateY(-1px)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line2)}.btn-line:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.ind input:focus-visible+label{outline:3px solid rgba(91,63,168,.35);outline-offset:2px}
+
+.hero{padding:22px 0 26px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end}
+h1{font-size:clamp(34px,4.8vw,56px);line-height:1.03;margin:0 0 14px}
+h1 span{color:var(--plum)}
+.lede{font-size:18px;margin:0;max-width:640px}
+.disc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px dashed var(--line2);border-radius:12px;padding:14px 16px;font-size:13.5px;margin:0}
+.disc svg{flex:none;margin-top:1px}
+.disc b{color:var(--ink)}
+
+.step-h{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.step-h b{font:500 13px var(--mono);color:var(--plum);background:var(--plum-soft);border-radius:6px;padding:2px 8px}
+.step-h h2{font-size:20px;margin:0}
+.inds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.ind{position:relative}
+.ind input{position:absolute;opacity:0;pointer-events:none}
+.ind label{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s;height:100%}
+.ind label:hover{border-color:var(--line2)}
+.ind label svg{flex:none}
+.ind label span{display:block;font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.25}
+.ind label small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.ind input:checked+label{border-color:var(--plum);background:var(--plum-soft)}
+
+.desk{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.inputs{padding:22px 22px 8px}
+.met{padding:16px 0;border-top:1px solid var(--line)}
+.met:first-of-type{border-top:0;padding-top:6px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.mh label{font-weight:700;color:var(--ink);font-size:15px}
+.mh label small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.nf{flex:none;display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;min-height:42px;background:#fff}
+.nf:focus-within{border-color:var(--plum)}
+.nf input{width:58px;border:0;outline:0;font:500 16px var(--mono);color:var(--ink);text-align:right;background:transparent;padding:0 4px}
+.nf input:focus-visible{outline:none}
+.nf span{font:500 13px var(--mono);color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--plum) var(--p),#DEDCE6 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--plum);border:3px solid #fff;margin-top:-7px;box-shadow:0 1px 3px rgba(23,21,31,.3)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#DEDCE6}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--plum)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--plum);border:3px solid #fff}
+.ex{font-size:12.5px;color:var(--muted);margin:10px 0 14px}
+
+.chart{padding:24px 26px}
+.sumr{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sumr .pos b{display:block;font:500 40px/1 var(--mono);color:var(--ink);letter-spacing:-.03em}
+.sumr .pos span{font-size:13.5px;color:var(--muted)}
+.sumr .pos{display:flex;align-items:flex-end;gap:14px}
+.sumr .pos div:last-child{padding-bottom:4px}
+.sumr .pos strong{display:block;color:var(--ink);font-size:16px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.leg i.dot{width:12px;height:12px;border-radius:50%;background:var(--plum);border:2px solid #fff;box-shadow:0 0 0 1px var(--plum)}
+.rows{display:grid}
+.row{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:34px}
+.rh h3{font-size:16px;margin:0;letter-spacing:-.015em}
+.rh h3 small{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:8px;letter-spacing:0}
+.pc{font:700 12.5px var(--sans);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pc.b{background:var(--zb);color:var(--bad)}.pc.m{background:#F6EED6;color:var(--mid)}.pc.t{background:var(--zt);color:var(--good)}
+.bar{position:relative;height:26px;border-radius:6px;background:var(--zm)}
+.bar .z{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;transition:left .4s,width .4s}
+.bar .z.zb{background:var(--zb);color:#8A3A2C}.bar .z.zt{background:var(--zt);color:#24613F}
+.bar .zb.l{border-radius:6px 0 0 6px}.bar .zb.r{border-radius:0 6px 6px 0}.bar .zt.l{border-radius:6px 0 0 6px}.bar .zt.r{border-radius:0 6px 6px 0}
+.bar .md{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transition:left .4s}
+.bar .you{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--plum);border:3px solid #fff;box-shadow:0 1px 4px rgba(23,21,31,.35);transition:left .4s cubic-bezier(.2,.8,.2,1);z-index:2}
+.bar .yl{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);font:500 12.5px var(--mono);background:var(--ink);color:#fff;padding:3px 8px;border-radius:6px;white-space:nowrap;transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.bar .yl::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+.ax{position:relative;height:18px;margin-top:8px;font:400 11.5px var(--mono);color:var(--muted)}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap;transition:left .4s}
+.ax span.mdl{color:var(--ink);font-weight:500}
+
+/* report */
+.rep{padding:30px;margin-bottom:28px}
+.rep-h h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.rep-h p{margin:0 0 22px;max-width:660px}
+.lockg{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tz{border:1px solid var(--line);border-radius:14px;padding:24px;background:#FBFBFC;display:flex;flex-direction:column;gap:14px}
+.tz .big{display:flex;align-items:baseline;gap:10px}
+.tz .big b{font:500 48px/1 var(--mono);color:var(--ink)}
+.tz .big span{font-size:15px}
+.tz .hid{display:grid;gap:10px;margin-top:auto}
+.tz .hid div{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.tz .hid i{font:500 12px var(--mono);color:var(--plum);background:var(--plum-soft);padding:2px 7px;border-radius:5px;font-style:normal}
+.tz .hid s{flex:1;height:10px;border-radius:5px;background:#DEDCE6;filter:blur(2px);text-decoration:none}
+.form{border:1px solid var(--line);border-radius:14px;padding:24px}
+.form h3{font-size:22px;margin:0 0 8px}
+.form ul{margin:0 0 18px;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+.form label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.form input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line2);border-radius:9px;font:15.5px var(--sans);color:var(--ink);margin-bottom:12px;background:#fff}
+.form input:focus{outline:none;border-color:var(--plum)}
+.form .btn{width:100%}
+.err{color:var(--bad);font-size:13.5px;margin:8px 0 0;min-height:1em}
+.fine{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+.unl{display:none}
+.rep.open .lockg{display:none}
+.rep.open .unl{display:block;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.revrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--plum-soft);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:14.5px;color:var(--ink)}
+.revrow .nf{background:#fff}
+.revrow .nf input{width:70px}
+.pris{display:grid;gap:14px}
+.pri{display:grid;grid-template-columns:64px 1fr 220px;gap:20px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:20px}
+.pri .n{font:500 30px/1 var(--mono);color:var(--line2)}
+.pri.p1 .n{color:var(--plum)}
+.pri.p1{border-color:#CFC4EC;background:#FBFAFE}
+.pri h4{font-size:18px;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pri p{margin:0 0 8px;font-size:14.5px}
+.pri .gp{font-size:13.5px;color:var(--muted);margin:0}
+.pri .imp{background:var(--soft);border-radius:10px;padding:14px}
+.pri .imp b{display:block;font:500 22px var(--mono);color:var(--ink)}
+.pri .imp span{font-size:13px;color:var(--muted)}
+.ubar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.ubar p{margin:0;font-size:14px}
+
+.faq{margin-bottom:40px}
+.faq h2{font-size:30px;margin:0 0 16px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:17px 52px 17px 20px;font-weight:700;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--plum)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 20px 18px;font-size:15px}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .inds{grid-template-columns:1fr 1fr}
+  .desk{grid-template-columns:1fr}
+  .lockg{grid-template-columns:1fr}
+  .pri{grid-template-columns:48px 1fr}.pri .imp{grid-column:2}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .pl-bar .q{display:none}
+  .pl-bar .wrap{gap:10px;font-size:12px}.pl-bar b{white-space:nowrap}.pl-bar a{padding:5px 10px;font-size:12px}
+  .top .tag{display:none}
+  .inds{grid-template-columns:1fr}
+  .ind label{padding:12px 14px}
+  .chart,.rep{padding:20px}
+  .bar .z{font-size:0}
+  .ax .a25,.ax .a75{display:none}
+  .rh h3 small{display:block;margin:2px 0 0}
+  .pri{grid-template-columns:1fr;gap:10px}.pri .imp{grid-column:auto}
+  .btn{width:100%}
+}
+@media print{.pl-bar,.form,.ubar .btn{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="pl-bar"><div class="wrap"><span><b>Interactive Demo built by Pipelind</b><span class="q"> — Want this built on your framework?</span></span><a href="https://www.pipelind.com/#request">Get a free preview <span aria-hidden="true">&rarr;</span></a></div></div>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" stroke="#5B3FA8" stroke-width="2.4" stroke-linecap="round"/></svg></span>Alder <em>&amp;</em> Co. CFO Advisory</span>
+    <span class="tag">Executive Finance Benchmarking</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>How do your numbers stack up against <span>companies like yours?</span></h1>
+      <p class="lede">Pick your industry and enter four numbers. See where each one lands against bottom-quartile, median and top-quartile peers, then unlock a Priority Gap Report that ranks what to fix first.</p>
+    </div>
+    <p class="disc"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#5B3FA8" stroke-width="1.6"/><path d="M9 8v5M9 5.2v.3" stroke="#5B3FA8" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Illustrative demo benchmarks.</b> The peer ranges on this page are made up for demonstration. In a client build, they come from the CFO's own data set.</span></p>
+  </section>
+
+  <div class="step-h"><b>01</b><h2>Your industry</h2></div>
+  <div class="inds" role="radiogroup" aria-label="Industry" id="inds"></div>
+
+  <div class="step-h"><b>02</b><h2>Your numbers, and where they land</h2></div>
+  <div class="desk">
+    <section class="card inputs" aria-label="Your metrics" id="inputs"></section>
+    <section class="card chart" aria-label="Benchmark chart">
+      <div class="sumr">
+        <div class="pos"><div><b id="o-avg">--</b></div><div><strong id="o-pos"></strong><span id="o-cnt"></span></div></div>
+        <div class="leg"><span><i style="background:var(--zb)"></i>Bottom 25%</span><span><i style="background:var(--zm)"></i>Middle 50%</span><span><i style="background:var(--zt)"></i>Top 25%</span><span><i style="width:2px;height:14px;background:var(--ink)"></i>Median</span><span><i class="dot"></i>You</span></div>
+      </div>
+      <div class="rows" id="rows"></div>
+    </section>
+  </div>
+
+  <section class="card rep" id="rep" aria-labelledby="h-rep">
+    <div class="rep-h"><h2 id="h-rep">Priority Gap Report</h2><p>Your four metrics ranked by how far they sit from peers, with the dollar value of closing each gap and the first move to make.</p></div>
+    <div class="lockg">
+      <div class="tz">
+        <div class="big"><b id="t-below">0</b><span id="t-below-s">of 4 metrics below the peer median</span></div>
+        <p style="margin:0" id="t-line"></p>
+        <div class="hid" aria-hidden="true"><div><i>#1</i><s></s></div><div><i>#2</i><s style="max-width:75%"></s></div><div><i>#3</i><s style="max-width:60%"></s></div></div>
+      </div>
+      <form class="form" id="gate" novalidate>
+        <h3>Unlock your gap report</h3>
+        <ul><li>All four gaps ranked, worst first</li><li>Dollar impact of reaching the median</li><li>The first move for each metric</li></ul>
+        <label for="f-name">First name</label><input type="text" id="f-name" autocomplete="given-name" placeholder="Robin">
+        <label for="f-email">Work email</label><input type="email" id="f-email" autocomplete="email" placeholder="you@company.com">
+        <button class="btn btn-plum" type="submit">Show my gap report <span aria-hidden="true">&rarr;</span></button>
+        <p class="err" id="f-err" role="alert"></p>
+        <p class="fine">Demo mode: any test email works and nothing is sent.</p>
+      </form>
+    </div>
+    <div class="unl">
+      <div class="revrow"><label for="g-rev">Annual revenue, to put a dollar value on each gap</label><div class="nf"><span>$</span><input id="g-rev" inputmode="decimal" value="12"><span>M</span></div></div>
+      <div class="pris" id="pris"></div>
+      <div class="ubar"><p id="u-who">The report updates live when you change your numbers or industry.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-plum" href="#" onclick="return false">Book a benchmark review (demo)</a><button class="btn btn-line" type="button" id="a-pdf">Save as PDF</button></div></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Where do the peer ranges come from?</summary><p>In this demo, nowhere: they are illustrative numbers chosen to look sensible for each industry. In a client build, the CFO supplies ranges from their own client base or a licensed data set, and the page says which.</p></details>
+    <details><summary>How is the percentile worked out?</summary><p>Your number is placed on a line through the bottom-quartile, median and top-quartile values, then extended a little past each end. It's an estimate of where you'd sit, not an exact rank.</p></details>
+    <details><summary>What happens to my numbers?</summary><p>In a client build, your inputs and email go to the CFO so they can follow up. In this demo, nothing leaves your browser.</p></details>
+  </section>
+
+  <footer class="foot"><span>Alder &amp; Co. CFO Advisory is a fictional firm. All benchmarks are illustrative. Demo built by Pipelind.</span><span>Not financial advice.</span></footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(n){var a=Math.abs(n);if(a>=1e6)return '$'+(a/1e6).toFixed(a>=1e7?1:2)+'M';if(a>=1e3)return '$'+Math.round(a/1e3)+'K';return '$'+Math.round(a);}
+  var IND={
+    saas:{n:'B2B SaaS',d:'Subscription software',ic:'<rect x="3" y="5" width="22" height="15" rx="3" fill="none" stroke="#5B3FA8" stroke-width="2"/><path d="M9 24h10" stroke="#5B3FA8" stroke-width="2" stroke-linecap="round"/>',
+      b:{gm:[65,74,80],nm:[-15,2,12],rw:[8,15,24],dso:[55,42,32]},ex:{gm:77,nm:-4,rw:11,dso:48}},
+    svc:{n:'Professional Services',d:'Agencies, consulting, IT',ic:'<rect x="4" y="9" width="20" height="14" rx="3" fill="none" stroke="#5B3FA8" stroke-width="2"/><path d="M10 9V6h8v3" fill="none" stroke="#5B3FA8" stroke-width="2"/>',
+      b:{gm:[30,40,50],nm:[5,10,16],rw:[2,4,7],dso:[70,52,38]},ex:{gm:38,nm:12,rw:3,dso:64}},
+    mfg:{n:'Manufacturing',d:'Production and assembly',ic:'<path d="M3 23V12l6 4v-4l6 4v-4l6 4V6h4v17z" fill="none" stroke="#5B3FA8" stroke-width="2" stroke-linejoin="round"/>',
+      b:{gm:[22,30,38],nm:[3,7,11],rw:[3,5,9],dso:[62,48,38]},ex:{gm:33,nm:6,rw:4,dso:55}},
+    ecom:{n:'E-Commerce',d:'Direct-to-consumer brands',ic:'<path d="M4 6h3l3 12h12l2-8H9" fill="none" stroke="#5B3FA8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="22" r="1.6" fill="#5B3FA8"/><circle cx="20" cy="22" r="1.6" fill="#5B3FA8"/>',
+      b:{gm:[35,45,55],nm:[-2,4,9],rw:[3,6,10],dso:[12,5,2]},ex:{gm:42,nm:6,rw:5,dso:4}}
+  };
+  var M=[
+    {k:'gm',n:'Gross margin',sub:'Revenue minus direct costs',u:'%',min:0,max:95,hi:true,
+     act:'Reprice the lowest-margin products or services and renegotiate your three largest direct costs.'},
+    {k:'nm',n:'Net margin',sub:'Profit after all costs',u:'%',min:-40,max:40,hi:true,
+     act:'Set an operating-cost ceiling as a share of revenue and review every overhead line against it monthly.'},
+    {k:'rw',n:'Cash runway',sub:'Months of costs covered by cash',u:' mo',min:0,max:36,hi:true,
+     act:'Build a 13-week cash forecast, set a minimum cash floor, and arrange a credit facility before you need it.'},
+    {k:'dso',n:'Days sales outstanding',sub:'Average days to get paid',u:' days',min:0,max:120,hi:false,
+     act:'Invoice on delivery, move to deposits or milestone billing, and run a weekly collections call.'}
+  ];
+  var S={ind:'saas',v:Object.assign({},IND.saas.ex),rev:12,unlocked:false};
+
+  /* build */
+  $('#inds').innerHTML=Object.keys(IND).map(function(k){var d=IND[k];return '<div class="ind"><input type="radio" name="ind" id="i-'+k+'" value="'+k+'"'+(k===S.ind?' checked':'')+'><label for="i-'+k+'"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">'+d.ic+'</svg><span>'+esc(d.n)+'<small>'+esc(d.d)+'</small></span></label></div>';}).join('');
+  $('#inputs').innerHTML=M.map(function(m){return '<div class="met"><div class="mh"><label for="n-'+m.k+'">'+esc(m.n)+'<small>'+esc(m.sub)+(m.hi?'':' · lower is better')+'</small></label><div class="nf"><input id="n-'+m.k+'" data-k="'+m.k+'" inputmode="decimal"><span>'+m.u.trim()+'</span></div></div><input type="range" id="s-'+m.k+'" data-k="'+m.k+'" min="'+m.min+'" max="'+m.max+'" step="1" aria-label="'+esc(m.n)+'"></div>';}).join('')+'<p class="ex" id="ex-note"></p>';
+  $('#rows').innerHTML=M.map(function(m){return '<div class="row" id="row-'+m.k+'"><div class="rh"><h3>'+esc(m.n)+'<small>'+(m.hi?'higher is better':'lower is better')+'</small></h3><span class="pc" id="pc-'+m.k+'"></span></div><div class="bar"><div class="z zb"></div><div class="z zt"></div><div class="md"></div><div class="you"></div><span class="yl"></span></div><div class="ax"><span class="a25"></span><span class="mdl"></span><span class="a75"></span></div></div>';}).join('');
+
+  function pts(b){var p25=b[0],md=b[1],p75=b[2];return[[p25-(md-p25)*1.1,5],[p25,25],[md,50],[p75,75],[p75+(p75-md)*1.1,95]];}
+  function pctl(v,b){
+    var P=pts(b);
+    for(var i=0;i<P.length-1;i++){var a=P[i],c=P[i+1];if((v-a[0])*(v-c[0])<=0&&a[0]!==c[0])return a[1]+(c[1]-a[1])*(v-a[0])/(c[0]-a[0]);}
+    var first=P[0],last=P[P.length-1],dir=last[0]>first[0]?1:-1;
+    return (v-first[0])*dir<0?clamp(5-Math.abs(v-first[0])/Math.abs(P[1][0]-first[0])*5,1,5):clamp(95+Math.abs(v-last[0])/Math.abs(last[0]-P[3][0])*5,95,99);
+  }
+  function fmt(m,v){return (Math.round(v*10)/10)+m.u;}
+  function band(p){return p<25?['b','Bottom 25%']:p<75?['m','Middle 50%']:['t','Top 25%'];}
+  function ord(n){n=Math.round(n);var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+
+  function syncInputs(){M.forEach(function(m){var s=$('#s-'+m.k);s.value=clamp(S.v[m.k],m.min,m.max);s.style.setProperty('--p',((s.value-m.min)/(m.max-m.min)*100)+'%');$('#n-'+m.k).value=S.v[m.k];});}
+  $('#inputs').addEventListener('input',function(e){
+    var t=e.target,k=t.getAttribute('data-k');if(!k)return;var m=M.filter(function(x){return x.k===k;})[0];
+    if(t.type==='range'){S.v[k]=+t.value;$('#n-'+k).value=S.v[k];}
+    else{var n=parseFloat(t.value.replace(/[^0-9.\-]/g,''));if(!isFinite(n))return;S.v[k]=clamp(n,m.min-50,m.max+200);}
+    var s=$('#s-'+k);if(t.type!=='range')s.value=clamp(S.v[k],m.min,m.max);s.style.setProperty('--p',((s.value-m.min)/(m.max-m.min)*100)+'%');
+    $('#ex-note').textContent='Using your numbers.';update();
+  });
+  $('#inds').addEventListener('change',function(e){S.ind=e.target.value;S.v=Object.assign({},IND[S.ind].ex);syncInputs();update();});
+  $('#g-rev').addEventListener('input',function(e){var n=parseFloat(e.target.value.replace(/[^0-9.]/g,''));S.rev=isFinite(n)?clamp(n,0,10000):0;update();});
+
+  function results(){
+    var B=IND[S.ind].b;
+    return M.map(function(m){var b=B[m.k],v=S.v[m.k],p=pctl(v,b);return{m:m,b:b,v:v,p:p};});
+  }
+  function update(){
+    var R=results(),ind=IND[S.ind];
+    $('#ex-note').textContent=$('#ex-note').textContent==='Using your numbers.'?'Using your numbers.':'Example '+ind.n+' numbers loaded. Replace them with yours.';
+    R.forEach(function(r){
+      var m=r.m,b=r.b,P=pts(b),vals=[P[0][0],P[4][0],r.v],lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+      var pos=function(x){return (x-lo)/(hi-lo)*100;},row=$('#row-'+m.k);
+      var p25=pos(b[0]),md=pos(b[1]),p75=pos(b[2]);
+      var zb=row.querySelector('.zb'),zt=row.querySelector('.zt');
+      if(m.hi){zb.style.left='0';zb.style.width=p25+'%';zb.className='z zb l';zt.style.left=p75+'%';zt.style.width=(100-p75)+'%';zt.className='z zt r';}
+      else{zt.style.left='0';zt.style.width=p75+'%';zt.className='z zt l';zb.style.left=p25+'%';zb.style.width=(100-p25)+'%';zb.className='z zb r';}
+      zb.textContent='Bottom 25%';zt.textContent='Top 25%';
+      row.querySelector('.md').style.left='calc('+md+'% - 1px)';
+      var yp=pos(r.v);row.querySelector('.you').style.left=yp+'%';var yl=row.querySelector('.yl');yl.style.left=clamp(yp,6,94)+'%';yl.textContent='You: '+fmt(m,r.v);
+      var a=row.querySelector('.a25'),c=row.querySelector('.a75'),d=row.querySelector('.mdl');
+      a.style.left=p25+'%';a.textContent=fmt(m,b[0]);c.style.left=p75+'%';c.textContent=fmt(m,b[2]);d.style.left=md+'%';d.textContent='Median '+fmt(m,b[1]);
+      var bd=band(r.p),pc=$('#pc-'+m.k);pc.className='pc '+bd[0];pc.textContent='~'+ord(r.p)+' percentile';
+    });
+    var avg=R.reduce(function(t,r){return t+r.p;},0)/R.length,below=R.filter(function(r){return r.p<50;}).length;
+    $('#o-avg').textContent=ord(avg);
+    $('#o-pos').textContent=avg>=75?'Top-quartile operator':avg>=50?'Above the median':avg>=25?'Below the median':'Bottom-quartile risk';
+    $('#o-cnt').textContent='Average percentile across 4 metrics vs. '+ind.n+' peers';
+    $('#t-below').textContent=below;$('#t-below-s').textContent='of 4 metrics below the '+ind.n+' median';
+    $('#t-line').textContent=below?'Your report ranks them, puts a dollar value on reaching the median, and names the first move for each.':'Everything is at or above the median. Your report shows what reaching the top quartile is worth.';
+    if(S.unlocked)gaps(R);
+  }
+
+  function gaps(R){
+    var rev=S.rev*1e6,nm=S.v.nm/100,opex=rev*(1-nm)/12;
+    var list=R.slice().sort(function(a,b){return a.p-b.p;});
+    $('#pris').innerHTML=list.map(function(r,i){
+      var m=r.m,b=r.b,atMed=m.hi?r.v>=b[1]:r.v<=b[1],tgt=atMed?b[2]:b[1],tl=atMed?'top quartile':'median';
+      var gap=Math.abs(tgt-r.v),reached=m.hi?r.v>=b[2]:r.v<=b[2],imp,iu;
+      if(m.k==='gm'){imp=rev*gap/100;iu='more gross profit a year at the '+tl;}
+      else if(m.k==='nm'){imp=rev*gap/100;iu='more net profit a year at the '+tl;}
+      else if(m.k==='rw'){imp=gap*opex;iu='more cash needed to reach '+tl+' runway';}
+      else{imp=rev*gap/365;iu='cash freed at '+tl+' DSO';}
+      var bd=band(r.p);
+      var gapTxt=reached?'Already top quartile. Hold the line.':'You: '+fmt(m,r.v)+' · '+tl+': '+fmt(m,tgt)+' · gap: '+(Math.round(gap*10)/10)+(m.u==='%'?' pts':m.u);
+      return '<div class="pri'+(i===0?' p1':'')+'"><div class="n">0'+(i+1)+'</div><div><h4>'+esc(m.n)+' <span class="pc '+bd[0]+'">~'+ord(r.p)+' percentile</span></h4><p>'+esc(reached?'Keep the controls that got you here and report it monthly.':m.act)+'</p><p class="gp">'+gapTxt+'</p></div><div class="imp">'+(reached?'<b>Top 25%</b><span>no gap to close</span>':'<b>'+money(imp)+'</b><span>'+iu+'</span>')+'</div></div>';
+    }).join('');
+  }
+
+  $('#gate').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('#f-err');err.textContent='';
+    var name=$('#f-name').value.trim(),email=$('#f-email').value.trim();
+    if(!name){err.textContent='Please add your first name.';$('#f-name').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please add a valid email (any test address works).';$('#f-email').focus();return;}
+    S.unlocked=true;$('#u-who').textContent=name+', the report updates live when you change your numbers or industry.';
+    $('#rep').classList.add('open');update();$('#rep').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#a-pdf').addEventListener('click',function(){window.print();});
+  syncInputs();update();
+})();
+</script>
+</body>
+</html>

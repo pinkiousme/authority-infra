@@ -46,7 +46,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 - **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
 
 ## Who the resources are for
-Fractional CFOs who want founders to find them on LinkedIn, try their method and book a call already trusting it. Every resource should connect to at least one stage of the Authority-to-Calls System: Attract, Prove, Capture, Book. Set "stages" in resources.json to show it on the hub card.
+Managing Partners of fractional executive firms with three or more partners, in any discipline, who want new work to reach the right partner without starting from their own network. Every resource should connect to at least one stage of a firm's pipeline: Source, Method, Handoff, Bench. Set "stages" in resources.json to show it on the hub card.
 
 ## Rules for every resource
 - Only publish material you own or have written permission to share.

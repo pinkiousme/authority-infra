@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit &amp; Fundraising Readiness Quiz | Harborview Fractional CFO (demo)</title>
+<meta name="description" content="Demo build. Eight scenario questions on data room, monthly close, unit economics and board reporting. Get your readiness stage, checklist and red flags.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/showcase/_src/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#F1F5F4; --card:#fff; --ink:#0A2F31; --ink2:#334B4C; --muted:#5A6E6F;
+  --line:#DCE5E3; --line2:#C5D2D0; --soft:#E9F0EE;
+  --teal:#0E5C60; --teal2:#0A4649; --teal-soft:#DDEDEC;
+  --sun:#F0B23C; --sun2:#8A5A08; --sun-soft:#FDF2DA;
+  --red:#A8281F; --red-soft:#FBE7E4; --ok:#1C7A4F; --ok-soft:#E1F2E8;
+  --head:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:20px; --shadow:0 1px 2px rgba(10,47,49,.05),0 12px 32px rgba(10,47,49,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.screen{display:none;animation:up .45s ease both}.screen.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);letter-spacing:-.025em}
+
+.pl-bar{background:var(--ink);color:#BFD3D2;font-size:13px;line-height:1.3}
+.pl-bar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;padding-top:5px;padding-bottom:5px}
+.pl-bar b{color:#fff;font-weight:600}
+.pl-bar a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--sun);color:#2A1C02;font-weight:700;font-size:12.5px;text-decoration:none}
+.pl-bar a:hover{background:#F6C866}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font:800 17px var(--head);letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:50% 50% 8px 50%;background:var(--teal);display:grid;place-items:center}
+.top .tag{font-size:14px;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;font:700 16px/1 var(--head);text-decoration:none;transition:transform .15s,background .15s}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn-sun{background:var(--sun);color:#2A1C02}.btn-sun:hover{background:#F6C866}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}.btn-line:hover{border-color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(240,178,60,.6);outline-offset:2px}
+
+/* intro */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:30px 0 50px}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.03;font-weight:800;margin:0 0 18px}
+h1 span{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%)}
+.lede{font-size:18.5px;margin:0 0 24px;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cta-row small{color:var(--muted);font-size:14px}
+.sample{background:var(--ink);border-radius:26px;padding:28px;color:#BFD3D2;position:relative;overflow:hidden}
+.sample::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.04)}
+.sample .sl{font-size:13.5px;font-weight:600;color:#8FB0AE}
+.badge{display:inline-flex;align-items:center;gap:12px;margin:12px 0 18px;padding:10px 18px 10px 10px;border-radius:999px;background:var(--sun);color:#2A1C02;font:800 18px var(--head)}
+.badge i{width:34px;height:34px;border-radius:50%;background:#2A1C02;display:grid;place-items:center}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.stages i{height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.stages i.on{background:var(--sun)}
+.stl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11.5px;font-weight:600;color:#8FB0AE}
+.sflags{margin-top:20px;display:grid;gap:8px}
+.sflags div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 14px;font-size:14px;color:#E4EEED}
+.sflags b{flex:none;font:800 11px var(--head);background:#B8362A;color:#fff;border-radius:6px;padding:3px 7px}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:50px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.area svg{display:block;margin-bottom:12px}
+.area h2{font-size:17px;margin:0 0 4px}
+.area p{margin:0;font-size:14.5px}
+.section{margin-bottom:50px}
+.section h2{font-size:clamp(26px,3vw,34px);margin:0 0 16px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:17px 52px 17px 20px;font:700 16px var(--head);color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--teal)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 20px 18px;font-size:15px}
+
+/* quiz */
+.quiz{max-width:760px;margin:0 auto;padding:10px 0 60px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.qhead .ar{color:var(--teal);font-weight:700}
+.progress{height:10px;border-radius:10px;background:#DCE5E3;overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--teal),#2B8C88);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ticks{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:30px}
+.ticks i{height:4px;border-radius:2px;background:#DCE5E3;transition:background .3s}
+.ticks i.done{background:var(--teal)}.ticks i.now{background:var(--sun)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:var(--shadow)}
+.qcard .scn{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px;color:var(--ink)}
+.qcard .scn svg{flex:none;margin-top:2px}
+.qcard h2{font-size:clamp(22px,2.8vw,28px);line-height:1.22;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 18px;text-align:left;border-radius:16px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:15.5px/1.4 var(--sans);color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--teal);transform:translateX(2px)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 14px var(--head);background:var(--soft);color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:var(--teal-soft)}.opt.sel .l{background:var(--teal);color:#fff}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:13.5px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--ink2);font:600 15px var(--sans);cursor:pointer;padding:10px 4px}
+.linkbtn:disabled{visibility:hidden}
+kbd{font:600 12px var(--sans);background:#fff;border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+
+/* gate */
+.gate{max-width:1000px;margin:0 auto;padding:8px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.teaser{background:var(--ink);border-radius:26px;padding:32px;color:#BFD3D2}
+.teaser .sl{font-size:14px;font-weight:600;color:#8FB0AE}
+.teaser .badge{font-size:22px}
+.teaser h2{color:#fff;font-size:26px;margin:0 0 8px}
+.teaser p{margin:0 0 20px;color:#CADBDA}
+.tflags{display:flex;gap:14px;align-items:center;background:rgba(228,106,94,.12);border:1px solid rgba(228,106,94,.3);border-radius:16px;padding:16px 18px;margin-top:22px}
+.tflags b{font:800 34px/1 var(--head);color:#F29A90}
+.tflags span{font-size:14.5px;color:#E4EEED}
+.locked{margin-top:14px;display:grid;gap:8px;filter:blur(4px);opacity:.45;user-select:none}
+.locked div{height:34px;border-radius:10px;background:rgba(255,255,255,.12)}
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:var(--shadow)}
+.formcard h2{font-size:28px;line-height:1.1;margin:0 0 8px}
+.formcard .sub{margin:0 0 16px;color:var(--muted)}
+.formcard ul{margin:0 0 22px;padding-left:18px;display:grid;gap:7px;font-size:15px}
+.formcard label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.formcard input{width:100%;min-height:52px;padding:0 16px;border:1.5px solid var(--line2);border-radius:14px;font:16px var(--sans);color:var(--ink);background:#fff;margin-bottom:14px}
+.formcard input:focus{border-color:var(--teal);outline:none}
+.formcard .btn{width:100%}
+.err{color:var(--red);font-size:14px;margin:8px 0 0;min-height:1em}
+.fine{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+
+/* report */
+.report{max-width:1000px;margin:0 auto;padding:6px 0 60px}
+.rhead{background:var(--ink);border-radius:28px;padding:34px;color:#BFD3D2;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-bottom:20px}
+.rhead .who{font-size:14px;font-weight:600;color:#8FB0AE}
+.rhead h1{color:#fff;font-size:clamp(30px,4vw,44px);margin:6px 0 10px}
+.rhead p{margin:0 0 20px;color:#CADBDA;max-width:560px}
+.rhead .stages i{height:10px}
+.rhead .stl span.on{color:var(--sun)}
+.dial{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--v,0)*1%),rgba(255,255,255,.1) 0);position:relative}
+.dial div{position:absolute;inset:14px;border-radius:50%;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dial b{display:block;font:800 52px/1 var(--head);color:#fff}
+.dial span{font-size:13px;color:#8FB0AE;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.cat h2{font-size:15px;margin:0 0 10px}
+.cat b{font:800 28px var(--head);color:var(--ink)}
+.cat b small{font-size:14px;color:var(--muted);font-weight:600}
+.cat .t{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:8px}
+.cat .t i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.panel h2{font-size:24px;margin:0 0 4px}
+.panel > .sub{margin:0 0 18px;font-size:14.5px;color:var(--muted)}
+.ck{display:grid;gap:18px}
+.ck h4{font-size:14.5px;margin:0 0 8px;color:var(--teal)}
+.ck ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.ck li svg{flex:none;margin-top:2px}
+.ck li.no{color:var(--muted)}
+.flags{display:grid;gap:12px}
+.flag{border:1px solid #F1CFC9;background:var(--red-soft);border-radius:16px;padding:18px}
+.flag .sv{display:inline-block;font:800 11.5px var(--head);border-radius:6px;padding:3px 8px;background:var(--red);color:#fff;margin-right:8px;vertical-align:2px}
+.flag .sv.med{background:var(--sun2)}
+.flag h4{display:inline;font-size:16px}
+.flag p{margin:8px 0 0;font-size:14px}
+.flag p b{color:var(--ink)}
+.noflags{background:var(--ok-soft);border-radius:16px;padding:18px;color:var(--ink)}
+.cta-band{background:var(--teal);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:20px}
+.cta-band h2{color:#fff;font-size:28px;margin:0 0 6px}.cta-band p{margin:0;color:#D3E7E6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){.hero,.gate,.grid2,.cta-band,.rhead{grid-template-columns:1fr}.areas,.cats{grid-template-columns:1fr 1fr}.rhead .dial{order:-1}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .pl-bar .q{display:none}
+  .pl-bar .wrap{gap:10px;font-size:12px}.pl-bar b{white-space:nowrap}.pl-bar a{padding:5px 10px;font-size:12px}
+  .top .tag{display:none}
+  .qcard,.formcard,.teaser,.panel,.cta-band,.rhead{padding:22px}
+  .qcard{border-radius:20px}
+  .areas{grid-template-columns:1fr}
+  .stl{font-size:10.5px}
+  .btn{width:100%}
+}
+@media print{.pl-bar,.top,.screen:not(#s-report),.actions,.cta-band .btn{display:none!important}#s-report{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="pl-bar"><div class="wrap"><span><b>Interactive Demo built by Pipelind</b><span class="q"> — Want this built on your framework?</span></span><a href="https://www.pipelind.com/#request">Get a free preview <span aria-hidden="true">&rarr;</span></a></div></div>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 11c2.2-2 4.4-2 6.6 0s4.4 2 7.4-.5M2 6.5c2.2-2 4.4-2 6.6 0s4.4 2 7.4-.5" fill="none" stroke="#F0B23C" stroke-width="2" stroke-linecap="round"/></svg></span>Harborview Fractional CFO</span>
+    <span class="tag">Exit &amp; Fundraising Readiness Quiz</span>
+  </header>
+
+  <main id="s-intro" class="screen on">
+    <section class="hero">
+      <div>
+        <h1>Would your numbers survive <span>due diligence</span> next month?</h1>
+        <p class="lede">Eight real situations investors and buyers put founders in. Pick what would actually happen at your company. You'll get a readiness stage straight away, then a full checklist and the red flags a diligence team would find.</p>
+        <div class="cta-row"><button class="btn btn-teal" data-start>Start the quiz <span aria-hidden="true">&rarr;</span></button><small>8 questions · about 3 minutes</small></div>
+      </div>
+      <aside class="sample" aria-label="Example result">
+        <div class="sl">Example result</div>
+        <div class="badge"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#F0B23C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Investor-Track</div>
+        <div class="stages"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="stl"><span>Early Stage</span><span>Building</span><span>Investor-Track</span><span>DD Ready</span></div>
+        <div class="sflags">
+          <div><b>HIGH</b>No cohort view of net revenue retention</div>
+          <div><b>HIGH</b>Books close after day 20</div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="areas">
+      <div class="area"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="18" rx="3" fill="#DDEDEC"/><path d="M4 11h20M10 5v18" stroke="#0E5C60" stroke-width="2"/></svg><h2>Data room</h2><p>Can you hand over contracts, cap table and financials in days, not weeks?</p></div>
+      <div class="area"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#DDEDEC"/><path d="M14 8v6l4 3" stroke="#0E5C60" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h2>Monthly close</h2><p>How fast and how cleanly do last month's books get closed?</p></div>
+      <div class="area"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="3" fill="#DDEDEC"/><path d="M8 19l4-5 3 3 5-7" stroke="#0E5C60" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Unit economics</h2><p>CAC, LTV, payback and retention, by cohort and by channel.</p></div>
+      <div class="area"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="4" width="18" height="20" rx="3" fill="#DDEDEC"/><path d="M9 10h10M9 14h10M9 18h6" stroke="#0E5C60" stroke-width="2" stroke-linecap="round"/></svg><h2>Board reporting</h2><p>A standard pack, variance to budget and a forecast you stand behind.</p></div>
+    </div>
+
+    <section class="section faq">
+      <h2>Questions</h2>
+      <details><summary>How are the stages set?</summary><p>Each answer scores 0 to 3. Your score is your share of the 24 possible points. Early Stage is under 40, Building is 40-64, Investor-Track is 65-84 and Due-Diligence Ready is 85 and above.</p></details>
+      <details><summary>What counts as a red flag?</summary><p>Any answer in the bottom two options. A high-severity flag is one that commonly delays a deal or lowers the price; a medium flag usually means extra questions and time.</p></details>
+      <details><summary>What happens to my answers?</summary><p>In a client build, your name, email and results go to the CFO so they can follow up. In this demo, nothing is sent.</p></details>
+    </section>
+  </main>
+
+  <main id="s-quiz" class="screen">
+    <div class="quiz">
+      <div class="qhead"><span id="q-count">Question 1 of 8</span><span class="ar" id="q-area"></span></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="q-progress"><i></i></div>
+      <div class="ticks" id="q-ticks" aria-hidden="true"></div>
+      <div class="qcard" id="q-card" aria-live="polite"></div>
+      <div class="qnav"><button class="linkbtn" id="q-back">&larr; Back</button><span>Tap an answer, or press <kbd>A</kbd>–<kbd>D</kbd></span></div>
+    </div>
+  </main>
+
+  <main id="s-gate" class="screen">
+    <div class="gate">
+      <section class="teaser">
+        <div class="sl">Your readiness stage</div>
+        <div class="badge" id="t-badge"></div>
+        <div class="stages" id="t-stages"><i></i><i></i><i></i><i></i></div>
+        <div class="stl"><span>Early Stage</span><span>Building</span><span>Investor-Track</span><span>DD Ready</span></div>
+        <h2 style="margin-top:22px" id="t-h"></h2>
+        <p id="t-p"></p>
+        <div class="tflags"><b id="t-flags">0</b><span id="t-flags-s">red flags a diligence team would find. Details are in the full report.</span></div>
+        <div class="locked" aria-hidden="true"><div></div><div style="width:85%"></div><div style="width:70%"></div></div>
+      </section>
+      <section class="formcard">
+        <h2>Get your full readiness report</h2>
+        <p class="sub">On screen right away. Save it as a PDF for your team.</p>
+        <ul>
+          <li>A 16-point readiness checklist, ticked against your answers</li>
+          <li>Every red flag, ranked, with what diligence will ask</li>
+          <li>Your score in each of the four areas</li>
+        </ul>
+        <form id="lead-form" novalidate>
+          <label for="f-name">First name</label><input type="text" id="f-name" autocomplete="given-name">
+          <label for="f-email">Work email</label><input type="email" id="f-email" autocomplete="email" placeholder="you@company.com">
+          <button class="btn btn-teal" type="submit">Show my report <span aria-hidden="true">&rarr;</span></button>
+          <p class="err" id="f-err" role="alert"></p>
+          <p class="fine">Demo mode: any test email works and nothing is sent.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <main id="s-report" class="screen">
+    <div class="report">
+      <section class="rhead">
+        <div>
+          <div class="who" id="r-who"></div>
+          <h1 id="r-stage"></h1>
+          <p id="r-text"></p>
+          <div class="stages" id="r-stages"><i></i><i></i><i></i><i></i></div>
+          <div class="stl" id="r-stl"><span>Early Stage</span><span>Building</span><span>Investor-Track</span><span>DD Ready</span></div>
+        </div>
+        <div class="dial" id="r-dial"><div><b id="r-score">0</b><span>readiness score</span></div></div>
+      </section>
+      <div class="cats" id="r-cats"></div>
+      <div class="grid2">
+        <section class="panel"><h2>Readiness checklist</h2><p class="sub" id="r-ck-sub"></p><div class="ck" id="r-ck"></div></section>
+        <section class="panel"><h2>Red flags</h2><p class="sub">What a diligence team would find, highest risk first.</p><div class="flags" id="r-flags"></div></section>
+      </div>
+      <section class="cta-band">
+        <div><h2>Close the gaps before a buyer finds them</h2><p>A free 30-minute call to turn your red flags into a 90-day readiness plan.</p></div>
+        <a class="btn btn-sun" href="#" onclick="return false">Book a call (demo)</a>
+      </section>
+      <div class="actions"><button class="btn btn-teal" id="a-pdf">Save as PDF</button><button class="btn btn-line" id="a-retake">Retake the quiz</button></div>
+    </div>
+  </main>
+
+  <footer class="foot"><span>Harborview Fractional CFO is a fictional firm. Demo built by Pipelind.</span><span>A self-assessment, not financial or legal advice.</span></footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CATS={dr:'Data room',cl:'Monthly close',ue:'Unit economics',br:'Board reporting'};
+  var Q=[
+    {c:'dr',s:'An investor asks for your cap table, customer contracts and three years of financials by Friday.',q:'What actually happens?',
+     o:['We spend weeks digging through email and shared drives','Most of it exists, but it\'s scattered across tools and people','It\'s in one shared folder, mostly current, with a few gaps','We send a link to an indexed data room we update every quarter'],
+     ck:['Core documents kept in one place','Indexed data room, updated quarterly'],
+     f:{sv:'high',t:'No organised data room',ask:'Diligence teams start the clock on day one. Slow document requests read as weak controls.',fix:'Build an indexed data room now: corporate, financial, contracts, people, IP.'}},
+    {c:'dr',s:'A buyer\'s lawyer asks for every customer contract with change-of-control or exclusivity terms.',q:'How do you find them?',
+     o:['We\'d have to read every contract','We know the big ones from memory','Key contracts are summarised in a tracker','A contract register flags those clauses and renewal dates'],
+     ck:['Contract tracker for key customers','Register flags change-of-control and renewals'],
+     f:{sv:'med',t:'No contract register',ask:'"Which revenue could walk if ownership changes?" Without a register, that answer takes weeks.',fix:'Log every customer contract with term, renewal, pricing and key clauses.'}},
+    {c:'cl',s:'It\'s the 3rd of the month.',q:'When will last month\'s books be closed?',
+     o:['Whenever the bookkeeper gets to it, often 30+ days','Around day 20 to 30','Between day 10 and 20','By day 10, using a close checklist'],
+     ck:['Books closed within 20 days','Close by day 10 with a checklist'],
+     f:{sv:'high',t:'Slow monthly close',ask:'Late books mean every number in the deck is weeks stale, and buyers discount what they can\'t verify.',fix:'Write a close checklist and move the close to day 10 within two quarters.'}},
+    {c:'cl',s:'Your accountant asks whether revenue is recognised when you invoice it or when you deliver it.',q:'What\'s the honest answer?',
+     o:['We\'re not sure there\'s a difference for us','When invoiced, mostly cash-basis','Accrual basis, deferred revenue tracked loosely','Accrual basis, deferred revenue reconciled monthly'],
+     ck:['Accrual-basis accounting','Deferred revenue reconciled monthly'],
+     f:{sv:'high',t:'Revenue recognition unclear',ask:'Quality-of-earnings work will restate revenue. Restatements reset trust and often the price.',fix:'Move to accrual accounting and keep a deferred revenue schedule reconciled each month.'}},
+    {c:'ue',s:'An investor asks for CAC payback and lifetime value by acquisition channel.',q:'What can you show them?',
+     o:['We don\'t track customer acquisition cost','A blended CAC, worked out once a year','CAC and LTV each quarter, but not by channel','CAC, LTV and payback by channel and segment, monthly'],
+     ck:['CAC and LTV tracked quarterly','CAC payback by channel, monthly'],
+     f:{sv:'high',t:'No CAC or LTV view',ask:'"What does a dollar of sales and marketing buy?" is the first growth question. No answer means a lower multiple.',fix:'Tag spend and new customers by channel, and report CAC payback monthly.'}},
+    {c:'ue',s:'They ask for net revenue retention for customers who signed 18 months ago.',q:'How long does that take?',
+     o:['We can\'t split revenue by customer cohort','About a week of spreadsheet work','A cohort report exists, updated now and then','It\'s on a monthly cohort dashboard with NRR and churn'],
+     ck:['Revenue can be split by cohort','Monthly NRR and churn dashboard'],
+     f:{sv:'high',t:'No cohort retention data',ask:'Retention is the single best predictor of value in recurring businesses. Missing it invites a heavy discount.',fix:'Build a monthly revenue cohort table by signing month, with NRR and gross churn.'}},
+    {c:'br',s:'Your next board meeting is in five days.',q:'Where is the board pack?',
+     o:['We don\'t have a regular board pack','It gets built from scratch each time','We use a template, but numbers are pulled by hand','A standard pack with KPIs, budget variance and forecast goes out 5 days ahead'],
+     ck:['Board pack built from a template','Standard pack sent 5 days ahead'],
+     f:{sv:'med',t:'No standard board pack',ask:'Investors read your board packs in diligence. Inconsistent packs suggest inconsistent management.',fix:'Fix one board pack format: KPIs, P&L vs budget, cash, forecast, decisions needed.'}},
+    {c:'br',s:'Last quarter you missed budget by 15%.',q:'How do you explain it to the board?',
+     o:['We don\'t have a budget to compare against','A rough story, with no numbers behind it','Variance by line, explained after the meeting','Driver-level variance, a re-forecast, and the actions you\'re taking'],
+     ck:['Budget variance by line','Driver-level variance with re-forecast'],
+     f:{sv:'med',t:'Weak variance analysis',ask:'Buyers test forecasts against history. If you can\'t explain past misses, they won\'t trust the next forecast.',fix:'Report variance by driver every month and re-forecast each quarter.'}}
+  ];
+  var STAGES=[
+    {min:85,name:'Due-Diligence Ready',t:'You could open a data room this month. Keep the monthly rhythm and fix any remaining flags before you go to market.'},
+    {min:65,name:'Investor-Track',t:'The foundations are there. A few gaps would slow diligence or cost you on price. Close them in the next quarter.'},
+    {min:40,name:'Building',t:'Some of the systems exist, but diligence would find real gaps. Plan two to three quarters of clean-up before a raise or sale.'},
+    {min:0,name:'Early Stage',t:'Buyers and investors would struggle to verify your numbers today. Start with the monthly close and a data room.'}
+  ];
+  var S={step:0,ans:[],lead:null},busy=false;
+  var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function show(id){$$('.screen').forEach(function(s){s.classList.remove('on');});$('#'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+  function stageIdx(s){for(var i=0;i<STAGES.length;i++)if(s>=STAGES[i].min)return i;}
+  var CHECK='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#1C7A4F"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CROSS='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#C5D2D0" stroke-width="2"/></svg>';
+
+  $('#q-ticks').innerHTML=Q.map(function(){return '<i></i>';}).join('');
+  function render(){
+    var q=Q[S.step],n=Q.length,pct=Math.round(S.step/n*100);
+    $('#q-count').textContent='Question '+(S.step+1)+' of '+n;$('#q-area').textContent=CATS[q.c];
+    $('#q-progress i').style.width=pct+'%';$('#q-progress').setAttribute('aria-valuenow',pct);
+    $$('#q-ticks i').forEach(function(t,i){t.className=i<S.step?'done':i===S.step?'now':'';});
+    $('#q-back').disabled=S.step===0;
+    var h='<div class="scn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#0E5C60" stroke-width="1.6"/><path d="M9 5v5M9 12.5v.5" stroke="#0E5C60" stroke-width="1.8" stroke-linecap="round"/></svg><span>'+esc(q.s)+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">';
+    q.o.forEach(function(o,i){h+='<button class="opt'+(S.ans[S.step]===i?' sel':'')+'" data-v="'+i+'"><span class="l">'+'ABCD'[i]+'</span>'+esc(o)+'</button>';});
+    $('#q-card').innerHTML=h+'</div>';
+    $$('#q-card .opt').forEach(function(b){b.addEventListener('click',function(){pick(+b.getAttribute('data-v'));});});
+  }
+  function pick(v){
+    if(busy)return;S.ans[S.step]=v;busy=true;
+    $$('#q-card .opt').forEach(function(x,i){x.classList.toggle('sel',i===v);});
+    setTimeout(function(){busy=false;if(S.step<Q.length-1){S.step++;render();}else finish();},280);
+  }
+  document.addEventListener('keydown',function(e){
+    if(!$('#s-quiz').classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
+    var k=e.key.toUpperCase(),i='ABCD'.indexOf(k);if(i<0)i='1234'.indexOf(k);
+    if(i>-1){e.preventDefault();pick(i);}
+  });
+  $('#q-back').addEventListener('click',function(){if(S.step>0){S.step--;render();}});
+
+  function compute(){
+    var tot=S.ans.reduce(function(a,b){return a+b;},0),score=Math.round(tot/(Q.length*3)*100),si=stageIdx(score);
+    var cats=Object.keys(CATS).map(function(c){var p=0,m=0;Q.forEach(function(q,i){if(q.c===c){p+=S.ans[i];m+=3;}});return{c:c,s:Math.round(p/m*100)};});
+    var flags=[];Q.forEach(function(q,i){if(S.ans[i]<=1)flags.push({q:q,v:S.ans[i],i:i});});
+    flags.sort(function(a,b){return((a.q.f.sv==='high'?0:1)-(b.q.f.sv==='high'?0:1))||(a.v-b.v)||(a.i-b.i);});
+    return{score:score,si:si,st:STAGES[si],cats:cats,flags:flags};
+  }
+  function stagesFill(sel,si){var on=3-si;$$(sel+' i').forEach(function(t,i){t.className=i<=on?'on':'';});}
+  var ICON='<i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#F0B23C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+  function finish(){
+    $('#q-progress i').style.width='100%';var r=compute();
+    $('#t-badge').innerHTML=ICON+esc(r.st.name);stagesFill('#t-stages',r.si);
+    $('#t-h').textContent='Readiness score: '+r.score+'/100';$('#t-p').textContent=r.st.t;
+    $('#t-flags').textContent=r.flags.length;
+    $('#t-flags-s').textContent=r.flags.length===1?'red flag a diligence team would find. Details are in the full report.':r.flags.length?'red flags a diligence team would find. Details are in the full report.':'red flags found. The full report shows what to tighten next.';
+    show('s-gate');
+  }
+  $('#lead-form').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('#f-err');err.textContent='';
+    var name=$('#f-name').value.trim(),email=$('#f-email').value.trim();
+    if(!name){err.textContent='Please add your first name.';$('#f-name').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please add a valid email (any test address works).';$('#f-email').focus();return;}
+    S.lead={name:name};report();show('s-report');
+  });
+  function report(){
+    var r=compute();
+    $('#r-who').textContent=(S.lead?S.lead.name+"'s":'Your')+' readiness report';
+    $('#r-stage').textContent=r.st.name;$('#r-text').textContent=r.st.t;
+    stagesFill('#r-stages',r.si);$$('#r-stl span').forEach(function(s,i){s.className=i===3-r.si?'on':'';});
+    var dial=$('#r-dial');dial.style.setProperty('--v',0);
+    var st=null;function f(t){if(!st)st=t;var p=Math.min(1,(t-st)/1200),e=1-Math.pow(1-p,3);dial.style.setProperty('--v',r.score*e);$('#r-score').textContent=Math.round(r.score*e);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);
+    $('#r-cats').innerHTML=r.cats.map(function(c){var col=c.s>=67?'#1C7A4F':c.s>=34?'#F0B23C':'#A8281F';return '<div class="cat"><h2>'+CATS[c.c]+'</h2><b>'+c.s+'<small>/100</small></b><div class="t"><i data-w="'+c.s+'" style="background:'+col+'"></i></div></div>';}).join('');
+    setTimeout(function(){$$('#r-cats .t i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%';});},120);
+    var met=0,html=Object.keys(CATS).map(function(c){
+      var li='';Q.forEach(function(q,i){if(q.c!==c)return;q.ck.forEach(function(item,k){var ok=S.ans[i]>=k+2;if(ok)met++;li+='<li class="'+(ok?'yes':'no')+'">'+(ok?CHECK:CROSS)+'<span>'+esc(item)+'</span></li>';});});
+      return '<div><h4>'+CATS[c]+'</h4><ul>'+li+'</ul></div>';}).join('');
+    $('#r-ck').innerHTML=html;$('#r-ck-sub').textContent=met+' of 16 in place. Open circles are what a buyer will expect to see.';
+    $('#r-flags').innerHTML=r.flags.length?r.flags.map(function(x){return '<div class="flag"><span class="sv'+(x.q.f.sv==='high'?'':' med')+'">'+(x.q.f.sv==='high'?'HIGH':'MEDIUM')+'</span><h4>'+esc(x.q.f.t)+'</h4><p><b>Your answer:</b> '+esc(x.q.o[x.v])+'.</p><p><b>What diligence will ask:</b> '+esc(x.q.f.ask)+'</p><p><b>Fix:</b> '+esc(x.q.f.fix)+'</p></div>';}).join(''):'<div class="noflags"><b>No red flags.</b> Every answer is in the top two options. Work through the open checklist items to reach full readiness.</div>';
+  }
+  $$('[data-start]').forEach(function(b){b.addEventListener('click',function(){S.step=0;S.ans=[];render();show('s-quiz');});});
+  $('#a-pdf').addEventListener('click',function(){window.print();});
+  $('#a-retake').addEventListener('click',function(){S.step=0;S.ans=[];render();show('s-quiz');});
+})();
+</script>
+</body>
+</html>

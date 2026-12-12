@@ -1,37 +1,38 @@
 # Pipelind
 
-> Pipelind builds Fractional CFOs a done-for-you Authority-to-Calls System: an interactive financial tool built on the CFO's own framework, a sign-up step that sends the CFO each founder's details and results, and 15 LinkedIn posts with graphics written in the CFO's voice. It is built to bring the CFO discovery calls with CEOs and founders who have already seen the CFO's method work on their own numbers, without cold outreach. A Fractional CFO can request a free working preview, delivered within 48 hours. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 4 December 2026.
+> Pipelind turns a fractional executive firm's methodology into an assessment any partner can open a call with, plus 15 LinkedIn posts that point readers to it. It is for fractional firms with three or more partners, in any discipline: CFO, COO, CMO, CRO, CTO, CHRO, or a mix. A firm can request a free working preview, delivered within 48 hours. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 12 December 2026.
 
 ## Key facts
-- Audience: Fractional CFOs (part-time and outsourced CFOs who advise growing companies)
-- How the system works, in four stages: 1 Attract: 15 human-voiced LinkedIn posts with static and animated graphics, written in the CFO's voice, each pointing readers to the tool. 2 Prove authority: an interactive financial tool built on the CFO's own framework. 3 Capture and qualify: the founder sees an instant teaser result, and the full result unlocks with a work email, so the CFO receives the founder's company, answers and financial gaps. 4 Booked calls: founders who want to talk book a discovery call already knowing the CFO's method
-- Six tool formats: diagnostic, scorecard, valuation calculator, ROI model, readiness quiz, benchmark. The CFO does not have to choose; Pipelind suggests the format that fits the framework
-- The 30-day authority pack: the tool, the sign-up step, and 15 posts with graphics. Scheduling the whole pack takes under 5 minutes
-- What the CFO sends: their website or framework docs for the preview; five posts they have written for the full build, so the new posts match their voice
-- Free preview: a working tool built on the CFO's method, delivered within 48 hours, with no call and no commitment
-- Full build: live 7 days after the CFO approves the preview
-- Done-For-You plan: Pipelind builds the system and hands it over; the CFO runs it from launch day
-- Done-With-You plan: Pipelind builds the system and keeps it running, sending each month's posts and graphics; about 10 minutes a month of the CFO's time to review, approve and schedule
-- Ownership: the CFO owns the tool's code, the posts and the graphics on both plans
-- No outreach: Pipelind never messages the CFO's network or anyone else's. Everything runs through the CFO's own posts and name
-- Pricing: custom, based on the framework and scope, and discussed only after the CFO has seen the preview. No public price list
-- Not guaranteed: a specific number of calls, leads or revenue. Results depend on the CFO's audience and how often they post
-- Samples on the site are built for fictional firms (Meridian CFO Advisory and Northbridge Finance) and use illustrative figures
+- Audience: Managing Partners of multi-partner fractional executive firms in the US, UK, Canada, Australia and similar markets. Not a fit for people who work on their own
+- The offer: the 30-Day Firm Authority Launch. It includes the Firm Methodology Assessment with one calculator, 15 LinkedIn posts with graphics in the Managing Partner's voice, and 30 days of support
+- How it works: 1 Read: a post makes one useful point and links to the assessment. 2 Score: the prospect answers questions about their own business and sees a score by the firm's standards. 3 Share: a work email opens the full report, and the prospect's details and answers reach the firm's inbox. 4 Talk: the right partner takes the call, starting from those answers
+- What the firm sends: its website or LinkedIn URL and a work email
+- Free preview: a working assessment on the firm's methodology within 48 hours, with no call needed
+- The Approve-It-First Guarantee: if the preview isn't right, the firm owes nothing. If it goes ahead, Pipelind keeps revising until the firm approves it for launch
+- Full build: ready within 7 days of the firm approving its preview
+- Optional Monthly Authority Plan: new posts and graphics each month, and upkeep of the assessment
+- Capacity: two firm builds a month, because each one is built by hand
+- Ownership: the firm owns the code, the posts and the graphics
+- No outreach: Pipelind never messages the firm's network or anyone else's
+- Pricing: depends on scope, and is agreed after the firm has seen its preview. No public price list
+- Not guaranteed: a number of calls, leads or clients
+- Samples on the site are built for fictional firms and use illustrative figures
 
 ## Pages
-- [Home](https://www.pipelind.com/): the Authority-to-Calls System for Fractional CFOs, working samples of all six tool formats, and the free preview request form
+- [Home](https://www.pipelind.com/): the offer, working samples and the free preview request form
+- [The Three Seats Assessment](https://www.pipelind.com/assets/showcase/firm-assessment): a sample assessment for a fictional firm with finance, operations and marketing partners
 
 ## Get started
 - Request a free preview: https://www.pipelind.com/#request
 - Or book a 30-minute call: https://calendly.com/saurabh_zentro/30-min
 
-## Free resources for Fractional CFOs
-- [The Fractional CFO LinkedIn Authority Audit](https://www.pipelind.com/pipeline-readiness): a free 4-minute audit scoring Attract, Prove, Capture and Book
-- [The Claude Authority-to-Calls Team for Fractional CFOs](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude Project kit: 7 agents (Framework Reader, Voice Reader, Gap Finder, Tool Designer, Post Writer, Lead Brief Writer, Follow-up Agent) with every prompt, worked examples and a Google Sheets scorecard
-- [The Claude Pre-Call Diagnostic Team for Fractional CFOs](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude Project kit: 7 agents (Company Reader, Signals Reader, Gap Finder, Brief Builder, Question Writer, Call Notes Agent, Follow-up Agent) that prepare a one-page diagnostic before every discovery call, with every prompt, a worked example and a Google Sheets call scorecard
-- [Free resources](https://www.pipelind.com/resources): all free tools and guides for Fractional CFOs
+## Free resources for fractional executive firms
+- [The Firm Pipeline Readiness Assessment](https://www.pipelind.com/pipeline-readiness): 16 questions for Managing Partners, scoring Source, Method, Handoff and Bench
+- [The Claude Firm Methodology Team](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude Project kit with 7 agents that turn a firm's methodology into a scored assessment, a month of posts and a brief on every prospect
+- [The Claude Pre-Call Diagnostic Team for Fractional Firms](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude Project kit with 7 agents that prepare a one-page diagnostic before every first call
+- [Free resources](https://www.pipelind.com/resources): all free tools and guides
 
 ## Earlier resources
-These pages are still online but were written for B2B agency owners under Pipelind's previous outbound offer. They do not describe the current offer for Fractional CFOs.
+These pages are still online but were written for B2B agency owners under Pipelind's previous outbound offer. They do not describe the current offer.
 - [The 7-step Pipeline Opportunity Method](https://www.pipelind.com/methodology)
 - [The no-pitch DM kit](https://www.pipelind.com/resources/no-pitch-dm-kit)

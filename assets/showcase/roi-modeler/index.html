@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractional CFO ROI Model | Crestline Financial Partners (demo)</title>
+<meta name="description" content="Demo build. Model what a fractional CFO pays back: margin recovered, founder time reclaimed, ROI multiple and payback period.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(/assets/showcase/_src/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#F5F5F0; --card:#fff; --ink:#121715; --ink2:#38423E; --muted:#5C6661;
+  --line:#E2E3DB; --line2:#CBCEC3; --soft:#EEEFE8;
+  --green:#0F6B4F; --green2:#0A5540; --green-soft:#E2F0E9; --mint:#7CC8A8;
+  --amber:#A3560F; --amber-soft:#F8EBDB; --amber-bar:#D9904A;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:16px; --shadow:0 1px 2px rgba(18,23,21,.04),0 10px 28px rgba(18,23,21,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.035em}
+.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.pl-bar{background:#0B1F18;color:#C5D6CE;font-size:13px;line-height:1.3}
+.pl-bar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;padding-top:5px;padding-bottom:5px}
+.pl-bar b{color:#fff;font-weight:600}
+.pl-bar a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;color:#0B1F18;font-weight:700;font-size:12.5px;text-decoration:none}
+.pl-bar a:hover{background:#D7EDE3}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--green);display:grid;place-items:center}
+.top .tag{font-size:14px;color:var(--muted);font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:10px;border:0;cursor:pointer;font:700 15.5px/1 var(--sans);text-decoration:none;transition:transform .15s,background .15s}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line2)}.btn-line:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(15,107,79,.35);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;padding:24px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.02;margin:0 0 16px}
+h1 span{color:var(--green)}
+.lede{font-size:18.5px;margin:0;max-width:620px}
+.assume{font-size:14.5px;color:var(--muted);border-left:3px solid var(--green);padding:4px 0 4px 16px;margin:0}
+.assume b{color:var(--ink)}
+
+.model{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.inputs{padding:6px 24px}
+.ctl{padding:20px 0;border-bottom:1px solid var(--line)}
+.ctl:last-of-type{border-bottom:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.ch label{font-weight:700;color:var(--ink);font-size:15.5px}
+.ch output{font:500 19px var(--mono);color:var(--green)}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:linear-gradient(90deg,var(--green) var(--p),#DCDED5 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:28px;border-radius:5px;background:#fff;border:2px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-track{height:8px;border-radius:2px;background:#DCDED5}
+input[type=range]::-moz-range-progress{height:8px;border-radius:2px;background:var(--green)}
+input[type=range]::-moz-range-thumb{width:16px;height:24px;border-radius:5px;background:#fff;border:2px solid var(--ink)}
+details.adv{border-top:1px solid var(--line);padding:14px 0 18px}
+details.adv summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";color:var(--green);font-size:18px;line-height:1}
+details.adv[open] summary::after{content:"\2212"}
+.advg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.advg label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.nf{display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:9px;padding:0 10px;min-height:44px;background:#fff}
+.nf:focus-within{border-color:var(--green)}
+.nf span{font:500 14px var(--mono);color:var(--muted)}
+.nf input{width:100%;border:0;outline:0;font:500 16px var(--mono);color:var(--ink);background:transparent;padding:0 4px;min-width:0}
+
+.out{display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:hidden}
+.kpi{padding:22px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi span{display:block;font-size:13.5px;font-weight:600;color:var(--muted)}
+.kpi b{display:block;font:500 clamp(24px,2.3vw,31px)/1.1 var(--mono);white-space:nowrap;color:var(--ink);margin:8px 0 4px;letter-spacing:-.02em}
+.kpi small{font-size:13px;color:var(--muted)}
+.kpi.hero-k{background:var(--ink);}
+.kpi.hero-k span,.kpi.hero-k small{color:#A9B7B0}
+.kpi.hero-k b{color:#fff}
+.kpi.neg b{color:#E88F79}
+.cmp{padding:26px}
+.cmp-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cmp h2{font-size:22px;margin:0}
+.cmp-h p{margin:0;font-size:14px;color:var(--muted)}
+.bars{display:grid;gap:14px}
+.br{display:grid;grid-template-columns:170px 1fr 96px;gap:14px;align-items:center}
+.br span{font-size:14.5px;font-weight:600;color:var(--ink)}
+.br .tk{height:30px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.br .tk i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.br b{font:500 16px var(--mono);color:var(--ink);text-align:right}
+.br.cost i{background:var(--amber-bar)}
+.br.rec i{background:var(--green)}
+.br.time i{background:var(--mint)}
+.br.net{padding-top:14px;border-top:1px dashed var(--line2)}
+.br.net i{background:var(--ink)}
+.br.net b{color:var(--green)}
+.br.net.neg b{color:var(--amber)}
+.verdict{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:var(--green-soft);color:var(--ink);font-size:14.5px}
+.verdict.neg{background:var(--amber-soft)}
+
+/* gated summary */
+.sum{padding:30px;margin-bottom:28px}
+.sum-h h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.sum-h p{margin:0 0 22px;max-width:640px}
+.lockg{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.peek{position:relative;border-radius:14px;padding:22px;overflow:hidden;background:var(--soft)}
+.peek .blur{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.peek .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.peek .ov div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);max-width:320px}
+.peek .ov b{display:block;color:var(--ink);font-size:16px}
+.peek .ov span{font-size:14px;color:var(--muted)}
+.form{border-left:1px solid var(--line);padding:4px 0 4px 24px}
+.form h3{font-size:22px;margin:0 0 8px}
+.form ul{margin:0 0 18px;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+.form label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.form input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line2);border-radius:9px;font:15.5px var(--sans);color:var(--ink);margin-bottom:12px;background:#fff}
+.form input:focus{outline:none;border-color:var(--green)}
+.form .btn{width:100%}
+.err{color:#A3260F;font-size:13.5px;margin:8px 0 0;min-height:1em}
+.fine{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+.unl{display:none}
+.sum.open .lockg{display:none}
+.sum.open .unl{display:block;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ug{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-bottom:22px}
+.box{border-top:1px solid var(--line);padding:22px 0 0}
+.box h3{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}
+.box > p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin-top:10px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.src{display:grid;gap:12px}
+.src div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.src div b{font:500 14px var(--mono);color:var(--ink)}
+.src div i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);position:relative;overflow:hidden}
+.src div i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--green)}
+.src small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+table.sc{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sc th,table.sc td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line)}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc th{font-size:13px;color:var(--muted);font-weight:600}
+table.sc td{font-family:var(--mono);color:var(--ink)}
+table.sc td:first-child{font-family:var(--sans);font-weight:600}
+table.sc tr.base td{background:var(--green-soft)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.plan div{border-top:1px solid var(--line2);padding:16px 0 0}
+.plan b{font:500 13px var(--mono);color:var(--green)}
+.plan h4{margin:6px 0 4px;color:var(--ink);font-size:16px}
+.plan p{margin:0;font-size:14px}
+.ubar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.ubar p{margin:0;font-size:14px}
+
+.faq{margin-bottom:40px}
+.faq h2{font-size:30px;margin:0 0 16px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:17px 52px 17px 20px;font-weight:700;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--green)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 20px 18px;font-size:15px}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .model{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .lockg,.ug,.plan{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .pl-bar .q{display:none}
+  .pl-bar .wrap{gap:10px;font-size:12px}.pl-bar b{white-space:nowrap}.pl-bar a{padding:5px 10px;font-size:12px}
+  .top .tag{display:none}
+  .inputs{padding:4px 18px}
+  .kpi{padding:16px 14px}
+  .br{grid-template-columns:1fr 84px;gap:6px 10px}
+  .br span{grid-column:1/-1}
+  .br .tk{height:22px}
+  .cmp,.sum{padding:20px}
+  .form{border-left:0;padding:0}
+  table.sc th,table.sc td{padding:10px 6px;font-size:13px}
+  .btn{width:100%}
+}
+@media print{.pl-bar,.form,.ubar .btn{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="pl-bar"><div class="wrap"><span><b>Interactive Demo built by Pipelind</b><span class="q"> — Want this built on your framework?</span></span><a href="https://www.pipelind.com/#request">Get a free preview <span aria-hidden="true">&rarr;</span></a></div></div>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 13l4.5-5 3.5 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Crestline Financial Partners</span>
+    <span class="tag">Fractional CFO ROI Model</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>What would a fractional CFO <span>pay back</span> in year one?</h1>
+      <p class="lede">Set four numbers about your business. The model shows margin recovered, founder hours reclaimed, your net return on the retainer, and the month it pays for itself.</p>
+    </div>
+    <p class="assume">The model assumes a CFO recovers <b id="h-rec">40%</b> of the margin leak in year one, ramping up over the first quarter, and takes <b>70%</b> of finance work off the founder. Change both under <b>Assumptions</b>.</p>
+  </section>
+
+  <div class="model">
+    <section class="card inputs" aria-label="Your numbers">
+      <div class="ctl"><div class="ch"><label for="s-rev">Annual revenue</label><output id="o-rev" for="s-rev"></output></div><input type="range" id="s-rev" min="0" max="1000" step="1"><p class="hint">Last 12 months, $1M to $50M.</p></div>
+      <div class="ctl"><div class="ch"><label for="s-leak">Margin leak</label><output id="o-leak" for="s-leak"></output></div><input type="range" id="s-leak" min="0.5" max="15" step="0.5"><p class="hint" id="h-leak"></p></div>
+      <div class="ctl"><div class="ch"><label for="s-hrs">Founder hours on finance</label><output id="o-hrs" for="s-hrs"></output></div><input type="range" id="s-hrs" min="0" max="30" step="1"><p class="hint">Per week: invoicing, cash, payroll, bookkeeper questions, spreadsheets.</p></div>
+      <div class="ctl"><div class="ch"><label for="s-fee">Monthly CFO retainer</label><output id="o-fee" for="s-fee"></output></div><input type="range" id="s-fee" min="2000" max="25000" step="500"><p class="hint" id="h-fee"></p></div>
+      <details class="adv"><summary>Assumptions</summary>
+        <div class="advg">
+          <div><label for="a-val">Founder hour value</label><div class="nf"><span>$</span><input id="a-val" inputmode="numeric" value="250"><span>/hr</span></div></div>
+          <div><label for="a-rec">Leak recovered, yr 1</label><div class="nf"><input id="a-rec" inputmode="numeric" value="40"><span>%</span></div></div>
+        </div>
+      </details>
+    </section>
+
+    <div class="out">
+      <section class="card kpis" aria-live="polite">
+        <div class="kpi"><span>12-month margin recovery</span><b id="k-rec"></b><small id="k-rec-s"></small></div>
+        <div class="kpi"><span>Founder time reclaimed</span><b id="k-time"></b><small id="k-time-s"></small></div>
+        <div class="kpi hero-k" id="k-roi-box"><span>Net annual ROI</span><b id="k-roi"></b><small id="k-roi-s"></small></div>
+        <div class="kpi"><span>Payback period</span><b id="k-pay"></b><small id="k-pay-s"></small></div>
+      </section>
+      <section class="card cmp">
+        <div class="cmp-h"><h2>Year one: cost against return</h2><p>All figures over the first 12 months</p></div>
+        <div class="bars">
+          <div class="br cost"><span>CFO retainer</span><div class="tk"><i id="b-cost"></i></div><b id="v-cost"></b></div>
+          <div class="br rec"><span>Margin recovered</span><div class="tk"><i id="b-rec"></i></div><b id="v-rec"></b></div>
+          <div class="br time"><span>Founder time value</span><div class="tk"><i id="b-time"></i></div><b id="v-time"></b></div>
+          <div class="br net" id="r-net"><span>Net gain</span><div class="tk"><i id="b-net"></i></div><b id="v-net"></b></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card sum" id="sum" aria-labelledby="h-sum">
+    <div class="sum-h"><h2 id="h-sum">Your full ROI summary</h2><p>Month-by-month payback, where the recovered margin comes from, three scenarios, and what the first 90 days look like.</p></div>
+    <div class="lockg">
+      <div class="peek" aria-hidden="true">
+        <div class="blur">
+          <svg viewBox="0 0 520 220" width="100%"><path d="M30 190 L490 190" stroke="#CBCEC3"/><path d="M30 180 C150 170 250 120 490 40" fill="none" stroke="#0F6B4F" stroke-width="4"/><path d="M30 186 L490 120" fill="none" stroke="#D9904A" stroke-width="4"/><rect x="40" y="30" width="120" height="14" rx="4" fill="#CBCEC3"/><rect x="40" y="52" width="80" height="10" rx="4" fill="#E2E3DB"/></svg>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px"><div style="height:50px;background:#E2F0E9;border-radius:8px"></div><div style="height:50px;background:#EEEFE8;border-radius:8px"></div><div style="height:50px;background:#EEEFE8;border-radius:8px"></div></div>
+        </div>
+        <div class="ov"><div><b id="t-line">Pays back in month 2</b><span>Unlock the month-by-month curve and scenario table.</span></div></div>
+      </div>
+      <form class="form" id="gate" novalidate>
+        <h3>Get the full summary</h3>
+        <ul><li>12-month cumulative payback chart</li><li>Conservative, base and upside scenarios</li><li>Where the margin is recovered, and a 90-day plan</li></ul>
+        <label for="f-name">First name</label><input type="text" id="f-name" autocomplete="given-name" placeholder="Alex">
+        <label for="f-email">Work email</label><input type="email" id="f-email" autocomplete="email" placeholder="you@company.com">
+        <button class="btn btn-green" type="submit">Show my ROI summary <span aria-hidden="true">&rarr;</span></button>
+        <p class="err" id="f-err" role="alert"></p>
+        <p class="fine">Demo mode: any test email works and nothing is sent.</p>
+      </form>
+    </div>
+    <div class="unl">
+      <div class="ug">
+        <div class="box chart"><h3>Cumulative return vs. cost, by month</h3><p id="c-sub"></p><div id="chart"></div>
+          <div class="legend"><span><i style="background:#0F6B4F"></i>Cumulative return</span><span><i style="background:#D9904A"></i>Cumulative retainer</span></div></div>
+        <div class="box"><h3>Where the margin comes back</h3><p>Typical split for an owner-led company. Illustrative.</p><div class="src" id="src"></div></div>
+      </div>
+      <div class="box"><h3>Three scenarios</h3><p>Same inputs, different recovery rates. Base uses your assumption.</p>
+        <table class="sc"><thead><tr><th>Scenario</th><th>Recovered</th><th>Time value</th><th>Net gain</th><th>ROI</th><th>Payback</th></tr></thead><tbody id="scen"></tbody></table>
+      </div>
+      <div class="plan">
+        <div><b>Days 1-30</b><h4>See the leaks</h4><p>13-week cash view, margin by service line or product, and a list of the top five leaks with dollar values.</p></div>
+        <div><b>Days 31-60</b><h4>Fix the biggest two</h4><p>Reprice the weakest lines, tighten collections, and cut overlapping spend. Hand the founder's weekly finance tasks to a process.</p></div>
+        <div><b>Days 61-90</b><h4>Run it monthly</h4><p>Close by day 10, a one-page monthly pack, and a forecast the bank and board can rely on.</p></div>
+      </div>
+      <div class="ubar"><p id="u-who">The summary updates live as you move the sliders.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-green" href="#" onclick="return false">Book an ROI call (demo)</a><button class="btn btn-line" type="button" id="a-pdf">Save as PDF</button></div></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>What counts as "margin leak"?</summary><p>Profit you earn but don't keep: underpriced work, discounts nobody approved, slow collections, duplicate tools and suppliers, and costs that grew faster than revenue. Most owner-led companies we see lose 2-6% of revenue this way.</p></details>
+    <details><summary>Why value founder time at all?</summary><p>Hours spent chasing invoices and fixing spreadsheets are hours not spent selling or leading. Put your own number in under Assumptions; set it to zero to see the return from margin alone.</p></details>
+    <details><summary>What happens to my numbers?</summary><p>In a client build, your inputs and email go to the CFO so they can follow up. In this demo, nothing leaves your browser.</p></details>
+  </section>
+
+  <footer class="foot"><span>Crestline Financial Partners is a fictional firm. Demo built by Pipelind.</span><span>Illustrative model, not financial advice.</span></footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s);};
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function money(n){var a=Math.abs(n),s=n<0?'-':'';if(a>=1e6)return s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M';if(a>=1e3)return s+'$'+Math.round(a/1e3)+'K';return s+'$'+Math.round(a);}
+  var X={rev:10,leak:4,hrs:12,fee:8000},A={val:250,rec:40},unlocked=false;
+  var RAMP=[.25,.5,.75,1,1,1,1,1,1,1,1,1],TRAMP=[.5,1,1,1,1,1,1,1,1,1,1,1],RECLAIM=.7;
+  var pos2rev=function(p){return Math.round(Math.pow(50,p/1000)*10)/10;},rev2pos=function(r){return Math.round(1000*Math.log(r)/Math.log(50));};
+
+  function model(x,rec){
+    var R=x.rev*1e6,leak=R*x.leak/100,run=leak*rec/100/12,tmon=x.hrs*RECLAIM*52/12*A.val;
+    var cr=0,cc=0,pay=null,curve=[],recT=0,timeT=0;
+    for(var i=0;i<12;i++){var r=run*RAMP[i],t=tmon*TRAMP[i];recT+=r;timeT+=t;cr+=r+t;cc+=x.fee;curve.push([cr,cc]);if(pay===null&&cr>=cc)pay=i+1;}
+    var cost=x.fee*12,net=recT+timeT-cost;
+    return{leak:leak,rec:recT,time:timeT,hrs:Math.round(x.hrs*RECLAIM*52),cost:cost,net:net,roi:net/cost,pay:pay,curve:curve};
+  }
+
+  function setP(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');}
+  function sync(){
+    $('#s-rev').value=rev2pos(X.rev);$('#s-leak').value=X.leak;$('#s-hrs').value=X.hrs;$('#s-fee').value=X.fee;
+    ['#s-rev','#s-leak','#s-hrs','#s-fee'].forEach(function(s){setP($(s));});
+  }
+  ['rev','leak','hrs','fee'].forEach(function(k){$('#s-'+k).addEventListener('input',function(e){var v=+e.target.value;X[k]=k==='rev'?pos2rev(v):v;setP(e.target);update();});});
+  $('#a-val').addEventListener('input',function(e){var v=parseFloat(e.target.value.replace(/[^0-9.]/g,''));A.val=isFinite(v)?clamp(v,0,5000):0;update();});
+  $('#a-rec').addEventListener('input',function(e){var v=parseFloat(e.target.value.replace(/[^0-9.]/g,''));A.rec=isFinite(v)?clamp(v,0,100):0;update();});
+
+  function update(){
+    var m=model(X,A.rec);
+    $('#o-rev').textContent='$'+(X.rev<10?X.rev.toFixed(1):Math.round(X.rev))+'M';
+    $('#o-leak').textContent=X.leak.toFixed(1)+'%';
+    $('#o-hrs').textContent=X.hrs+' hrs/wk';
+    $('#o-fee').textContent=money(X.fee)+'/mo';
+    $('#h-leak').textContent='About '+money(m.leak)+' a year in underpricing, slow collections and spend creep.';
+    $('#h-fee').textContent=money(X.fee*12)+' a year. Typical range for this size: $4K to $15K a month.';
+    $('#h-rec').textContent=Math.round(A.rec)+'%';
+    $('#k-rec').textContent=money(m.rec);$('#k-rec-s').textContent='of '+money(m.leak)+' leaking a year';
+    $('#k-time').textContent=m.hrs+' hrs';$('#k-time-s').textContent='a year, worth '+money(m.time);
+    $('#k-roi').textContent=m.roi.toFixed(1)+'x';$('#k-roi-s').textContent=(m.net>=0?money(m.net)+' net gain':money(m.net)+' net');
+    $('#k-roi-box').classList.toggle('neg',m.net<0);
+    $('#k-pay').textContent=m.pay?m.pay+' mo':'12+ mo';$('#k-pay-s').textContent=m.pay?'until return covers the retainer':'not inside year one';
+    var mx=Math.max(m.cost,m.rec+m.time,1);
+    $('#b-cost').style.width=(m.cost/mx*100)+'%';$('#v-cost').textContent=money(m.cost);
+    $('#b-rec').style.width=(m.rec/mx*100)+'%';$('#v-rec').textContent=money(m.rec);
+    $('#b-time').style.width=(m.time/mx*100)+'%';$('#v-time').textContent=money(m.time);
+    $('#b-net').style.width=(Math.max(0,m.net)/mx*100)+'%';$('#v-net').textContent=(m.net>=0?'+':'')+money(m.net);
+    $('#r-net').classList.toggle('neg',m.net<0);
+    var v=$('#verdict');v.classList.toggle('neg',m.net<0);
+    v.innerHTML=m.net>=0?'<b>Every $1 of retainer returns $'+(1+m.roi).toFixed(2)+'</b> in year one. '+(m.rec>=m.cost?'Margin recovery alone covers the retainer.':'Margin recovery covers '+Math.round(m.rec/m.cost*100)+'% of the retainer; founder time makes up the rest.')
+      :'<b>At these numbers, the retainer costs more than it returns in year one.</b> A smaller scope or a lower monthly fee would fit better.';
+    $('#t-line').textContent=m.pay?'Pays back in month '+m.pay:'Does not pay back inside 12 months';
+    if(unlocked)full(m);
+  }
+
+  function full(m){
+    $('#c-sub').textContent=m.pay?'Return passes the retainer in month '+m.pay+'. Year-one gap: '+money(m.net)+'.':'Return stays below the retainer through month 12.';
+    var W=560,H=250,L=56,Rr=14,T=14,B=34,max=Math.max(m.curve[11][0],m.curve[11][1])*1.08||1;
+    var x=function(i){return L+(W-L-Rr)*i/11;},y=function(v){return T+(H-T-B)*(1-v/max);};
+    var pr='',pc='',g='';
+    m.curve.forEach(function(c,i){pr+=(i?'L':'M')+x(i).toFixed(1)+' '+y(c[0]).toFixed(1);pc+=(i?'L':'M')+x(i).toFixed(1)+' '+y(c[1]).toFixed(1);});
+    for(var k=0;k<=4;k++){var v=max*k/4,yy=y(v).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#E2E3DB"/><text x="'+(L-8)+'" y="'+(+yy+4)+'" text-anchor="end" font-size="11" fill="#5C6661" font-family="IBM Plex Mono,monospace">'+money(v)+'</text>';}
+    for(var i=0;i<12;i+=1){if(i%2===0||i===11)g+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#5C6661" font-family="IBM Plex Mono,monospace">M'+(i+1)+'</text>';}
+    var pm='';if(m.pay){var px=x(m.pay-1),py=y(m.curve[m.pay-1][0]);pm='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#121715" stroke-dasharray="3 4"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="#fff" stroke="#121715" stroke-width="2.5"/><text x="'+(px+(m.pay>9?-8:8))+'" y="'+(T+12)+'" text-anchor="'+(m.pay>9?'end':'start')+'" font-size="12" font-weight="700" fill="#121715" font-family="Inter,sans-serif">Payback, month '+m.pay+'</text>';}
+    var area=pr+'L'+x(11)+' '+y(0)+'L'+x(0)+' '+y(0)+'Z';
+    $('#chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative return versus cumulative retainer over 12 months">'+g+'<path d="'+area+'" fill="rgba(15,107,79,.08)"/><path d="'+pc+'" fill="none" stroke="#D9904A" stroke-width="3" stroke-linejoin="round"/><path d="'+pr+'" fill="none" stroke="#0F6B4F" stroke-width="3.5" stroke-linejoin="round"/>'+pm+'</svg>';
+    var S=[['Pricing and discount control',.4,'Rates, discounts, low-margin lines'],['Collections and working capital',.25,'Faster billing, fewer write-offs'],['Spend and vendor overlap',.35,'Tools, suppliers, contractor creep']];
+    $('#src').innerHTML=S.map(function(s){return '<div><span>'+s[0]+'</span><b>'+money(m.rec*s[1])+'</b><i style="--w:'+(s[1]*100/.4)+'%"></i><small>'+s[2]+'</small></div>';}).join('');
+    var sc=[['Conservative',Math.max(5,A.rec*.6)],['Base',A.rec],['Upside',Math.min(100,A.rec*1.4)]];
+    $('#scen').innerHTML=sc.map(function(s){var r=model(X,s[1]);return '<tr'+(s[0]==='Base'?' class="base"':'')+'><td>'+s[0]+' <span style="font-weight:400;color:#5C6661">('+Math.round(s[1])+'%)</span></td><td>'+money(r.rec)+'</td><td>'+money(r.time)+'</td><td>'+(r.net>=0?'+':'')+money(r.net)+'</td><td>'+r.roi.toFixed(1)+'x</td><td>'+(r.pay?'M'+r.pay:'12+')+'</td></tr>';}).join('');
+  }
+
+  $('#gate').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('#f-err');err.textContent='';
+    var name=$('#f-name').value.trim(),email=$('#f-email').value.trim();
+    if(!name){err.textContent='Please add your first name.';$('#f-name').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please add a valid email (any test address works).';$('#f-email').focus();return;}
+    unlocked=true;$('#u-who').textContent=name+', your summary updates live as you move the sliders.';
+    $('#sum').classList.add('open');update();$('#sum').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#a-pdf').addEventListener('click',function(){window.print();});
+  sync();update();
+})();
+</script>
+</body>
+</html>

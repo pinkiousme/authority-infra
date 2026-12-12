@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Three Seats Assessment | Tarn &amp; Vale Partners (demo)</title>
+<meta name="description" content="Demo build for a fictional firm. A 4-minute assessment that scores finance, operations and marketing, and shows which partner to talk to first.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/showcase/_src/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#20242E; --ink2:#434957; --muted:#5F6675; --bg:#F3F4F6; --card:#fff; --line:#DEE1E7; --line2:#C5CAD4; --soft:#ECEEF2;
+  --mark:#F5C945; --mark-soft:#FFF4D1; --err:#A8321C;
+  --fin:#1D5C8F; --fin-soft:#E4EEF6; --ops:#A94A18; --ops-soft:#FAEAE0; --mkt:#0F6B5E; --mkt-soft:#DFF0ED;
+  --head:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[data-f=fin]{--c:var(--fin);--cs:var(--fin-soft)}[data-f=ops]{--c:var(--ops);--cs:var(--ops-soft)}[data-f=mkt]{--c:var(--mkt);--cs:var(--mkt-soft)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.demo-bar{background:var(--mark);color:var(--ink);font-size:14px;text-align:center;padding:9px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font:700 17px/1.2 var(--head)}
+.top .tag{font-size:14px;color:var(--muted)}
+.screen{display:none}.screen.on{display:block}
+h1,h2,h3{font-family:var(--head);color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;font-weight:800;margin:0 0 18px}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.16;font-weight:750;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--ink);cursor:pointer;font:700 16px/1.2 var(--sans);text-decoration:none;background:var(--ink);color:#fff;transition:background .15s}
+.btn:hover{background:#363C4A}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line2)}.btn-line:hover{background:#fff;border-color:var(--ink)}
+.btn-mark{background:var(--mark);border-color:var(--mark);color:var(--ink)}.btn-mark:hover{background:#FFD866}
+:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:40px 0 72px}
+.lede{font-size:19px;max-width:34em;margin:0 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+/* the three seats: the firm's signature */
+.seats{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.seats>p{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.seat{padding:14px 0;border-top:1px solid var(--line)}
+.seat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--ink);font-weight:650}
+.seat-h b{font:800 24px/1 var(--head);font-variant-numeric:tabular-nums}
+.seat-h b small{font:500 13px var(--sans);color:var(--muted);letter-spacing:0}
+.bar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:var(--w,0);background:var(--c);border-radius:10px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.seat.gap{background:var(--mark-soft);border:1px solid #EBD48C;border-radius:12px;padding:14px;margin:0 -10px}
+.seat.gap+.seat{border-top:0}
+.seat.gap p{margin:10px 0 0;font-size:14.5px;color:var(--ink)}
+.section{padding:0 0 72px}
+.sub{margin:0 0 26px;max-width:40em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.cols>div{padding:22px 26px 0 0}.cols>div+div{padding-left:26px;border-left:1px solid var(--line)}
+.cols h3{margin:0 0 8px;font-size:20px;color:var(--c)}
+.cols p{margin:0;font-size:15.5px}
+.who{display:flex;gap:12px;align-items:center;margin-top:18px!important;font-size:14px!important;line-height:1.35}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cs);color:var(--c);font:700 15px var(--head)}
+.who b{display:block;color:var(--ink);font-size:15px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:17px 0;font-weight:650;color:var(--ink)}
+details p{margin:0;padding:0 0 18px;max-width:44em}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+/* questions */
+.quiz{max-width:720px;margin:0 auto;padding:16px 0 72px}
+.qhead{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600;margin-bottom:10px}
+.qhead span:last-child{color:var(--c,var(--muted))}
+.prog{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-bottom:28px}
+.prog i{height:6px;border-radius:6px;background:var(--line2);opacity:.6}.prog i.d{background:var(--c,var(--ink));opacity:1}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px}
+.qcard h2{margin-bottom:8px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 24px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 16px;text-align:left;border-radius:12px;border:1.5px solid var(--line2);background:#fff;cursor:pointer;font:500 16px/1.3 var(--sans);color:var(--ink)}
+.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:var(--soft)}
+.opt[aria-pressed=true] b{background:var(--ink);color:#fff}
+.five{grid-template-columns:repeat(5,1fr);gap:8px}
+.five .opt{flex-direction:column;justify-content:center;gap:8px;text-align:center;padding:14px 4px;font-size:14.5px;min-height:94px}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--ink);font:600 15px var(--sans);cursor:pointer;padding:12px 4px;min-height:44px}.linkbtn:disabled{visibility:hidden}
+/* gate */
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px 0 72px;align-items:start}
+.dark{background:var(--ink);color:#D5D9E2;border-radius:20px;padding:32px}.dark h2{color:#fff}
+.k{font-size:14px;font-weight:650;margin:0 0 8px}
+.dark .k{color:var(--mark)}
+.big{font:800 72px/1 var(--head);color:#fff;letter-spacing:-.03em;margin:0 0 16px}.big small{font:500 20px var(--sans);letter-spacing:0;color:#AEB5C4}
+.dark p{margin:0 0 14px}
+.lock{margin-top:20px;padding-top:18px;border-top:1px solid #454B5A;font-size:15px}
+.form,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.form ul{margin:0 0 24px;padding-left:20px;display:grid;gap:6px}
+label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
+input{width:100%;min-height:50px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;font:16px var(--sans);color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.form input{margin-bottom:16px}.form .btn{width:100%}
+.err{color:var(--err);font-size:15px;margin:10px 0 0;min-height:1.5em}
+.fine{font-size:14px;color:var(--muted);margin:4px 0 0}
+/* report */
+.report{display:grid;gap:20px;padding:12px 0 72px}
+.rhead{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.rhead h1{font-size:clamp(30px,3.8vw,42px);margin-bottom:12px}
+.rhead .seats{padding:0;border:0}
+.overall{font-size:15px;color:var(--ink2);margin:16px 0 0}
+.call{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--ink);color:#D5D9E2;border-radius:20px;padding:28px 32px}
+.call .av{width:64px;height:64px;font-size:21px}.call h2{color:#fff;font-size:24px;margin:0 0 4px}.call p{margin:0}
+.demo-msg{grid-column:1/-1;font-size:14.5px;color:var(--mark)}.demo-msg:empty{display:none}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.plan li>b{font:800 26px/1.1 var(--head);color:var(--c)}
+.plan p{margin:0;color:var(--ink);font-weight:550}.plan span{display:block;margin-top:4px;font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font:600 15px var(--sans);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;align-items:end}
+.out{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;background:var(--cs);border-radius:var(--r)}
+.out div{padding:18px 20px}.out b{display:block;font:800 clamp(24px,3vw,32px)/1.1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
+.out div:last-child b{color:var(--c)}.out span{font-size:14.5px}
+.inbox{border:2px dashed var(--ink);background:var(--mark-soft);border-radius:20px;padding:32px}
+.mail{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:0}
+.mail div{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.mail div:first-child{border-top:0}.mail dt{color:var(--muted);font-size:15px}.mail dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.actions{justify-content:center}
+@media (max-width:900px){.hero,.gate,.rhead{grid-template-columns:1fr;gap:32px}.hero{padding-top:20px}.gate{gap:20px}.call{grid-template-columns:auto 1fr}.call .btn{grid-column:1/-1}}
+@media (max-width:640px){
+  .wrap{padding:0 16px}.top .tag{display:none}.btn{width:100%}
+  .seats{padding:20px}.seat.gap{margin:0}
+  .cols,.out{grid-template-columns:1fr}.cols>div,.cols>div+div{padding:20px 0;border-left:0}.cols>div+div{border-top:1px solid var(--line)}
+  .qcard,.form,.panel,.dark,.inbox,.call{padding:22px}
+  .five{grid-template-columns:1fr}.five .opt{flex-direction:row;justify-content:flex-start;text-align:left;min-height:54px;padding:10px 14px}
+  .out div{padding:14px 18px}.out div+div{border-top:1px solid rgba(32,36,46,.12)}
+  .mail{padding:12px 16px}.mail div{grid-template-columns:1fr;gap:0}
+  .hero,.section{padding-bottom:52px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.demo-bar,.top,.actions,.call .btn,.inbox,.tabs{display:none!important}body{background:#fff}.panel,.call{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo build.</b> Tarn &amp; Vale Partners and its partners are fictional. This shows what Pipelind builds for a firm with several disciplines.</div>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#20242E"/><rect x="8" y="16" width="4.5" height="10" rx="1.5" fill="#fff"/><rect x="14.75" y="8" width="4.5" height="18" rx="1.5" fill="#F5C945"/><rect x="21.5" y="12" width="4.5" height="14" rx="1.5" fill="#fff"/></svg>Tarn &amp; Vale Partners</span>
+    <span class="tag">Fractional CFOs, COOs and CMOs</span>
+  </header>
+
+  <main id="s-intro" class="screen on">
+    <section class="hero">
+      <div>
+        <h1 tabindex="-1">Finance, operations or marketing: which one needs a leader first?</h1>
+        <p class="lede">Owner-led companies usually feel the problem before they can place it. The Three Seats Assessment scores all three functions and shows where your widest gap is.</p>
+        <div class="row">
+          <button class="btn" data-start>Start the assessment</button>
+          <button class="btn btn-line" id="a-example">See an example report</button>
+        </div>
+        <p class="note">14 one-tap questions, about 4 minutes. Your overall score shows before we ask for anything.</p>
+      </div>
+      <aside class="seats" aria-label="Example result">
+        <p>Example result</p>
+        <div class="seat" data-f="fin"><div class="seat-h">Finance<b>69<small>/100</small></b></div><div class="bar"><i style="--w:69%"></i></div></div>
+        <div class="seat gap" data-f="ops"><div class="seat-h">Operations<b>38<small>/100</small></b></div><div class="bar"><i style="--w:38%"></i></div><p><b>Widest gap.</b> First call with Priya Raman, Operations partner.</p></div>
+        <div class="seat" data-f="mkt"><div class="seat-h">Marketing<b>56<small>/100</small></b></div><div class="bar"><i style="--w:56%"></i></div></div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>Three seats, scored separately</h2>
+      <p class="sub">Each seat gets four questions, the same ones a Tarn &amp; Vale partner would ask in a first meeting. The partner who leads the lowest-scoring seat takes your call.</p>
+      <div class="cols">
+        <div data-f="fin"><h3>Finance</h3><p>Cash visibility, margin by product or service, payment terms, and reporting the team trusts.</p><p class="who"><span class="av" aria-hidden="true">DO</span><span><b>Daniel Osei</b>Finance partner, fractional CFO (fictional)</span></p></div>
+        <div data-f="ops"><h3>Operations</h3><p>Delivery dates, process ownership, capacity, and how much still waits for the founder.</p><p class="who"><span class="av" aria-hidden="true">PR</span><span><b>Priya Raman</b>Operations partner, fractional COO (fictional)</span></p></div>
+        <div data-f="mkt"><h3>Marketing</h3><p>Positioning, demand beyond referrals, channel results, and enough pipeline for the target.</p><p class="who"><span class="av" aria-hidden="true">TE</span><span><b>Tom Ellery</b>Marketing partner, fractional CMO (fictional)</span></p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Questions</h2>
+      <details><summary>How is the score worked out?</summary><p>Each of the 12 scored questions earns 0 to 4 points. A seat's score is its share of the 16 points available, and your overall score is the average of the three. Two more questions give context and aren't scored.</p></details>
+      <details><summary>What if two seats score the same?</summary><p>The report says they're tied. It starts with the one that has the lowest single answer, then the order you answered them in.</p></details>
+      <details><summary>Does this compare us with other companies?</summary><p>No. It's a self-assessment against what Tarn &amp; Vale looks for in each seat.</p></details>
+      <details><summary>What happens to my answers?</summary><p>In this demo, nothing is sent or stored. In a client build, your details and answers go to the firm so the right partner can prepare.</p></details>
+    </section>
+  </main>
+
+  <main id="s-quiz" class="screen">
+    <div class="quiz" id="q-wrap">
+      <div class="qhead"><span id="q-count"></span><span id="q-area"></span></div>
+      <div class="prog" id="q-prog" aria-hidden="true"></div>
+      <div class="qcard" id="q-card"></div>
+      <div class="qnav"><button class="linkbtn" id="q-back">Back</button><span>Tap an answer to continue</span></div>
+    </div>
+  </main>
+
+  <main id="s-gate" class="screen">
+    <div class="gate">
+      <section class="dark">
+        <p class="k">Your overall score</p>
+        <p class="big"><span id="t-score"></span><small> /100</small></p>
+        <h2 id="t-h" tabindex="-1"></h2>
+        <p id="t-p"></p>
+        <p class="lock">The full report shows the other two seats, your plan and which partner to talk to.</p>
+      </section>
+      <section class="form">
+        <h2>See your full report</h2>
+        <p>It opens on this page straight away.</p>
+        <ul><li>All three seats scored</li><li>A 3-step plan, starting with your widest gap</li><li>A calculator that puts a number on it</li></ul>
+        <form id="lead" novalidate>
+          <label for="f-name">First name</label><input id="f-name" type="text" autocomplete="given-name" aria-describedby="f-err">
+          <label for="f-co">Company</label><input id="f-co" type="text" autocomplete="organization" aria-describedby="f-err">
+          <label for="f-email">Work email</label><input id="f-email" type="email" autocomplete="email" aria-describedby="f-err">
+          <button class="btn" type="submit">Show my full report</button>
+          <p class="err" id="f-err" role="alert"></p>
+          <p class="fine">Demo: nothing is sent or stored. Any name and email will work.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <main id="s-report" class="screen">
+    <div class="report">
+      <section class="panel rhead">
+        <div><p class="k" id="r-name"></p><h1 id="r-h" tabindex="-1"></h1><p id="r-p"></p><p class="overall" id="r-all"></p></div>
+        <div class="seats" id="r-seats"></div>
+      </section>
+      <section class="call" id="r-call"></section>
+      <section class="panel"><h2 id="r-planh"></h2><p class="sub" id="r-plansub"></p><ol class="plan" id="r-plan"></ol></section>
+      <section class="panel" id="calc-panel">
+        <h2>Put a number on it</h2>
+        <p class="sub">This opens on your widest gap. The starting figures are examples, so replace them with your own.</p>
+        <div class="tabs" role="tablist" aria-label="Calculator" id="c-tabs"></div>
+        <div id="c-body" role="tabpanel" aria-labelledby="c-tab-fin"></div>
+      </section>
+      <section class="inbox" aria-labelledby="h-inbox">
+        <h2 id="h-inbox">For Managing Partners: what your firm would receive</h2>
+        <p class="sub">A prospect never sees this part. In a client build, it reaches your firm's inbox when they open their report, so the right partner can prepare.</p>
+        <dl class="mail" id="r-mail"></dl>
+      </section>
+      <div class="row actions"><button class="btn" id="a-pdf">Save as PDF</button><button class="btn btn-line" id="a-retake">Retake the assessment</button></div>
+    </div>
+  </main>
+
+  <footer class="foot"><span>Tarn &amp; Vale Partners is a fictional firm. Demo built by Pipelind.</span><span>A self-assessment with illustrative figures. It isn't professional advice.</span></footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var F={
+    fin:{n:'Finance',p:'Daniel Osei',i:'DO',why:'Money decisions are being made with parts of the picture missing.'},
+    ops:{n:'Operations',p:'Priya Raman',i:'PR',why:'Delivery is leaning on people remembering things, and often on the founder.'},
+    mkt:{n:'Marketing',p:'Tom Ellery',i:'TE',why:'New business is harder to predict than it needs to be.'}
+  },ORDER=['fin','ops','mkt'];
+  var SCALE=['Not at all','Rarely','Sometimes','Mostly','Always'];
+  var STEPS=[
+    {k:'rev',q:'Roughly how much revenue does your company make a year?',o:['Under $5M','$5M to $15M','$15M to $50M','Over $50M']},
+    {k:'lead',q:'Who makes the final call in finance, operations and marketing today?',o:['Mostly the founder','Managers, with the founder signing off','Experienced leaders in some seats','Experienced leaders in all three seats']},
+    {f:'fin',q:'We can see our cash position 13 weeks ahead.',fix:'Build a 13-week cash view and update it every Monday.'},
+    {f:'fin',q:'We know the margin on each product or service we sell.',fix:'Work out the margin on each product or service, then review the lowest two.'},
+    {f:'fin',q:'Customers pay us on the terms we agreed.',fix:'Give collections one owner and a weekly follow-up.'},
+    {f:'fin',q:'We review a monthly financial report the whole team trusts.',fix:'Agree one monthly report and the date it arrives.'},
+    {f:'ops',q:'We deliver work on the date we promised.',fix:'Track promised and actual delivery dates, and review every miss.'},
+    {f:'ops',q:'Each key process has one named owner.',fix:'List your key processes and put one name against each.'},
+    {f:'ops',q:'We check our capacity before we take on new work.',fix:'Add a capacity check before any new work is agreed.'},
+    {f:'ops',q:'Day-to-day decisions get made without the founder.',fix:'Write down which decisions need the founder, and hand over the rest.'},
+    {f:'mkt',q:'Our team describes who we serve, and why we win, in the same words.',fix:'Write one page on who you serve and why they choose you.'},
+    {f:'mkt',q:'New leads reach us every month from more than referrals.',fix:'Pick one channel beyond referrals and run it for 90 days.'},
+    {f:'mkt',q:'We know which channels bring in our best customers.',fix:'Trace your last ten good customers back to where they came from.'},
+    {f:'mkt',q:'We have enough qualified opportunities to reach this year’s target.',fix:'Work out how many opportunities the target needs, then compare it with today.'}
+  ];
+  var N=STEPS.length,S,$=function(s){return document.querySelector(s);};
+  function reset(){S={i:0,a:[],res:null,lead:null};}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+  function show(id,focus){
+    [].forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.toggle('on',s.id===id);});
+    window.scrollTo(0,0);var h=$(focus);if(h)h.focus({preventScroll:true});
+  }
+  /* questions */
+  function render(){
+    var st=STEPS[S.i],five=!!st.f,o=five?SCALE:st.o;
+    $('#q-wrap').setAttribute('data-f',st.f||'');
+    $('#q-count').textContent='Question '+(S.i+1)+' of '+N;
+    $('#q-area').textContent=five?F[st.f].n:'About your company';
+    $('#q-prog').innerHTML=STEPS.map(function(x,j){return '<i data-f="'+(x.f||'')+'"'+(j<=S.i?' class="d"':'')+'></i>';}).join('');
+    $('#q-back').disabled=S.i===0;
+    $('#q-card').innerHTML='<h2 tabindex="-1">'+esc(st.q)+'</h2><p class="hint">'+(five?'How true is this today?':'For context. It isn’t scored.')+'</p><div class="opts'+(five?' five':'')+'">'+
+      o.map(function(t,v){return '<button class="opt" data-v="'+v+'" aria-pressed="'+(S.a[S.i]===v)+'"><b aria-hidden="true">'+(five?v:'ABCD'[v])+'</b>'+esc(t)+'</button>';}).join('')+'</div>';
+  }
+  function go(){render();$('#q-card h2').focus({preventScroll:true});}
+  var busy=false;
+  $('#q-card').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b||busy)return;
+    busy=true;S.a[S.i]=+b.dataset.v;
+    [].forEach.call(this.querySelectorAll('.opt'),function(x){x.setAttribute('aria-pressed',x===b);});
+    setTimeout(function(){busy=false;if(S.i<N-1){S.i++;go();}else gate();},220);
+  });
+  $('#q-back').addEventListener('click',function(){if(S.i&&!busy){S.i--;go();}});
+  function start(){reset();render();show('s-quiz','#q-card h2');}
+  /* scoring */
+  function compute(){
+    var seats=ORDER.map(function(f){
+      var it=[];STEPS.forEach(function(s,i){if(s.f===f)it.push({f:f,s:s,v:S.a[i],i:i});});
+      it.sort(function(a,b){return a.v-b.v||a.i-b.i;});
+      var pts=it.reduce(function(t,x){return t+x.v;},0);
+      return{f:f,pts:pts,s:Math.round(pts/16*100),it:it};
+    });
+    var rank=seats.slice().sort(function(a,b){return a.pts-b.pts||a.it[0].v-b.it[0].v||ORDER.indexOf(a.f)-ORDER.indexOf(b.f);});
+    var top=rank[0],ties=rank.filter(function(x){return x!==top&&x.pts===top.pts;});
+    /* two steps from the widest gap, then the next lowest answer anywhere */
+    var plan=top.it.filter(function(x){return x.v<4;}).slice(0,2),rest=[];
+    rank.forEach(function(r){r.it.forEach(function(x){if(x.v<4&&plan.indexOf(x)<0)rest.push(x);});});
+    rest.sort(function(a,b){return a.v-b.v;});
+    plan=plan.concat(rest.slice(0,3-plan.length));
+    return{seats:seats,top:top,ties:ties,plan:plan,all:Math.round(seats.reduce(function(t,x){return t+x.pts;},0)/48*100)};
+  }
+  function head(r){
+    var t=F[r.top.f];
+    if(r.top.pts===16)return['All three seats are covered','Every answer was “always”. Check again in six months, or after a big change.'];
+    if(r.ties.length===2)return['Your three seats scored the same','No single function stands out, so this report starts with '+t.n.toLowerCase()+'.'];
+    var tie=r.ties.length?' It’s tied with '+F[r.ties[0].f].n.toLowerCase()+'.':'';
+    if(r.top.s>=75)return['All three seats are in good shape',t.n+' has the most room to improve, at '+r.top.s+' out of 100.'+tie];
+    return[t.n+' is your widest gap',t.why+tie];
+  }
+  function gate(){
+    var r=S.res=compute(),h=head(r),low=r.top.it[0];
+    $('#t-score').textContent=r.all;$('#t-h').textContent=h[0];
+    $('#t-p').textContent=h[1]+(low.v<4?' Your lowest answer was “'+SCALE[low.v].toLowerCase()+'” for “'+low.s.q.replace(/\.$/,'')+'”.':'');
+    show('s-gate','#t-h');
+  }
+  $('#lead').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('#f-name'),c=$('#f-co'),m=$('#f-email'),bad=null,msg='';
+    if(!n.value.trim()){bad=n;msg='Please add your first name.';}
+    else if(!c.value.trim()){bad=c;msg='Please add your company.';}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())){bad=m;msg='Please add a full email address, like name@company.com.';}
+    [n,c,m].forEach(function(x){x.removeAttribute('aria-invalid');});
+    $('#f-err').textContent=msg;
+    if(bad){bad.setAttribute('aria-invalid','true');bad.focus();return;}
+    S.lead={n:n.value.trim(),c:c.value.trim(),e:m.value.trim()};report();
+  });
+  /* report */
+  function report(){
+    var r=S.res,L=S.lead,h=head(r),t=F[r.top.f],first=t.p.split(' ')[0];
+    $('#r-name').textContent=L.ex?'Example report, using made-up answers':L.n+'’s Three Seats report';
+    $('#r-h').textContent=h[0];$('#r-p').textContent=h[1];
+    $('#r-all').innerHTML='Overall score: <b>'+r.all+'</b> out of 100';
+    $('#r-seats').innerHTML=r.seats.map(function(x){var g=x===r.top&&r.top.pts<16;
+      return '<div class="seat'+(g?' gap':'')+'" data-f="'+x.f+'"><div class="seat-h">'+F[x.f].n+'<b>'+x.s+'<small>/100</small></b></div><div class="bar"><i style="--w:0%" data-w="'+x.s+'"></i></div>'+(g?'<p><b>Start here.</b> Lowest answer: '+esc(x.it[0].s.q)+'</p>':'')+'</div>';}).join('');
+    setTimeout(function(){[].forEach.call(document.querySelectorAll('#r-seats i'),function(i){i.style.setProperty('--w',i.dataset.w+'%');});},80);
+    var c=$('#r-call');c.setAttribute('data-f',r.top.f);
+    c.innerHTML='<span class="av" aria-hidden="true">'+t.i+'</span><div><h2>Talk it through with '+t.p+'</h2><p>'+first+' leads '+t.n.toLowerCase()+' at Tarn &amp; Vale. You’d start from these results.</p></div><button class="btn btn-mark" id="a-book">Book with '+first+' (demo)</button><p class="demo-msg" role="status"></p>';
+    $('#a-book').addEventListener('click',function(){$('.demo-msg').textContent='Demo: in a client build, this opens '+first+'’s calendar.';});
+    $('#r-planh').textContent=r.plan.length===3?'Your 3-step plan':'Your plan';
+    $('#r-plansub').textContent=r.plan.length?'It starts with the widest gap, then takes your next lowest answer.':'';
+    $('#r-plan').innerHTML=r.plan.length?r.plan.map(function(x,k){return '<li data-f="'+x.f+'"><b>'+(k+1)+'</b><div><p>'+esc(x.s.fix)+'</p><span>'+F[x.f].n+'. You answered “'+SCALE[x.v].toLowerCase()+'”.</span></div></li>';}).join(''):'<li><b>1</b><div><p>Keep doing what you’re doing.</p><span>Retake this in six months, or after a big change.</span></div></li>';
+    setup();tab(r.top.f);
+    var rows=[['Company',L.c],['Contact',L.n+', '+L.e],['Suggested partner',t.p+', '+t.n],['Scores',r.seats.map(function(x){return F[x.f].n+' '+x.s;}).join(', ')],['Lowest answer',r.top.it[0].s.q.replace(/\.$/,'')+': '+SCALE[r.top.it[0].v].toLowerCase()],['Revenue',STEPS[0].o[S.a[0]]],['Who decides today',STEPS[1].o[S.a[1]]]];
+    $('#r-mail').innerHTML=rows.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';}).join('');
+    show('s-report','#r-h');
+  }
+  /* calculators */
+  function num(v){v=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(v)?v:0;}
+  function com(n){return Math.round(n).toLocaleString('en-US');}
+  function usd(n){return n>=1e6?'$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':'$'+com(n);}
+  var C;
+  function setup(){
+    C={
+      fin:{t:'Cash in late payments',i:[['Annual revenue ($)',com([3e6,1e7,3e7,6e7][S.a[0]])],['Days to get paid today','58'],['Days you’re aiming for','40']],
+        o:['owed to you today','owed at your target','cash freed up'],
+        f:function(v){var a=v[0]*v[1]/365,b=v[0]*v[2]/365;return[usd(a),usd(b),usd(Math.max(0,a-b))];}},
+      ops:{t:'Cost of delays and rework',i:[['People doing delivery work','40'],['Hours each loses a week','3'],['Average cost per hour ($)','55']],
+        o:['hours lost a year, over 48 weeks','cost a year','saved a year if you halve it'],
+        f:function(v){var h=v[0]*v[1]*48;return[com(h),usd(h*v[2]),usd(h*v[2]/2)];}},
+      mkt:{t:'Pipeline gap',i:[['New revenue target this year ($)','2,000,000'],['Average customer value ($)','60,000'],['Win rate (%)','25'],['Qualified opportunities a month','6']],
+        o:['new customers needed','opportunities needed a month','short each month'],
+        f:function(v){if(!v[1]||!v[2])return['n/a','n/a','n/a'];var c=v[0]/v[1],m=Math.ceil(c/(Math.min(v[2],100)/100)/12-1e-9);return[com(Math.ceil(c-1e-9)),com(m),com(Math.max(0,Math.ceil(m-v[3])))];}}
+    };
+    $('#c-tabs').innerHTML=ORDER.map(function(f){return '<button role="tab" id="c-tab-'+f+'" data-f="'+f+'" aria-controls="c-body">'+C[f].t+'</button>';}).join('');
+  }
+  function keep(){var b=$('#c-body'),f=b.getAttribute('data-f');if(C&&f)[].forEach.call(b.querySelectorAll('input'),function(x,k){C[f].i[k][1]=x.value;});}
+  function tab(f){
+    var c=C[f],b=$('#c-body');b.setAttribute('data-f',f);b.setAttribute('aria-labelledby','c-tab-'+f);
+    [].forEach.call($('#c-tabs').children,function(x){var on=x.dataset.f===f;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
+    b.innerHTML='<div class="calc">'+c.i.map(function(x,k){return '<div><label for="c-'+k+'">'+x[0]+'</label><input id="c-'+k+'" type="text" inputmode="decimal" value="'+esc(x[1])+'"></div>';}).join('')+'</div><div class="out" aria-live="polite">'+c.o.map(function(x){return '<div><b></b><span>'+x+'</span></div>';}).join('')+'</div>';
+    calc();
+  }
+  function calc(){var b=$('#c-body'),v=[].map.call(b.querySelectorAll('input'),function(x){return num(x.value);}),o=C[b.getAttribute('data-f')].f(v);
+    [].forEach.call(b.querySelectorAll('.out b'),function(x,k){x.textContent=o[k];});}
+  $('#c-body').addEventListener('input',calc);
+  $('#c-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){keep();tab(b.dataset.f);}});
+  $('#c-tabs').addEventListener('keydown',function(e){
+    var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(!d)return;e.preventDefault();
+    var f=ORDER[(ORDER.indexOf(document.activeElement.dataset.f)+d)%3];keep();tab(f);$('#c-tab-'+f).focus();
+  });
+  /* actions */
+  [].forEach.call(document.querySelectorAll('[data-start]'),function(b){b.addEventListener('click',start);});
+  $('#a-retake').addEventListener('click',start);
+  $('#a-pdf').addEventListener('click',function(){window.print();});
+  $('#a-example').addEventListener('click',function(){
+    reset();S.a=[1,0, 2,3,3,3, 2,1,2,1, 3,1,2,3];
+    S.lead={n:'Sam Carter',c:'Example Company',e:'sam@example.com',ex:true};S.res=compute();report();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Health Scorecard | Northbridge CFO Advisory (demo)</title>
+<meta name="description" content="Demo build. Rate five finance pillars, get a live health score, and unlock a pillar-by-pillar report with a 90-day action plan.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(/assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/showcase/_src/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#F4F6F9; --card:#fff; --ink:#0D1B34; --ink2:#34425A; --muted:#5E6B80;
+  --line:#E1E6EE; --line2:#CBD3DF; --soft:#EEF2F7;
+  --co:#2350D8; --co2:#1A3FB0; --co-soft:#E8EEFD;
+  --good:#0A7352; --good-soft:#E2F4EC; --mid:#93560B; --mid-soft:#FBF0DD; --bad:#B03A09; --bad-soft:#FCE8DD;
+  --head:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:18px; --shadow:0 1px 2px rgba(13,27,52,.05),0 10px 30px rgba(13,27,52,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.screen{display:none;animation:up .45s ease both}.screen.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--head);color:var(--ink);letter-spacing:-.025em}
+.num{font-family:var(--head);font-variant-numeric:tabular-nums}
+
+/* Pipelind bar */
+.pl-bar{background:#0A1222;color:#C9D3E3;font-size:13px;line-height:1.3}
+.pl-bar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;padding-top:5px;padding-bottom:5px}
+.pl-bar b{color:#fff;font-weight:600}
+.pl-bar a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;color:#0A1222;font-weight:700;font-size:12.5px;text-decoration:none;transition:background .15s}
+.pl-bar a:hover{background:#DCE5F7}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font:700 17px var(--head);letter-spacing:-.02em}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.top .tag{font-size:14px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;border:0;cursor:pointer;font:700 15.5px/1 var(--head);text-decoration:none;transition:transform .15s,background .15s,opacity .15s}
+.btn-primary{background:var(--co);color:#fff}.btn-primary:hover{background:var(--co2);transform:translateY(-1px)}
+.btn-primary:disabled{background:#AFBCD6;cursor:not-allowed;transform:none}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#050D1D}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}.btn-ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible+label,.pl-bar a:focus-visible,summary:focus-visible{outline:3px solid rgba(35,80,216,.4);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;padding:26px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--head);color:var(--co2);background:var(--co-soft);padding:6px 12px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--co)}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.04;font-weight:800;margin:4px 0 14px}
+h1 span{color:var(--co)}
+.lede{font-size:18.5px;max-width:600px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:var(--muted);font-weight:600}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta svg{flex:none}
+.weights{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.weights h2{font-size:14px;margin:0 0 12px;color:var(--muted);letter-spacing:0;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.weights ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.weights li{display:grid;grid-template-columns:1fr 70px 36px;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--ink)}
+.weights li i{height:6px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.weights li i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink);border-radius:6px}
+.weights li em{font:500 13px var(--mono);font-style:normal;color:var(--muted);text-align:right}
+
+/* board */
+.board{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;padding-bottom:56px}
+.pillars{display:grid;gap:14px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;transition:border-color .2s,box-shadow .2s}
+.pillar.rated{border-color:#C9D5F2}
+.pillar.focus{border-color:var(--co)}
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.pn{flex:none;font:500 13px var(--mono);color:var(--muted);background:var(--soft);border-radius:8px;padding:4px 8px;margin-top:2px}
+.pillar.rated .pn{background:var(--ink);color:#fff}
+.ph h3{font-size:19px;margin:0 0 3px}
+.ph p{margin:0;font-size:14.5px;color:var(--muted)}
+.ph .pw{margin-left:auto;flex:none;font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;padding-top:4px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1.5px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--soft)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 4px;text-align:center;cursor:pointer;font:600 13.5px var(--head);color:var(--ink2);border-left:1.5px solid var(--line2);background:#fff;transition:background .15s,color .15s}
+.seg label:first-of-type{border-left:0}
+.seg label small{font:500 11px var(--mono);color:var(--muted)}
+.seg label:hover{background:#F6F8FC}
+.seg input:checked+label{background:var(--ink);color:#fff}
+.seg input:checked+label small{color:#9FB0CC}
+.seg input:focus-visible+label{outline:3px solid rgba(35,80,216,.45);outline-offset:-3px}
+.pd{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:24px;font-size:14px;color:var(--muted)}
+.pd b{color:var(--ink);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--head);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.good{background:var(--good-soft);color:var(--good)}.chip.mid{background:var(--mid-soft);color:var(--mid)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.none{background:var(--soft);color:var(--muted)}
+
+/* rail */
+.rail{position:sticky;top:18px}
+.rail-card{background:var(--ink);color:#C9D3E3;border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(13,27,52,.22)}
+.rk{display:flex;justify-content:space-between;align-items:center;font:700 12.5px var(--head);text-transform:uppercase;letter-spacing:.08em;color:#8FA3C4}
+.rk .pulse{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:600;color:#7FE0BE}
+.rk .pulse i{width:7px;height:7px;border-radius:50%;background:#34D399}
+.live{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px}
+.live b{font:800 72px/1 var(--head);color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.live span{font-size:20px;color:#9AA9C2;font-weight:600}
+.lband{font:700 18px var(--head);color:#fff;margin:2px 0 4px}
+.ltext{font-size:14px;margin:0 0 16px;color:#AEBBD1}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.segs i{height:8px;border-radius:6px;background:rgba(255,255,255,.12);transition:background .3s}
+.lp{display:flex;justify-content:space-between;font-size:13px;margin:0 0 18px;color:#8FA3C4}
+.lfind{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.lfind b{display:block;color:#fff;font:700 16px var(--head);margin-top:2px}
+.lock{position:relative;margin-bottom:18px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);padding:14px 16px}
+.lock .rows{display:grid;gap:9px;filter:blur(3px);opacity:.55}
+.lock .rows div{height:9px;border-radius:6px;background:linear-gradient(90deg,#4C6FE0,#7FA2FF)}
+.lock .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:700 13.5px var(--head);color:#fff}
+.gate label{display:block;font-size:13px;font-weight:600;color:#C9D3E3;margin:0 0 6px}
+.gate input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(255,255,255,.06);color:#fff;font:15.5px var(--sans);margin-bottom:12px}
+.gate input::placeholder{color:#8B9AB6}
+.gate input:focus{outline:none;border-color:#7FA2FF;background:rgba(255,255,255,.1)}
+.gate input:disabled{opacity:.5}
+.gate .btn{width:100%}
+.gate .btn-primary:disabled{background:#2A3A5C;color:#8494B2}
+.err{color:#FFB59A;font-size:13.5px;margin:8px 0 0;min-height:1em}
+.fine{font-size:12.5px;color:#9AA9C2;margin:10px 0 0;text-align:center}
+
+/* info sections */
+.section{padding:0 0 52px}
+.section h2{font-size:clamp(26px,3vw,34px);line-height:1.12;margin:0 0 8px}
+.sub{margin:0 0 22px;max-width:660px;color:var(--muted)}
+.bands{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bandc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;border-top:4px solid var(--c)}
+.bandc b{font:500 13px var(--mono);color:var(--muted)}
+.bandc h3{margin:6px 0 4px;font-size:17px}
+.bandc p{margin:0;font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:17px 52px 17px 20px;font:600 16px var(--head);color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--co)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 20px 18px;font-size:15px}
+
+/* mobile live dock */
+.dock{display:none}
+
+/* report */
+.report{max-width:1000px;margin:0 auto;padding:6px 0 60px}
+.rhead{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+.ring{position:relative;width:200px;height:200px}.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font:800 60px/1 var(--head);color:var(--ink);letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}
+.ring .val span{font-size:13px;color:var(--muted);font-weight:600}
+.rhead .k{font:700 13px var(--head);color:var(--co2)}
+.rhead h1{font-size:clamp(30px,3.8vw,42px);margin:6px 0 8px}
+.rhead p{margin:0}
+.scale{margin-top:20px}
+.scale .bar{display:grid;grid-template-columns:45fr 20fr 15fr 20fr;gap:4px;position:relative}
+.scale .bar i{height:10px;border-radius:4px}
+.scale .lbl{display:grid;grid-template-columns:45fr 20fr 15fr 20fr;gap:4px;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.scale .pin{position:absolute;top:-7px;width:4px;height:24px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 3px #fff;left:0;transition:left 1.3s cubic-bezier(.2,.8,.2,1)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;margin-bottom:20px}
+.panel h2{font-size:26px;margin:0 0 6px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.hl>div{border-radius:18px;padding:20px 22px;border:1px solid var(--line)}
+.hl .s{background:var(--good-soft);border-color:#C5E6D7}.hl .w{background:var(--bad-soft);border-color:#F4CDB8}
+.hl .k{font:700 12.5px var(--head);text-transform:uppercase;letter-spacing:.07em}
+.hl .s .k{color:var(--good)}.hl .w .k{color:var(--bad)}
+.hl h3{margin:6px 0 2px;font-size:20px}.hl p{margin:0;font-size:14.5px}
+.pbars{display:grid;gap:22px}
+.pb .top2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.pb .nm{font:700 16px var(--head);color:var(--ink)}
+.pb .nm small{font:500 12px var(--mono);color:var(--muted);margin-left:8px}
+.pb .sc{font:800 20px var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
+.pb .t{height:14px;border-radius:8px;background:var(--soft);overflow:hidden;position:relative}
+.pb .t i{display:block;height:100%;width:0;border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.pb .t::after{content:"";position:absolute;top:0;bottom:0;left:65%;width:2px;background:rgba(13,27,52,.25)}
+.pb .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;background:linear-gradient(180deg,#FBFCFE,#fff)}
+.step .when{font:500 12.5px var(--mono);color:var(--co2);background:var(--co-soft);padding:4px 9px;border-radius:7px;display:inline-block}
+.step .n{position:absolute;top:18px;right:20px;font:800 40px/1 var(--head);color:var(--soft);letter-spacing:-.04em}
+.step h3{margin:14px 0 6px;font-size:18px}
+.step p{margin:0 0 12px;font-size:14.5px}
+.step .tgt{border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--ink)}
+.step .tgt b{display:block;font:700 11.5px var(--head);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.cta-band{background:var(--ink);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:20px}
+.cta-band h2{color:#fff;font-size:28px;margin:0 0 6px}.cta-band p{margin:0;color:#AEBBD1}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .board{grid-template-columns:1fr}
+  .rail{position:static}
+  .bands{grid-template-columns:1fr 1fr}
+  .plan{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;gap:14px;background:var(--ink);color:#C9D3E3;border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 12px 30px rgba(13,27,52,.3);transition:transform .3s,opacity .3s}
+  .dock.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+  .dock b{font:800 26px/1 var(--head);color:#fff;font-variant-numeric:tabular-nums}
+  .dock span{font-size:13px;flex:1}
+  .dock button{min-height:42px;padding:0 16px;font-size:14px}
+  body.has-dock{padding-bottom:84px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .pl-bar .q{display:none}
+  .pl-bar .wrap{gap:10px;font-size:12px}.pl-bar b{white-space:nowrap}.pl-bar a{padding:5px 10px;font-size:12px}
+  .top .tag{display:none}
+  .pillar{padding:18px 16px}
+  .ph .pw{display:none}
+  .seg label{min-height:54px;font-size:12.5px}
+  .seg label small{display:none}
+  .rhead{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px}
+  .scale{width:100%}
+  .hl{grid-template-columns:1fr}
+  .panel,.cta-band{padding:22px}
+  .bands{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+@media print{.pl-bar,.top,.dock,.screen:not(#s-report),.actions,.cta-band .btn{display:none!important}#s-report{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="pl-bar"><div class="wrap"><span><b>Interactive Demo built by Pipelind</b><span class="q"> — Want this built on your framework?</span></span><a href="https://www.pipelind.com/#request">Get a free preview <span aria-hidden="true">&rarr;</span></a></div></div>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15V3l12 12V3" fill="none" stroke="#7FA2FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Northbridge CFO Advisory</span>
+    <span class="tag">Financial Health Scorecard</span>
+  </header>
+
+  <main id="s-board" class="screen on">
+    <section class="hero">
+      <div>
+        <h1>Rate the five numbers your <span>lender and board</span> check first.</h1>
+        <p class="lede">One rating per pillar. Your health score updates as you go. Unlock the full report for a pillar-by-pillar breakdown and a 90-day action plan.</p>
+        <div class="meta">
+          <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#5E6B80" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="#5E6B80" stroke-width="1.5" stroke-linecap="round"/></svg>About 90 seconds</span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12l4-4 3 3 5-6" fill="none" stroke="#5E6B80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Score updates live</span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="#5E6B80" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="#5E6B80" stroke-width="1.5"/></svg>Full report unlocks with email</span>
+        </div>
+      </div>
+      <aside class="weights" aria-label="How the pillars are weighted">
+        <h2>Pillar weights</h2>
+        <ul id="w-list"></ul>
+      </aside>
+    </section>
+
+    <div class="board">
+      <div class="pillars" id="pillars"></div>
+      <aside class="rail" id="rail" aria-label="Live health score">
+        <div class="rail-card">
+          <div class="rk">Live health score <span class="pulse"><i></i>Updates as you rate</span></div>
+          <div class="live" aria-live="polite"><b id="l-score">--</b><span>/100</span></div>
+          <div class="lband" id="l-band">Not rated yet</div>
+          <p class="ltext" id="l-text">Rate each pillar to build your score.</p>
+          <div class="segs" id="l-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="lp"><span id="l-prog">0 of 5 pillars rated</span><span id="l-left"></span></p>
+          <div class="lfind" id="l-find" hidden>Biggest exposure so far<b id="l-find-b"></b></div>
+          <div class="lock" aria-hidden="true"><div class="rows"><div style="width:88%"></div><div style="width:64%"></div><div style="width:79%"></div><div style="width:52%"></div><div style="width:71%"></div></div><div class="lk"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="#fff"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="#fff" stroke-width="1.6"/></svg>Breakdown + 90-day plan</div></div>
+          <form class="gate" id="gate" novalidate>
+            <label for="f-name">First name</label>
+            <input type="text" id="f-name" autocomplete="given-name" placeholder="Jordan">
+            <label for="f-email">Work email</label>
+            <input type="email" id="f-email" autocomplete="email" placeholder="you@company.com">
+            <button class="btn btn-primary" type="submit" id="f-btn" disabled>Rate all 5 pillars to unlock</button>
+            <p class="err" id="f-err" role="alert"></p>
+            <p class="fine">Demo mode: any test email works and nothing is sent.</p>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section">
+      <h2>How to read your score</h2>
+      <p class="sub">Each pillar is rated 1 to 5 and weighted by how much it moves cash and lender confidence. The overall score is the weighted average, out of 100.</p>
+      <div class="bands" id="bands"></div>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions</h2>
+      <details><summary>Is this a benchmark against other companies?</summary><p>No. It's a self-assessment against the Northbridge Five Pillars: what a lender, investor or board expects to see in place at a company your size.</p></details>
+      <details><summary>Why is cash runway weighted highest?</summary><p>Runway decides how much time you have to fix everything else. A company with weak margins and 12 months of cash has options. A company with good margins and 6 weeks of cash does not.</p></details>
+      <details><summary>What happens to my details?</summary><p>In a client build, your name, email and ratings go to the advisor so they can follow up. In this demo, nothing is stored or sent.</p></details>
+    </section>
+  </main>
+
+  <main id="s-report" class="screen">
+    <div class="report">
+      <section class="rhead">
+        <div class="ring">
+          <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#EEF2F7" stroke-width="16"/><circle id="ring-arc" cx="100" cy="100" r="86" fill="none" stroke="#2350D8" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg>
+          <div class="val"><div><b id="r-score">0</b><span>health score</span></div></div>
+        </div>
+        <div>
+          <div class="k" id="r-name">Your Financial Health Report</div>
+          <h1 id="r-band"></h1>
+          <p id="r-text"></p>
+          <div class="scale" aria-hidden="true">
+            <div class="bar"><i style="background:#F3B79A"></i><i style="background:#F2D29A"></i><i style="background:#A9C1F5"></i><i style="background:#9ED7BF"></i><span class="pin" id="r-pin"></span></div>
+            <div class="lbl"><span>At risk</span><span>Exposed</span><span>Stable</span><span>Investor-ready</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Pillar breakdown</h2>
+        <p class="sub">The marker on each bar is 65, the line for "stable". Bars are coloured by status.</p>
+        <div class="hl">
+          <div class="s"><div class="k">Strongest pillar</div><h3 id="r-best-h"></h3><p id="r-best-p"></p></div>
+          <div class="w"><div class="k">Biggest exposure</div><h3 id="r-worst-h"></h3><p id="r-worst-p"></p></div>
+        </div>
+        <div class="pbars" id="r-bars"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Your 90-day action plan</h2>
+        <p class="sub">Your three weakest pillars, in the order to fix them. Ties go to the pillar with the higher weight.</p>
+        <div class="plan" id="r-plan"></div>
+      </section>
+
+      <section class="cta-band">
+        <div><h2>Walk through it with an advisor</h2><p>A free 30-minute call to pressure-test your ratings and agree which fix pays back fastest.</p></div>
+        <a class="btn btn-primary" href="#" onclick="return false">Book a call (demo)</a>
+      </section>
+      <div class="actions"><button class="btn btn-ink" id="a-pdf">Save as PDF</button><button class="btn btn-ghost" id="a-edit">Change my ratings</button></div>
+    </div>
+  </main>
+
+  <footer class="foot"><span>Northbridge CFO Advisory is a fictional firm. Demo built by Pipelind.</span><span>A self-assessment, not financial advice.</span></footer>
+</div>
+
+<div class="dock hide" id="dock" aria-hidden="true"><b id="d-score">--</b><span id="d-text">0 of 5 rated</span><button class="btn btn-primary" type="button" id="d-go">Unlock</button></div>
+
+<script>
+(function(){
+  'use strict';
+  var P=[
+    {id:'cash',name:'Cash Runway',w:25,q:'If revenue paused tomorrow, how many months could you cover costs from cash and committed facilities?',
+     lv:[['<3 mo','Under 3 months of runway'],['3-6 mo','3 to 6 months of runway'],['6-9 mo','6 to 9 months of runway'],['9-12 mo','9 to 12 months of runway'],['12+ mo','12+ months of runway']],
+     act:['Build a 13-week cash forecast, set a minimum cash floor, and open a standby credit line while the numbers still support it.','Push runway past 9 months: renegotiate the two largest fixed costs and set a cash-floor trigger that forces a review.','Keep a rolling 13-week view and review the cash floor every quarter.'],
+     why:'Runway is the time you have to fix everything else.',tgt:'9+ months of runway, tracked weekly'},
+    {id:'margin',name:'Gross Margin Control',w:20,q:'How well do you know, and act on, gross margin by product, service line or customer?',
+     lv:[['Year-end','Only seen at year end, from the accountant'],['Blended','One company-wide number, checked quarterly'],['By line','By line, reviewed monthly'],['Targets','By line and customer, against targets'],['Managed','Targets with owners, pricing acted on monthly']],
+     act:['Pull 12 months of revenue and direct cost by line. Reprice or exit the bottom two.','Give each line a margin target and an owner, and review it in the monthly close.','Add customer-level margin to the board pack and review pricing every quarter.'],
+     why:'Every point of margin you can see is a point you can defend.',tgt:'Margin by line, with an owner, every month'},
+    {id:'arap',name:'AR/AP Cycle',w:20,q:'How fast do you collect from customers compared with how fast you pay suppliers?',
+     lv:[['90+ days','Collect in 90+ days (DSO)'],['60-90','Collect in 60 to 90 days'],['45-60','Collect in 45 to 60 days'],['30-45','Collect in 30 to 45 days, terms matched'],['<30 days','Collect in under 30 days, pay on longer terms']],
+     act:['Invoice on delivery, add deposits or milestone billing, and run a weekly call on everything over 45 days.','Match terms: move key suppliers to 45-60 days while you collect inside 40.','Automate reminders and track DSO and DPO on one monthly line.'],
+     why:'Slow collection means you are funding your customers for free.',tgt:'DSO under 45 days, DPO at or above DSO'},
+    {id:'fcst',name:'Forecast Accuracy',w:15,q:'How close did last quarter\'s forecast land to actual revenue and cash?',
+     lv:[['None','No forecast in place'],['±25%+','Missed by 25% or more'],['±15-25%','Missed by 15 to 25%'],['±5-15%','Within 5 to 15%'],['±5%','Within 5%']],
+     act:['Start a monthly rolling forecast for revenue, margin and cash. Compare it to actual each month and log the miss.','Move to a driver-based model (pipeline, win rate, headcount) and close the miss to within 10%.','Add scenarios (base, downside) and share them with the board each quarter.'],
+     why:'A forecast you trust is what lets you hire, borrow and invest on time.',tgt:'Forecast within 10% of actual, monthly'},
+    {id:'debt',name:'Debt & Covenant Health',w:20,q:'How much headroom do you have on debt payments and lender covenants?',
+     lv:[['Breach','In breach, or needed a waiver in the last 12 months'],['Tight','Under 10% headroom on a key covenant'],['Watch','10 to 20% headroom, tested quarterly'],['Comfortable','20%+ headroom, checked monthly'],['Ample','No debt, or 30%+ headroom tested forward']],
+     act:['Model your covenants four quarters forward and talk to the lender before a test you might miss, not after.','Add a monthly covenant check to the management pack and build toward 20% headroom.','Test covenants a year forward and refinance from strength, not need.'],
+     why:'Lenders reward the companies that show them problems early.',tgt:'20%+ headroom, tested 4 quarters forward'}
+  ];
+  var BANDS=[
+    {min:80,name:'Investor-ready',c:'#0E8A63',t:'Your finance function would stand up to a lender or buyer review. Keep the rhythm and plan ahead.'},
+    {min:65,name:'Stable',c:'#2350D8',t:'The basics are in place. One or two pillars need tightening before they cost you on terms or valuation.'},
+    {min:45,name:'Exposed',c:'#B26A12',t:'Gaps here would show up fast in a downturn or a lender review. Fix the weakest pillar first.'},
+    {min:0,name:'At risk',c:'#C2410C',t:'Cash and control gaps are putting the business at risk. Start with runway and collections this month.'}
+  ];
+  var S={v:{},lead:null,unlocked:false};
+  var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function band(s){for(var i=0;i<BANDS.length;i++)if(s>=BANDS[i].min)return BANDS[i];}
+  function pscore(v){return v*20;}
+  function status(s){return s>=80?['good','Strong']:s>=60?['mid','Watch']:['bad','Act now'];}
+  function scoreCol(s){return s>=80?'#0E8A63':s>=60?'#D99A2B':'#C2410C';}
+
+  /* build */
+  $('#w-list').innerHTML=P.map(function(p){return '<li>'+esc(p.name)+'<i style="--w:'+(p.w*4)+'%"></i><em>'+p.w+'%</em></li>';}).join('');
+  $('#bands').innerHTML=BANDS.slice().reverse().map(function(b,i,a){var hi=i===a.length-1?100:a[i+1].min-1;return '<div class="bandc" style="--c:'+b.c+'"><b>'+b.min+'-'+hi+'</b><h3>'+b.name+'</h3><p>'+esc(b.t.split('. ')[0])+'.</p></div>';}).join('');
+  $('#pillars').innerHTML=P.map(function(p,k){
+    var h='<section class="pillar" id="p-'+p.id+'" aria-labelledby="h-'+p.id+'"><div class="ph"><span class="pn">0'+(k+1)+'</span><div><h3 id="h-'+p.id+'">'+esc(p.name)+'</h3><p>'+esc(p.q)+'</p></div><span class="pw">'+p.w+'% weight</span></div>';
+    h+='<div class="seg" role="radiogroup" aria-labelledby="h-'+p.id+'">';
+    p.lv.forEach(function(l,i){var id='r-'+p.id+'-'+(i+1);h+='<input type="radio" name="'+p.id+'" id="'+id+'" value="'+(i+1)+'"><label for="'+id+'" title="'+esc(l[1])+'">'+esc(l[0])+'<small>'+(i+1)+'/5</small></label>';});
+    return h+'</div><div class="pd" id="d-'+p.id+'"><span class="chip none">Not rated</span>Pick the option closest to today.</div></section>';
+  }).join('');
+
+  function compute(){
+    var rated=P.filter(function(p){return S.v[p.id];}),tw=0,ts=0;
+    rated.forEach(function(p){tw+=p.w;ts+=p.w*pscore(S.v[p.id]);});
+    var score=tw?Math.round(ts/tw):null;
+    var list=P.map(function(p){return{p:p,v:S.v[p.id]||0,s:pscore(S.v[p.id]||0)};});
+    var worst=rated.length?list.filter(function(x){return x.v;}).sort(function(a,b){return(a.s-b.s)||(b.p.w-a.p.w);})[0]:null;
+    return{n:rated.length,score:score,list:list,worst:worst};
+  }
+
+  var shown=null,raf=0;
+  function tween(el,to){
+    var from=shown==null?0:shown;shown=to;cancelAnimationFrame(raf);var st=null;
+    function f(t){if(!st)st=t;var k=Math.min(1,(t-st)/420);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(f);}
+    raf=requestAnimationFrame(f);
+  }
+
+  function update(){
+    var r=compute();
+    P.forEach(function(p,i){
+      var v=S.v[p.id],card=$('#p-'+p.id),d=$('#d-'+p.id),seg=$$('#l-segs i')[i];
+      card.classList.toggle('rated',!!v);
+      if(v){var s=pscore(v),st=status(s);d.innerHTML='<span class="chip '+st[0]+'">'+st[1]+'</span><span><b>'+esc(p.lv[v-1][1])+'</b></span>';seg.style.background=scoreCol(s);}
+      else seg.style.background='';
+    });
+    if(r.score==null){$('#l-score').textContent='--';shown=null;$('#l-band').textContent='Not rated yet';$('#l-text').textContent='Rate each pillar to build your score.';}
+    else{var b=band(r.score);tween($('#l-score'),r.score);$('#l-band').textContent=b.name+(r.n<5?' (so far)':'');$('#l-text').textContent=b.t.split('. ')[0]+'.';}
+    $('#l-prog').textContent=r.n+' of 5 pillars rated';
+    $('#l-left').textContent=r.n<5?(5-r.n)+' to go':'Complete';
+    var f=$('#l-find');f.hidden=!r.worst||r.n<2;if(r.worst)$('#l-find-b').textContent=r.worst.p.name+' · '+r.worst.s+'/100';
+    var done=r.n===5,btn=$('#f-btn');btn.disabled=!done;btn.textContent=done?'Unlock my full report →':'Rate all 5 pillars to unlock';
+    $('#d-score').textContent=r.score==null?'--':r.score;
+    $('#d-text').textContent=done?(band(r.score).name+' · report ready'):(r.n+' of 5 rated');
+    $('#d-go').textContent=done?'Unlock':'Next';
+  }
+
+  $('#pillars').addEventListener('change',function(e){
+    var t=e.target;if(t.type!=='radio')return;
+    var first=!S.v[t.name];S.v[t.name]=+t.value;update();
+    if(first){var i=P.findIndex(function(p){return p.id===t.name;}),nx=P.slice(i+1).concat(P.slice(0,i)).filter(function(p){return !S.v[p.id];})[0];
+      if(nx&&window.matchMedia('(max-width:960px)').matches)setTimeout(function(){$('#p-'+nx.id).scrollIntoView({behavior:'smooth',block:'center'});},220);}
+  });
+  $('#pillars').addEventListener('focusin',function(e){var c=e.target.closest('.pillar');$$('.pillar').forEach(function(x){x.classList.toggle('focus',x===c);});});
+  $('#pillars').addEventListener('focusout',function(){setTimeout(function(){if(!document.activeElement.closest||!document.activeElement.closest('.pillar'))$$('.pillar').forEach(function(x){x.classList.remove('focus');});},0);});
+
+  /* mobile dock */
+  var dock=$('#dock');
+  if('IntersectionObserver' in window){
+    var railVis=false,boardVis=false;
+    var chk=function(){var on=boardVis&&!railVis&&$('#s-board').classList.contains('on');dock.classList.toggle('hide',!on);document.body.classList.toggle('has-dock',on);};
+    new IntersectionObserver(function(es){es.forEach(function(e){railVis=e.isIntersecting;});chk();},{threshold:.15}).observe($('#rail'));
+    new IntersectionObserver(function(es){es.forEach(function(e){boardVis=e.isIntersecting;});chk();}).observe($('#pillars'));
+  }
+  $('#d-go').addEventListener('click',function(){
+    var nx=P.filter(function(p){return !S.v[p.id];})[0];
+    (nx?$('#p-'+nx.id):$('#rail')).scrollIntoView({behavior:'smooth',block:nx?'center':'start'});
+    if(!nx)setTimeout(function(){$('#f-name').focus({preventScroll:true});},500);
+  });
+
+  function show(id){$$('.screen').forEach(function(s){s.classList.remove('on');});$('#'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});if(id!=='s-board'){dock.classList.add('hide');document.body.classList.remove('has-dock');}}
+
+  $('#gate').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('#f-err');err.textContent='';
+    if(compute().n<5){err.textContent='Rate all five pillars first.';return;}
+    var name=$('#f-name').value.trim(),email=$('#f-email').value.trim();
+    if(!name){err.textContent='Please add your first name.';$('#f-name').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please add a valid email (any test address works).';$('#f-email').focus();return;}
+    S.lead={name:name};S.unlocked=true;report();show('s-report');
+  });
+
+  function report(){
+    var r=compute(),b=band(r.score);
+    $('#r-name').textContent=(S.lead&&S.lead.name?S.lead.name+"'s":'Your')+' Financial Health Report';
+    $('#r-band').textContent=b.name;$('#r-text').textContent=b.t;
+    var arc=$('#ring-arc'),C=540.35;arc.style.stroke=b.c;arc.style.strokeDashoffset=C;
+    var pin=$('#r-pin');pin.style.left='0%';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){arc.style.strokeDashoffset=C*(1-r.score/100);pin.style.left='calc('+r.score+'% - 2px)';});});
+    count($('#r-score'),r.score);
+    var sorted=r.list.slice().sort(function(a,c){return(a.s-c.s)||(c.p.w-a.p.w);});
+    var best=r.list.slice().sort(function(a,c){return(c.s-a.s)||(c.p.w-a.p.w);})[0],worst=sorted[0];
+    $('#r-best-h').textContent=best.p.name+' · '+best.s;$('#r-best-p').textContent=best.p.lv[best.v-1][1]+'.';
+    $('#r-worst-h').textContent=worst.p.name+' · '+worst.s;$('#r-worst-p').textContent=worst.p.lv[worst.v-1][1]+'. '+worst.p.why;
+    $('#r-bars').innerHTML=r.list.map(function(x){var st=status(x.s);
+      return '<div class="pb"><div class="top2"><span class="nm">'+esc(x.p.name)+'<small>'+x.p.w+'% weight</small></span><span class="sc">'+x.s+'</span></div><div class="t"><i data-w="'+x.s+'" style="background:'+scoreCol(x.s)+'"></i></div><div class="ft"><span>'+esc(x.p.lv[x.v-1][1])+'</span><span class="chip '+st[0]+'">'+st[1]+'</span></div></div>';}).join('');
+    setTimeout(function(){$$('#r-bars i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%';});},150);
+    var when=['Days 1-30','Days 31-60','Days 61-90'];
+    $('#r-plan').innerHTML=sorted.slice(0,3).map(function(x,k){var ai=x.v<=2?0:x.v<=4?1:2;
+      return '<div class="step"><span class="when">'+when[k]+'</span><span class="n" aria-hidden="true">0'+(k+1)+'</span><h3>'+esc(x.p.name)+'</h3><p>'+esc(x.p.act[ai])+'</p><div class="tgt"><b>Target</b>'+esc(x.p.tgt)+'</div></div>';}).join('');
+  }
+  function count(el,to){var s=null;function f(t){if(!s)s=t;var p=Math.min(1,(t-s)/1300);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+
+  $('#a-pdf').addEventListener('click',function(){window.print();});
+  $('#a-edit').addEventListener('click',function(){show('s-board');$('#f-btn').textContent='Update my report →';});
+  update();
+})();
+</script>
+</body>
+</html>

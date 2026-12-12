@@ -4,8 +4,13 @@
   "redirects": [
     {
       "source": "/lm/content-to-call",
-      "destination": "/lm/authority-to-call",
-      "permanent": true
+      "destination": "/pipeline-readiness",
+      "permanent": false
+    },
+    {
+      "source": "/lm/authority-to-call",
+      "destination": "/pipeline-readiness",
+      "permanent": false
     }
   ],
   "headers": [
