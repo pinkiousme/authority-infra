@@ -5,10 +5,6 @@
 // Web3Forms access key. It's public by design: it only lets a form email you.
 const WEB3FORMS_ACCESS_KEY = '54e4bfc3-4b35-49a5-979f-988a9ac22fa2';
 
-// Fewest full days we need to build a first briefing. With 4, a request made
-// Monday to Thursday gets the next Monday. Friday to Sunday gets the one after.
-const BRIEFING_LEAD_DAYS = 4;
-
 /* ---------- Helpers ---------- */
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -31,14 +27,6 @@ const readWebsite = (raw) => {
 };
 
 const isEmail = (text) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(text);
-
-const firstMonday = (now = new Date()) => {
-  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let wait = ((8 - day.getDay()) % 7) || 7;
-  if (wait < BRIEFING_LEAD_DAYS) wait += 7;
-  day.setDate(day.getDate() + wait);
-  return day;
-};
 
 const longDate = (date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 

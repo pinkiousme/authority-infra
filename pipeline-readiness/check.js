@@ -357,20 +357,18 @@ trialForm.addEventListener('submit', async (event) => {
   const label = button.textContent;
   button.setAttribute('aria-disabled', 'true');
   button.textContent = 'Sending';
-  const monday = firstMonday();
   try {
     await sendForm({
       subject: `Trial request: ${site.domain}`,
       website: site.website,
       name: lead.name,
       email: lead.email,
-      first_briefing: `Monday, ${longDate(monday)}, ${monday.getFullYear()}`,
+      first_briefing: 'Within 48 working hours (Mon-Fri)',
       came_from: `Pipeline check, ${result.total}/100, fix ${result.order[0].area.name} first`,
       disciplines: disciplines.join(', '),
       status: 'Complete',
     });
     $('[data-domain]', trialDone).textContent = site.domain;
-    $('[data-date]', trialDone).textContent = longDate(monday);
     trialForm.hidden = true;
     trialDone.hidden = false;
     $('h3', trialDone).focus();
