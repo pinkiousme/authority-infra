@@ -4,7 +4,7 @@
 
 {
   const trials = $$('[data-trial]');
-  const state = { step: 'url', website: '', domain: '', email: '', monday: null };
+  const state = { step: 'url', website: '', domain: '', email: '' };
 
   // Both forms on the page share one state, so finishing one finishes the other.
   const render = (active) => {
@@ -12,7 +12,6 @@
       for (const step of $$('[data-step]', trial)) step.hidden = step.dataset.step !== state.step;
       for (const el of $$('[data-domain]', trial)) el.textContent = state.domain;
       for (const el of $$('[data-email]', trial)) el.textContent = state.email;
-      for (const el of $$('[data-date]', trial)) el.textContent = state.monday ? longDate(state.monday) : '';
     }
     const step = $(`[data-step="${state.step}"]`, active);
     (state.step === 'url' ? $('input', step) : $('[tabindex="-1"]', step)).focus();
@@ -64,17 +63,16 @@
       const label = button.textContent;
       button.setAttribute('aria-disabled', 'true');
       button.textContent = 'Sending';
-      const monday = firstMonday();
       try {
         await sendForm({
           subject: `Trial request: ${state.domain}`,
           website: state.website,
           email,
-          first_briefing: `Monday, ${longDate(monday)}, ${monday.getFullYear()}`,
+          first_briefing: 'Within 48 working hours (Mon-Fri)',
           status: 'Complete',
           botcheck: emailForm.elements.botcheck.checked,
         });
-        Object.assign(state, { step: 'done', email, monday });
+        Object.assign(state, { step: 'done', email });
         render(trial);
       } catch {
         showError(emailForm, "We couldn’t save that. Your details are still here, so please try again.");
