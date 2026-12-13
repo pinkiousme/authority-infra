@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/(pipeline-readiness|privacy|terms)",
+      "source": "/(pipeline-readiness|sample-briefing|privacy|terms)",
       "headers": [
         {
           "key": "Content-Security-Policy",

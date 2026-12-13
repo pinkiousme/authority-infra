@@ -17,6 +17,7 @@
 
 ## Pages
 - [Home](https://www.pipelind.com/): the briefing, pricing, questions and the free trial form
+- [Sample briefing](https://www.pipelind.com/sample-briefing): five made-up founders, each with a dated public change, a short brief, a note, a follow-up and a suggested reply
 - [Firm Pipeline Readiness Check](https://www.pipelind.com/pipeline-readiness): a free 12-question check that scores a fractional firm on Reach, Signal, Note and Rhythm, then gives a fix plan and a map of public changes to watch
 - [Free resources](https://www.pipelind.com/resources): all free tools and guides
 
