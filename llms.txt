@@ -1,38 +1,32 @@
 # Pipelind
 
-> Pipelind turns a fractional executive firm's methodology into an assessment any partner can open a call with, plus 15 LinkedIn posts that point readers to it. It is for fractional firms with three or more partners, in any discipline: CFO, COO, CMO, CRO, CTO, CHRO, or a mix. A firm can request a free working preview, delivered within 48 hours. Founder: Saurabh M. Contact: saurabh@pipelind.com. Last updated: 12 December 2026.
+> Pipelind gives fractional firms 15 founders to write to every Monday. Each founder's company just had a public change, and the briefing includes the date, the source, a short brief and a note. The firm's partners review and send every note themselves and book the calls. It is for fractional CFO, COO, CMO, CRO, CTO and HR firms with 2 to 15 partners. The first 14 days are free. Founder: Saurabh M. Last updated: 13 December 2026.
 
 ## Key facts
-- Audience: Managing Partners of multi-partner fractional executive firms in the US, UK, Canada, Australia and similar markets. Not a fit for people who work on their own
-- The offer: the 30-Day Firm Authority Launch. It includes the Firm Methodology Assessment with one calculator, 15 LinkedIn posts with graphics in the Managing Partner's voice, and 30 days of support
-- How it works: 1 Read: a post makes one useful point and links to the assessment. 2 Score: the prospect answers questions about their own business and sees a score by the firm's standards. 3 Share: a work email opens the full report, and the prospect's details and answers reach the firm's inbox. 4 Talk: the right partner takes the call, starting from those answers
-- What the firm sends: its website or LinkedIn URL and a work email
-- Free preview: a working assessment on the firm's methodology within 48 hours, with no call needed
-- The Approve-It-First Guarantee: if the preview isn't right, the firm owes nothing. If it goes ahead, Pipelind keeps revising until the firm approves it for launch
-- Full build: ready within 7 days of the firm approving its preview
-- Optional Monthly Authority Plan: new posts and graphics each month, and upkeep of the assessment
-- Capacity: two firm builds a month, because each one is built by hand
-- Ownership: the firm owns the code, the posts and the graphics
-- No outreach: Pipelind never messages the firm's network or anyone else's
-- Pricing: depends on scope, and is agreed after the firm has seen its preview. No public price list
-- Not guaranteed: a number of calls, leads or clients
-- Samples on the site are built for fictional firms and use illustrative figures
+- Audience: founders and Managing Partners of fractional firms with 2 to 15 partners in the US, UK, Canada and Australia. Independent fractional CFOs and COOs can use it too
+- What arrives each Monday: 15 founders, each with a dated public change, its source link, an under-1-minute brief, why it fits the firm, a note, a follow-up and a suggested reply. A short email is included when a work address is found
+- Signals watched: new funding, a new CEO, a private equity deal, a finance hire, a system migration, and an open sales, marketing, tech or people role
+- Age of signals: the last 30 days first, and never older than 90 days
+- Free trial: the 14-Day Free Live Signal Trial covers two Monday briefings. It needs the firm's website and a work email, and no credit card
+- Pricing: $397 a month per firm for the Done-For-You Signal Desk (month-to-month, cancel anytime), or $997 once for the One-Time System Build (the firm runs it, with 30 days of support)
+- LinkedIn: Pipelind never asks for a login, never runs bots and never sends messages. Partners send every note by hand from their own accounts. LinkedIn sets its own limits on activity
+- What Pipelind does not do: send messages, manage inboxes or book calls
+- Not guaranteed: a number of replies, calls or clients
+- Founders and companies shown on the site are made-up samples
+- Earlier offers are retired: the 30-Day Firm Authority Launch, the 48-hour assessment preview and the B2B agency outreach service
 
 ## Pages
-- [Home](https://www.pipelind.com/): the offer, working samples and the free preview request form
-- [The Three Seats Assessment](https://www.pipelind.com/assets/showcase/firm-assessment): a sample assessment for a fictional firm with finance, operations and marketing partners
-
-## Get started
-- Request a free preview: https://www.pipelind.com/#request
-- Or book a 30-minute call: https://calendly.com/saurabh_zentro/30-min
-
-## Free resources for fractional executive firms
-- [The Firm Pipeline Readiness Assessment](https://www.pipelind.com/pipeline-readiness): 16 questions for Managing Partners, scoring Source, Method, Handoff and Bench
-- [The Claude Firm Methodology Team](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude Project kit with 7 agents that turn a firm's methodology into a scored assessment, a month of posts and a brief on every prospect
-- [The Claude Pre-Call Diagnostic Team for Fractional Firms](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude Project kit with 7 agents that prepare a one-page diagnostic before every first call
+- [Home](https://www.pipelind.com/): the briefing, pricing, questions and the free trial form
+- [Firm Pipeline Readiness Check](https://www.pipelind.com/pipeline-readiness): a free 12-question check that scores a fractional firm on Reach, Signal, Note and Rhythm, then gives a fix plan and a map of public changes to watch
 - [Free resources](https://www.pipelind.com/resources): all free tools and guides
 
-## Earlier resources
-These pages are still online but were written for B2B agency owners under Pipelind's previous outbound offer. They do not describe the current offer.
-- [The 7-step Pipeline Opportunity Method](https://www.pipelind.com/methodology)
-- [The no-pitch DM kit](https://www.pipelind.com/resources/no-pitch-dm-kit)
+## Guides
+- [The Claude Firm Methodology Team](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude kit with 7 agents
+- [The Claude Pre-Call Diagnostic Team for Fractional Firms](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude kit that prepares a one-page brief before a first call
+
+## Get started
+- Start the free trial: https://www.pipelind.com/#start
+
+## Policies
+- [Privacy](https://www.pipelind.com/privacy)
+- [Terms](https://www.pipelind.com/terms)

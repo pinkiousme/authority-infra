@@ -2,11 +2,11 @@
 
 Free guide from Saurabh M., Pipelind (pipelind.com)
 
-I'm Saurabh. I spent 16+ years building ERP systems, a lot of it sitting on the buyer's side of vendor pitches. Now I build assessments and LinkedIn posts for fractional firms, and this is the team of 7 Claude agents I run.
+I'm Saurabh. I spent 16+ years building ERP systems, a lot of it sitting on the buyer's side of vendor pitches. Now I run Pipelind, and this is a team of 7 Claude agents you can run in your own firm.
 
 It takes you from a folder of documents to a month of posts, a scored assessment prospects can take, and a one-page brief on every prospect before the call. You stay in charge: nothing posts, sends or books until you approve it.
 
-Use it as is. If you'd rather I set it up on your firm's methodology, the free 48-hour preview is at the end.
+Use it as is.
 
 ## What you need
 
@@ -329,9 +329,9 @@ Day 2 email (took the tool, no booking): "Hi Dana, your weakest stage was Foreca
 - No client names in posts unless the client has said yes in writing.
 - If an agent writes NOT FOUND or YOUR CALL, that's for you to answer, not for it to guess.
 
-## Want it built on your method?
+## Want founders to write to while you build this?
 
-Send your firm's website or LinkedIn URL. Within 48 hours I'll send back a working preview built on your firm's methodology. Nothing to pay, no call needed.
+Paste your firm’s website. Every Monday for two weeks, you’ll get 15 founders whose companies just had a public change, with the date, the source and a note your partners review and send themselves. No credit card.
 
-- Free 48-hour preview: https://www.pipelind.com/#request
+- 14-day free trial: https://www.pipelind.com/#start
 - 30-minute call: https://calendly.com/saurabh_zentro/30-min

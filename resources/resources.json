@@ -12,15 +12,13 @@
   {
     "slug": "firm-pipeline-readiness",
     "href": "/pipeline-readiness",
-    "title": "The Firm Pipeline Readiness Assessment",
-    "summary": "16 one-tap questions for Managing Partners. See whether new work reaches your partners without you, which stage to fix first, and a 3-step plan.",
-    "category": "Firm pipeline",
-    "format": "Interactive assessment",
-    "minutes": 4,
-    "published": "2026-12-04",
+    "title": "The Firm Pipeline Readiness Check",
+    "summary": "12 one-tap questions for fractional firms with 2 to 15 partners. See how ready your partners are to start founder conversations each week, what to fix first, and which public changes to watch.",
+    "category": "Founder conversations",
+    "format": "Interactive check",
+    "published": "2026-12-13",
     "status": "live",
-    "stages": "Source · Method · Handoff · Bench",
-    "cta": "Take the assessment"
+    "cta": "Take the free check"
   },
   {
     "slug": "claude-authority-to-calls-team",
@@ -31,7 +29,6 @@
     "minutes": 20,
     "published": "2026-12-06",
     "status": "live",
-    "stages": "Source · Method · Handoff · Bench",
     "cta": "Get the guide"
   },
   {
@@ -43,7 +40,6 @@
     "minutes": 15,
     "published": "2026-12-06",
     "status": "live",
-    "stages": "Handoff",
     "cta": "Get the guide"
   }
 ]

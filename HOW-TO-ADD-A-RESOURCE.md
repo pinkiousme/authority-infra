@@ -36,7 +36,7 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 ```
 
    Separate blocks with a comma. `status` must be `live` to appear; use `draft` to hide it. Newest `published` date shows first. Topic filters appear automatically once there are two or more categories.
-6. **Add it to the sitemap.** Add a `<url>` line for the new page in `sitemap.xml`.
+6. **Make it findable.** Add a `<url>` line in `sitemap.xml`, a line in `llms.txt`, and a matching card in `resources/index.html`, so crawlers that skip JavaScript still see it.
 7. **Push to `main`.** Vercel deploys in about a minute. Open the hub and the new page on your phone and check the download and booking buttons.
 
 ## Shared parts you never need to edit per page
@@ -46,9 +46,9 @@ Open a Claude session with this repo connected, attach your resource file (zip, 
 - **Design rule:** best reading experience and UI/UX come before brand colours. Keep long text on the light background and use the dark panels for the funnel and calls to action.
 
 ## Who the resources are for
-Managing Partners of fractional executive firms with three or more partners, in any discipline, who want new work to reach the right partner without starting from their own network. Every resource should connect to at least one stage of a firm's pipeline: Source, Method, Handoff, Bench. Set "stages" in resources.json to show it on the hub card.
+Founders and Managing Partners of fractional firms with 2 to 15 partners who want more founder conversations without waiting for referrals. Every resource should help with at least one of the four areas in the pipeline check: Reach, Signal, Note, Rhythm.
 
 ## Rules for every resource
 - Only publish material you own or have written permission to share.
 - No invented results, numbers or testimonials.
-- Every page ends with the booking call to action. Calendly links open in a new tab.
+- Every page ends with the free trial (`https://www.pipelind.com/#start`).

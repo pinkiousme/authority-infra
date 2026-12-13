@@ -376,19 +376,13 @@ Day-5 nudge: "Priya, did the outline land? Happy to walk through it in 15 minute
 
 ## What this team can't do
 
-Run it on three calls and you'll notice something.
+Run it on three calls and you’ll have a one-page brief, three good questions and a recap every time.
 
-The brief is good. The questions land. Prospects say things like "you've really done your homework." And every bit of it starts after someone has already decided to book.
+All of that starts after a founder has agreed to a call. This team can’t tell your partners which founder to write to, or give them a reason to write this week.
 
-The prospects who never booked never saw any of it. They read your posts, nodded, and moved on, because nothing let them see your method work on their own business.
+That’s the part Pipelind does. Each Monday, your firm gets founders whose companies just had a public change, such as new funding or a new CEO. Your partners send the notes from their own accounts and book the calls. Then this team prepares them.
 
-Look at what you filled in to make this team run: your stages, what you check at each one, the signals that point to each stage, and the questions you always open with.
+Paste your firm’s website. Every Monday for two weeks, you’ll get 15 founders whose companies just had a public change, with the date, the source and a note your partners review and send themselves. No credit card.
 
-That's most of what a prospect-facing assessment needs. Put those questions in front of the prospect before the call, score their answers against your stages, and the diagnostic arrives in your inbox with their name, their company and their weakest stage. They book already knowing where they stand by your standards.
-
-That's what I build for fractional firms: the assessment on your firm's methodology, the email step that sends you their answers, and 15 posts in the Managing Partner's voice that point readers to it.
-
-Send me your firm's website or LinkedIn URL. Within 48 hours I'll send back a working preview of that assessment, built on your firm's methodology. Nothing to pay, no call needed. If it isn't right, you owe nothing.
-
-- Free 48-hour preview: https://www.pipelind.com/#request
+- 14-day free trial: https://www.pipelind.com/#start
 - Or 30 minutes with me: https://calendly.com/saurabh_zentro/30-min
