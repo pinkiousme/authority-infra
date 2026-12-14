@@ -1,6 +1,6 @@
 # Pipelind
 
-> Pipelind gives fractional firms 15 founders to write to every Monday. Each founder's company just had a public change, and the briefing includes the date, the source, a short brief and a note. The firm's partners review and send every note themselves and book the calls. It is for fractional CFO, COO, CMO, CRO, CTO and HR firms with 2 to 15 partners. The first 14 days are free. Founder: Saurabh M. Last updated: 13 December 2026.
+> Pipelind gives fractional firms 15 founders to write to every Monday. Each founder's company just had a public change, and the briefing includes the date, the source, a short brief and a note. The firm's partners review and send every note themselves and book the calls. It is for fractional CFO, COO, CMO, CRO, CTO and HR firms with 2 to 15 partners. The first 14 days are free. Founder: Saurabh M. Last updated: 15 December 2026.
 
 ## Key facts
 - Audience: founders and Managing Partners of fractional firms with 2 to 15 partners in the US, UK, Canada and Australia. Independent fractional CFOs and COOs can use it too
@@ -17,13 +17,14 @@
 
 ## Pages
 - [Home](https://www.pipelind.com/): the briefing, pricing, questions and the free trial form
-- [Sample briefing](https://www.pipelind.com/sample-briefing): five made-up founders, each with a dated public change, a short brief, a note, a follow-up and a suggested reply
 - [Firm Pipeline Readiness Check](https://www.pipelind.com/pipeline-readiness): a free 12-question check that scores a fractional firm on Reach, Signal, Note and Rhythm, then gives a fix plan and a map of public changes to watch
-- [Free resources](https://www.pipelind.com/resources): all free tools and guides
+- [Free resources](https://www.pipelind.com/resources): all three free resources
 
-## Guides
-- [The Claude Firm Methodology Team](https://www.pipelind.com/resources/claude-authority-to-calls-team): a free guide and Claude kit with 7 agents
-- [The Claude Pre-Call Diagnostic Team for Fractional Firms](https://www.pipelind.com/resources/claude-pre-call-diagnostic-team): a free guide and Claude kit that prepares a one-page brief before a first call
+## Free resources
+Part of each page is open to read. The rest opens on the same page with a first name and work email.
+- [The 6 Dated Buying Signals](https://www.pipelind.com/signals-guide): six public changes that can come before a fractional CFO or COO hire, with where to look, what to check and a 45-word note for each
+- [The 10-Minute Weekly Signal Briefing](https://www.pipelind.com/sample-briefing): a sample Monday briefing with five made-up founders, one each for a CFO, COO, CRO, CMO and CTO partner
+- [The Referral-Safe Outbound & ACA Reply Kit](https://www.pipelind.com/reply-kit): nine founder replies with a short answer to each, and four referral checks to make first
 
 ## Get started
 - Start the free trial: https://www.pipelind.com/#start

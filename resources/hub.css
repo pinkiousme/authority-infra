@@ -1,0 +1,32 @@
+/* Resources hub. Loaded after styles.css. */
+
+.nav [aria-current] { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
+
+.hub-head { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--petrol-900); color: var(--petrol-200); }
+.hub-head h1 { max-width: 15em; color: #fff; font-size: clamp(2rem, 1.1rem + 3.5vw, 3.75rem); line-height: 1.1; letter-spacing: -.024em; }
+.hub-head p { max-width: 41rem; margin-top: 1.25rem; font-size: 1.125rem; }
+
+.res-list { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+.res { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border-radius: var(--radius-sheet); background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow .2s; }
+.res:hover { box-shadow: var(--shadow-sheet); }
+.res-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.5rem, 3vw, 2.75rem); }
+.res h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.res h2 a { color: inherit; text-decoration: none; }
+/* The whole card is one link. */
+.res h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-sheet); }
+.res h2 a:focus-visible { outline: none; }
+.res h2 a:focus-visible::after { outline: 3px solid var(--petrol-600); outline-offset: -3px; }
+.res p { margin-top: .875rem; }
+.res .res-open { margin-top: .5rem; color: var(--muted); font-size: 1rem; }
+.res .btn { margin-top: 1.5rem; }
+.res:hover .btn { background: var(--petrol-900); }
+.res img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-left: 1px solid var(--line); }
+
+.hub-trial { max-width: 46rem; padding-block: clamp(2.5rem, 5vw, 4rem); color: var(--muted-strong); }
+.hub-trial a { font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .nav [aria-current] { text-decoration: none; }
+  .res { grid-template-columns: minmax(0, 1fr); }
+  .res img { grid-row: 1; height: auto; border-left: 0; border-bottom: 1px solid var(--line); }
+}

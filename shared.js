@@ -38,7 +38,7 @@ const sendForm = async (fields) => {
     signal: AbortSignal.timeout(15000),
   });
   const result = await response.json();
-  if (!response.ok || !result.success) throw new Error('Not saved');
+  if (!response.ok || result.success !== true) throw new Error('Not saved');
 };
 
 const showError = (form, message) => {

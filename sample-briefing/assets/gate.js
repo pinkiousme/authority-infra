@@ -54,7 +54,7 @@
         signal: AbortSignal.timeout(15000),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error('Not saved');
+      if (!response.ok || result.success !== true) throw new Error('Not saved');
     } catch (error) {
       if (tries <= 1) throw error;
       await new Promise((done) => setTimeout(done, 900));

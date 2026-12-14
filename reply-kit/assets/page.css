@@ -39,6 +39,8 @@ mark { background: var(--mark); color: var(--mark-ink); margin-inline: -.15em; p
 .site-header .wrap { display: flex; align-items: center; min-height: 4.5rem; }
 .wordmark { font: 700 1.5rem/1 var(--read); letter-spacing: -.02em; color: var(--surface); text-decoration: none; }
 a.wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.header-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: auto; color: var(--petrol-200); font-size: .9688rem; }
+.header-link:hover { color: var(--surface); }
 
 .hero { background: var(--petrol-900); color: var(--surface); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 4.4vw, 3.75rem) clamp(3rem, 6vw, 5rem); }
@@ -123,7 +125,7 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer p { max-width: 34rem; }
 .site-footer .wordmark + p { margin-top: 1rem; }
 .site-footer p + p { margin-top: .5rem; }
-.site-footer nav { display: flex; gap: .5rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; align-content: start; gap: .5rem; }
 .site-footer nav a { display: inline-flex; align-items: center; height: 2.75rem; padding-inline: .75rem; color: var(--surface); }
 
 @media (max-width: 52rem) {

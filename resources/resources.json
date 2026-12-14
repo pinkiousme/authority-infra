@@ -28,7 +28,7 @@
     "format": "Free guide + Claude kit",
     "minutes": 20,
     "published": "2026-12-06",
-    "status": "live",
+    "status": "archived",
     "cta": "Get the guide"
   },
   {
@@ -39,7 +39,40 @@
     "format": "Free guide + Claude kit",
     "minutes": 15,
     "published": "2026-12-06",
-    "status": "live",
+    "status": "archived",
     "cta": "Get the guide"
+  },
+  {
+    "slug": "signals-guide",
+    "href": "/signals-guide",
+    "title": "The 6 Dated Buying Signals",
+    "summary": "Six public changes that give a partner a reason to write, each with a 45-word note.",
+    "category": "Founder conversations",
+    "format": "Guide + tracker",
+    "published": "2026-12-15",
+    "status": "live",
+    "cta": "Open the signals guide"
+  },
+  {
+    "slug": "sample-briefing",
+    "href": "/sample-briefing",
+    "title": "The 10-Minute Weekly Signal Briefing",
+    "summary": "Work through a Monday briefing with five sample founders, one for each partner.",
+    "category": "Founder conversations",
+    "format": "Interactive sample",
+    "published": "2026-12-15",
+    "status": "live",
+    "cta": "Try the sample briefing"
+  },
+  {
+    "slug": "reply-kit",
+    "href": "/reply-kit",
+    "title": "The Referral-Safe Outbound & ACA Reply Kit",
+    "summary": "Nine founder replies, from “send me some info” to “no, thanks”, each with your next line.",
+    "category": "Founder conversations",
+    "format": "Reply kit",
+    "published": "2026-12-15",
+    "status": "live",
+    "cta": "Open the reply kit"
   }
 ]

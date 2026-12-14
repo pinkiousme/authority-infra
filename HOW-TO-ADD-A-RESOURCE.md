@@ -1,3 +1,5 @@
+> **Changed December 15, 2026.** The hub is now a plain page: add a card in `resources/index.html`. `resources.json` no longer feeds it. Lead magnets live at short paths like `/signals-guide`, are built in `pipelind-content-studio/engine`, and each new path goes in the security-header rule in `vercel.json`. The steps below describe the retired system.
+
 # How to add a new free resource (lead magnet)
 
 Every free resource lives in its own folder under `resources/`, and the hub at pipelind.com/resources lists it automatically from one file: `resources/resources.json`. You never edit the hub page itself.

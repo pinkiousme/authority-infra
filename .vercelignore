@@ -4,3 +4,13 @@
 /prod
 # Local preview server
 /tools
+# Retired lead magnets and page backups. vercel.json redirects the old guide links to /resources
+/backup
+/pipeline-readiness/backup
+/claude-lp
+/lm
+/resources/_template
+/resources/claude-authority-to-calls-team
+/resources/claude-pre-call-diagnostic-team
+/resources/no-pitch-dm-kit
+/HOW-TO-ADD-A-RESOURCE.md
