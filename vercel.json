@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/(pipeline-readiness|sample-briefing|privacy|terms)",
+      "source": "/(pipeline-readiness|sample-briefing|signals-guide|monday-briefing|reply-kit|privacy|terms)",
       "headers": [
         {
           "key": "Content-Security-Policy",

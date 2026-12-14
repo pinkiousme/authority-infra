@@ -1,0 +1,65 @@
+/* Copied from the live pipelind.com styles.css (@font-face and :root). Font path is the only change. */
+@font-face {
+  font-family: "Charis";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/charis-sil-400-latin.woff2") format("woff2");
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Charis";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/charis-sil-700-latin.woff2") format("woff2");
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --petrol-900: #0f2e35;
+  --petrol-800: #143c45;
+  --petrol-700: #17505b;
+  --petrol-600: #1f6573;
+  --petrol-500: #3a616a;
+  --petrol-300: #a9c6cc;
+  --petrol-200: #c5dade;
+  --petrol-100: #dbe9eb;
+  --ink: #14262a;
+  --muted: #4a5f64;
+  --muted-strong: #43575c;
+  --placeholder: #5d7276;
+  --line: #d3dddf;
+  --control: #72888d;
+  --ground: #e8eeef;
+  --surface: #fff;
+  --surface-2: #f4f7f8;
+  /* The marker is only for a dated fact. */
+  --mark: #ffe58a;
+  --mark-strong: #f3d25c;
+  --mark-ink: #2c2608;
+  --green: #1d6844;
+  --green-bright: #5fd39a;
+  --red: #9c2f21;
+  --red-on-dark: #ffc4ba;
+
+  --read: "Charis", Charter, "Bitstream Charter", "Sitka Text", Georgia, serif;
+  --act: "Schibsted Grotesk", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+
+  --radius: 6px;
+  --radius-sheet: 10px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --section: clamp(4.5rem, 9vw, 8rem);
+  --shadow-sheet: 0 1px 2px rgb(15 46 53 / .08), 0 24px 56px -16px rgb(15 46 53 / .3);
+  --shadow-card: 0 1px 2px rgb(15 46 53 / .08), 0 10px 24px -10px rgb(15 46 53 / .24);
+}
+
