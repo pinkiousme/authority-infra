@@ -8,7 +8,7 @@
       "permanent": false
     },
     {
-      "source": "/resources/:slug(signals-guide|sample-briefing|reply-kit)",
+      "source": "/resources/:slug(signals-guide|sample-briefing|reply-kit|claude-signal-kit)",
       "destination": "/:slug",
       "permanent": false
     },
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "source": "/(resources|pipeline-readiness|sample-briefing|signals-guide|reply-kit|privacy|terms)",
+      "source": "/(resources|pipeline-readiness|sample-briefing|signals-guide|reply-kit|claude-signal-kit|privacy|terms)",
       "headers": [
         {
           "key": "Content-Security-Policy",

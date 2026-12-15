@@ -1,0 +1,135 @@
+/* Claude Signal Desk Kit: only what the shared campaign styles don't cover. Uses the site tokens. */
+
+.kit-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 24px 0 40px;
+}
+.kit-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sheet);
+  padding: 18px 18px 16px;
+}
+.kit-stage h3 {
+  font-family: var(--act);
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--petrol-900);
+}
+.kit-stage > p {
+  font-family: var(--act);
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 2px 0 12px;
+}
+.kit-stage ol {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 10px;
+  font-family: var(--act);
+}
+.kit-stage li::marker { color: var(--petrol-600); font-weight: 700; }
+.kit-stage li b { display: block; font-size: .98rem; color: var(--ink); }
+.kit-stage li span { display: block; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+
+.kit-steps {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.4em;
+  margin: 12px 0 24px;
+}
+.kit-steps b { color: var(--ink); }
+
+.kit-prompt {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sheet);
+  padding: 18px;
+  margin: 16px 0;
+}
+.kit-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.kit-prompt-head h4 {
+  font-family: var(--act);
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--ink);
+}
+.kit-prompt-head h4 span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--petrol-100);
+  color: var(--petrol-800);
+  font-size: .8rem;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+.kit-prompt > p { font-family: var(--act); font-size: .95rem; color: var(--muted); margin: 0 0 10px; }
+.kit-prompt .copy { flex: none; }
+.kit-pre {
+  margin: 0;
+  padding: 16px;
+  max-height: 380px;
+  overflow: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: .86rem;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.kit-pre:focus-visible { outline: 2px solid var(--petrol-600); outline-offset: 2px; }
+.kit-pre::selection, .kit-pre *::selection { background: var(--mark); color: var(--mark-ink); }
+.kit-tip {
+  font-family: var(--act);
+  font-size: .92rem;
+  color: var(--muted-strong);
+  margin: 10px 0 0;
+}
+
+.kit-stage-full { margin-top: 36px; }
+.kit-stage-full h3 {
+  font-family: var(--act);
+  font-size: 1.4rem;
+  color: var(--petrol-900);
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.kit-stage-full h3 span { font-size: .95rem; font-weight: 500; color: var(--muted); }
+
+.kit-sample { margin-top: 40px; }
+.kit-sample .stubs { margin-top: 16px; }
+.kit-all { margin-top: 40px; }
+
+.kit-brief { display: grid; gap: 10px; margin: 16px 0; }
+.kit-brief div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; }
+.kit-brief dt { font-family: var(--act); font-weight: 700; color: var(--petrol-800); }
+.kit-brief dd { margin: 0; }
+.kit-brief mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 3px; }
+.kit-example .message { margin-top: 8px; }
+
+.kit-bridge { max-width: 62ch; margin: 0 0 24px; }
+
+@media (max-width: 620px) {
+  .kit-brief div { grid-template-columns: 1fr; gap: 2px; }
+  .kit-pre { font-size: .8rem; padding: 12px; }
+  .kit-prompt { padding: 14px; }
+}

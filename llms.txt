@@ -25,6 +25,7 @@ Part of each page is open to read. The rest opens on the same page with a first 
 - [The 6 Dated Buying Signals](https://www.pipelind.com/signals-guide): six public changes that can come before a fractional CFO or COO hire, with where to look, what to check and a 45-word note for each
 - [The 10-Minute Weekly Signal Briefing](https://www.pipelind.com/sample-briefing): a sample Monday briefing with five made-up founders, one each for a CFO, COO, CRO, CMO and CTO partner
 - [The Referral-Safe Outbound & ACA Reply Kit](https://www.pipelind.com/reply-kit): nine founder replies with a short answer to each, and four referral checks to make first
+- [The Claude Signal Desk Kit](https://www.pipelind.com/claude-signal-kit): 15 Claude prompts in 5 stages that take one founder from maybe a fit to a dated, sourced reason to write and a short note
 
 ## Get started
 - Start the free trial: https://www.pipelind.com/#start
