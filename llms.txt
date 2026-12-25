@@ -1,35 +1,63 @@
 # Pipelind
 
-> Pipelind gives fractional firms 15 founders to write to every Monday. Each founder's company just had a public change, and the briefing includes the date, the source, a short brief and a note. The firm's partners review and send every note themselves and book the calls. It is for fractional CFO, COO, CMO, CRO, CTO and HR firms with 2 to 15 partners. The first 14 days are free. Founder: Saurabh M. Last updated: 15 December 2026.
+> LinkedIn outreach for founder-led B2B service businesses. We find companies with a reason to talk now, then message them on LinkedIn about it. Our target for each client firm is 10 to 30 qualified sales appointments a month. The number for each firm depends on its offer and the services it sells.
 
-## Key facts
-- Audience: founders and Managing Partners of fractional firms with 2 to 15 partners in the US, UK, Canada and Australia. Independent fractional CFOs and COOs can use it too
-- What arrives each Monday: 15 founders, each with a dated public change, its source link, an under-1-minute brief, why it fits the firm, a note, a follow-up and a suggested reply. A short email is included when a work address is found
-- Signals watched: new funding, a new CEO, a private equity deal, a finance hire, a system migration, and an open sales, marketing, tech or people role
-- Age of signals: the last 30 days first, and never older than 90 days
-- Free trial: the 14-Day Free Live Signal Trial covers two briefings. It needs the firm's website and a work email, and no credit card
-- Pricing: $397 a month per firm for the Done-For-You Signal Desk (month-to-month, cancel anytime), or $997 once for the One-Time System Build (the firm runs it, with 30 days of support)
-- LinkedIn: Pipelind never asks for a login, never runs bots and never sends messages. Partners send every note by hand from their own accounts. LinkedIn sets its own limits on activity
-- What Pipelind does not do: send messages, manage inboxes or book calls
-- Not guaranteed: a number of replies, calls or clients
-- Founders and companies shown on the site are made-up samples
-- Earlier offers are retired: the 30-Day Firm Authority Launch, the 48-hour assessment preview and the B2B agency outreach service
+- Audience: established, founder-led B2B service businesses
+- Mechanism: buying-signal research plus AI-powered personalized LinkedIn outreach
+- Channel: LinkedIn, with zero paid ads and zero bulk messaging
+- Support: done-for-you or done-with-you, with scope agreed on a call
+- Price: depends on the plan and how much of the work we handle, discussed on the call
+- First step: book a call. Every founder who joins gets a personalized roadmap, and it is theirs whether or not we work together.
+- Contact: saurabh@pipelind.com
 
-## Pages
-- [Home](https://www.pipelind.com/): the briefing, pricing, questions and the free trial form
-- [Firm Pipeline Readiness Check](https://www.pipelind.com/pipeline-readiness): a free 12-question check that scores a fractional firm on Reach, Signal, Note and Rhythm, then gives a fix plan and a map of public changes to watch
-- [Free resources](https://www.pipelind.com/resources): all three free resources
+## How it works
 
-## Free resources
-Part of each page is open to read. The rest opens on the same page with a first name and work email.
-- [The 6 Dated Buying Signals](https://www.pipelind.com/signals-guide): six public changes that can come before a fractional CFO or COO hire, with where to look, what to check and a 45-word note for each
-- [The 10-Minute Weekly Signal Briefing](https://www.pipelind.com/sample-briefing): a sample Monday briefing with five made-up founders, one each for a CFO, COO, CRO, CMO and CTO partner
-- [The Referral-Safe Outbound & ACA Reply Kit](https://www.pipelind.com/reply-kit): nine founder replies with a short answer to each, and four referral checks to make first
-- [The Claude Signal Desk Kit](https://www.pipelind.com/claude-signal-kit): 15 Claude prompts in 5 stages that take one founder from maybe a fit to a dated, sourced reason to write and a short note
+1. Buying signal detection: we agree the ideal client, then research which companies in that market show signals such as hiring salespeople, entering a new market, launching a service or posting about client acquisition.
+2. Founder authority and personalized outreach: we write the connection message, opener and follow-ups around the prospect's situation, and create personalized lead magnets.
+3. Qualified appointments booked: when a prospect shows interest, we check the fit and book the call.
 
-## Get started
-- Start the free trial: https://www.pipelind.com/#start
+## What counts as a qualified appointment
 
-## Policies
-- [Privacy](https://www.pipelind.com/privacy)
-- [Terms](https://www.pipelind.com/terms)
+All six criteria must be met.
+
+1. Right company: it fits the agreed ideal client profile.
+2. Right person: they make the decision or have real influence over it.
+3. Relevant problem: they have a problem the client's service can solve.
+4. Commercial fit: they can realistically afford the service.
+5. Genuine interest: they agreed to a business conversation and know its purpose.
+6. Attendance: they show up.
+
+We agree with each client whether an appointment counts when it is booked or after it is attended.
+
+## What the service covers
+
+- ICP research and niche identification
+- Buying-signal and intent research
+- Lead list building and enrichment
+- AI-powered personalized outreach
+- LinkedIn connection messages, openers and follow-ups
+- Appointment booking, qualification and conversion optimization
+- Personalized lead magnets
+
+## Good fit
+
+Established, founder-led B2B service businesses with paying clients, a clearly defined offer, a service sold through conversations, and room to take on more work.
+
+## Poor fit
+
+Pre-revenue firms, businesses that sell to consumers, anyone who wants mass messaging, and anyone who expects closed deals from appointments alone.
+
+## Limits
+
+- The number of appointments depends on the client's offer and services. Closing depends on the client's offer and sales process.
+- Any LinkedIn outreach carries some account risk, and LinkedIn restricts third-party automation tools.
+- Pipelind is independent of LinkedIn and has no endorsement from it.
+
+## Page sections
+
+- [Comparison with paid ads and bulk outreach](/#comparison)
+- [How it works](/#how-it-works)
+- [Qualified appointment standard](/#proof)
+- [Offer](/#offer)
+- [FAQ](/#faq)
+- [Book a roadmap call](/#book)
