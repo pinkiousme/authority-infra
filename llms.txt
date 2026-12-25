@@ -13,7 +13,7 @@
 ## How it works
 
 1. Buying signal detection: we agree the ideal client, then research which companies in that market show signals such as hiring salespeople, entering a new market, launching a service or posting about client acquisition.
-2. Founder authority and personalized outreach: we write the connection message, opener and follow-ups around the prospect's situation, and create personalized lead magnets.
+2. Founder authority and personalized outreach: we write the connection message, opener and follow-ups around the prospect's situation, and build lead magnets for the client's own firm, based on its service and expertise.
 3. Qualified appointments booked: when a prospect shows interest, we check the fit and book the call.
 
 ## What counts as a qualified appointment
@@ -37,7 +37,7 @@ We agree with each client whether an appointment counts when it is booked or aft
 - AI-powered personalized outreach
 - LinkedIn connection messages, openers and follow-ups
 - Appointment booking, qualification and conversion optimization
-- Personalized lead magnets
+- Lead magnets personalized to the client's firm
 
 ## Good fit
 
@@ -52,6 +52,15 @@ Pre-revenue firms, businesses that sell to consumers, anyone who wants mass mess
 - The number of appointments depends on the client's offer and services. Closing depends on the client's offer and sales process.
 - Any LinkedIn outreach carries some account risk, and LinkedIn restricts third-party automation tools.
 - Pipelind is independent of LinkedIn and has no endorsement from it.
+
+## Free resources
+
+- [All free resources](https://www.pipelind.com/resources)
+- [Six Buying Signals](https://www.pipelind.com/signals-guide): six public changes that give a B2B service founder a reason to write, each with a short note
+- [The 10-Minute Weekly Briefing](https://www.pipelind.com/sample-briefing): five sample prospects to work through
+- [The Reply Kit](https://www.pipelind.com/reply-kit): nine prospect replies, each with a short answer
+- [The Claude Signal Desk Kit](https://www.pipelind.com/claude-signal-kit): 15 Claude prompts for researching one prospect
+- [Pipeline Readiness Check](https://www.pipelind.com/pipeline-readiness): 12 questions and a score
 
 ## Page sections
 
