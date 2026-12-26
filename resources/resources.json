@@ -74,5 +74,16 @@
     "published": "2026-12-15",
     "status": "live",
     "cta": "Open the reply kit"
+  },
+  {
+    "slug": "next-client-finder",
+    "href": "/next-client-finder",
+    "title": "The Next Client Finder",
+    "summary": "Find the companies worth messaging this week, why now, and what to say to each one.",
+    "category": "Founder conversations",
+    "format": "Tool + Claude guide",
+    "published": "2026-12-26",
+    "status": "live",
+    "cta": "Open the client finder"
   }
 ]
