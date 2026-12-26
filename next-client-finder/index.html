@@ -48,14 +48,14 @@ h2 + p { margin-top:.875rem; max-width:40em; font-size:1.125rem; }
 .top .wrap { display:flex; align-items:center; gap:.75rem; min-height:4.5rem; }
 .wordmark { margin-right:auto; font-size:1.4375rem; font-weight:850; letter-spacing:-.035em; text-decoration:none; padding-block:.5rem; }
 .hero { background:var(--mark); padding-block:clamp(2rem,4vw,3.5rem) clamp(3rem,6vw,5rem); }
-.hero-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+.hero-grid { display:grid; grid-template-columns:minmax(0,11fr) minmax(0,9fr); gap:clamp(2rem,4vw,4rem); align-items:center; }
 .for { font-weight:650; margin-bottom:1rem; }
 .lead { margin-top:1.375rem; font-size:clamp(1.125rem,1.5vw,1.3125rem); line-height:1.45; max-width:31em; }
 .acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem; }
 .fine { margin-top:1rem; font-size:.9375rem; line-height:1.5; }
 .counts { display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:.5rem 2rem; margin-top:2rem; padding-top:1.25rem; border-top:1.5px solid var(--pine); }
 .counts b { display:block; font-size:1.625rem; line-height:1.1; font-weight:800; letter-spacing:-.03em; } .counts span { font-size:.9375rem; line-height:1.3; }
-.screen { position:relative; } .screen video { display:block; width:100%; height:auto; aspect-ratio:1020/888; object-fit:cover; object-position:top; border-radius:var(--panel); background:#fff; }
+.screen { position:relative; } .screen video { display:block; width:100%; height:auto; aspect-ratio:1080/1218; object-fit:cover; object-position:top; border-radius:var(--panel); background:#fff; }
 .under { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.75rem; font-size:.9375rem; line-height:1.4; } .pause { flex:none; min-height:2.75rem; padding:.375rem .875rem; border:0; border-radius:var(--control); background:var(--pine); color:#fff; font-size:.9375rem; font-weight:650; }
 .sec { padding-block:var(--section); } .mist { background:var(--mist); }
 label,legend,.lbl { font-weight:700; line-height:1.35; } label span { font-weight:400; }
@@ -156,7 +156,7 @@ dialog { width:min(30rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); pa
   .phead { flex-wrap:wrap; } .copy { width:100%; }
   thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } table,tbody,tr,td { display:block; } tr { padding-block:.75rem; border-bottom:1.5px solid var(--pine); } td { padding:.125rem 0; border:0; } td::before { content:attr(data-label) ": "; font-weight:750; } .track td input,.track td select { margin-block:.25rem .5rem; }
 }
-@media (max-width:40rem) { .mbar { top:4rem; } .panel.show { inset:7.25rem 0 0; } .sig { grid-template-columns:2.5rem minmax(0,1fr) 3.5rem; } .sig .life { grid-column:2/-1; grid-row:2; } .axis { grid-template-columns:2.5rem minmax(0,1fr); } .axis div { grid-column:2; } .words.wide > div { grid-template-columns:minmax(0,1fr); } .chg .more-in { grid-template-columns:minmax(0,1fr) 6rem; padding-left:0; } .who { grid-template-columns:3rem minmax(0,1fr); } .who .do,.who .when { grid-column:1/-1; } .who .do .btn { flex:1; } .days { grid-template-columns:minmax(0,1fr); } .days li,.days li:last-child { border-top:0; border-left:4px solid var(--pine); padding:0 0 1.25rem 1.25rem; } .days li:last-child { border-color:transparent; } .days li::before { left:-.625rem; top:.125rem; } .score { grid-template-columns:1fr 1fr !important; } .score .btn { grid-column:1/-1; } .try button { flex:1 1 40%; } }
+@media (max-width:40rem) { .hero-grid { gap:0; } .hero-grid > div:first-child { display:contents; } .hero-grid .screen { order:1; margin-top:1.5rem; } .hero-grid .counts { order:2; } .mbar { top:4rem; } .panel.show { inset:7.25rem 0 0; } .sig { grid-template-columns:2.5rem minmax(0,1fr) 3.5rem; } .sig .life { grid-column:2/-1; grid-row:2; } .axis { grid-template-columns:2.5rem minmax(0,1fr); } .axis div { grid-column:2; } .words.wide > div { grid-template-columns:minmax(0,1fr); } .chg .more-in { grid-template-columns:minmax(0,1fr) 6rem; padding-left:0; } .who { grid-template-columns:3rem minmax(0,1fr); } .who .do,.who .when { grid-column:1/-1; } .who .do .btn { flex:1; } .days { grid-template-columns:minmax(0,1fr); } .days li,.days li:last-child { border-top:0; border-left:4px solid var(--pine); padding:0 0 1.25rem 1.25rem; } .days li:last-child { border-color:transparent; } .days li::before { left:-.625rem; top:.125rem; } .score { grid-template-columns:1fr 1fr !important; } .score .btn { grid-column:1/-1; } .try button { flex:1 1 40%; } }
 @media print { .top,.panel,.mbar,.nextch,.copy,.pmore,.pick,.pause,.toast,.acts,#locked,.tool,.board,dialog { display:none !important; } .reader { display:block; } .prompt:not(.is-open) .ptext { max-height:none; -webkit-mask-image:none; mask-image:none; } .prompt { overflow:visible; } .phead,.audit { background:none; color:var(--pine); } .audit p { color:var(--pine); } h2,h3 { break-after:avoid; } }
 </style>
 </head>
@@ -177,7 +177,7 @@ dialog { width:min(30rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); pa
       <p class="fine">Free. The scorer and first four chapters are open, with no email needed.</p>
       <div class="counts"><div><b>6</b><span>buying signals</span></div><div><b>30</b><span>first DMs</span></div><div><b>4</b><span>Claude prompts</span></div><div><b>20</b><span>minutes a day</span></div></div>
     </div>
-    <div class="screen"><video id="vid" src="/next-client-finder/assets/finder.mp4" poster="/next-client-finder/assets/poster.jpg" width="1020" height="888" muted loop playsinline preload="metadata" aria-label="Sample animation. A radar scans LinkedIn, finds a fictional founder with three signals and writes the first DM to her."></video><div class="under"><span>Sample data. All people are fictional.</span><button class="pause" type="button" id="vidbtn">Pause</button></div></div>
+    <div class="screen"><video id="vid" src="/next-client-finder/assets/finder.mp4" poster="/next-client-finder/assets/poster.jpg" width="1080" height="1218" muted loop playsinline preload="metadata" aria-label="Sample animation, the same as on LinkedIn. A radar scans LinkedIn, finds a fictional founder with three signals and writes the first DM to her."></video><div class="under"><span>Sample data. All people are fictional.</span><button class="pause" type="button" id="vidbtn">Pause</button></div></div>
   </div></section>
 
   <div class="wrap reader" id="read">
