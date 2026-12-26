@@ -56,7 +56,7 @@ Pre-revenue firms, businesses that sell to consumers, anyone who wants mass mess
 ## Free resources
 
 - [All free resources](https://www.pipelind.com/resources)
-- [The Next Client Finder](https://www.pipelind.com/next-client-finder): a company check, four Claude prompts and 30 first messages for deciding who to message this week and what to say
+- [The Next Client Finder](https://www.pipelind.com/next-client-finder): a buyer scorer, a 20-chapter guide, four Claude prompts and 30 first DMs for deciding which person to message today and what to say
 - [Six Buying Signals](https://www.pipelind.com/signals-guide): six public changes that give a B2B service founder a reason to write, each with a short note
 - [The 10-Minute Weekly Briefing](https://www.pipelind.com/sample-briefing): five sample prospects to work through
 - [The Reply Kit](https://www.pipelind.com/reply-kit): nine prospect replies, each with a short answer
